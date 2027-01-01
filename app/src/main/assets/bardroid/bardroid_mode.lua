@@ -229,7 +229,10 @@ local function change(to)
 	pending = { to = to, t0 = t0, frame = Spring.GetDrawFrame(), save = rawget(wh, "SaveConfigData"), off = 0, on = 0 }
 	wh.SaveConfigData = function() end
 
-	local toggled, on = {}, {}
+	-- (this widget itself never: it names ui_scale, so the reload below took it for one that reads the scale, and out it
+	-- went in the middle of its own change: the new one began it again with the app's widgets already gone and wrote
+	-- "none of them" down as the touch side, whose dock did not come back; dev phone, 2027-01-01)
+	local toggled, on = { [widget:GetInfo().name] = true }, {}
 	local first, second = { APPS, true }, { BARS, false }
 	if to == "touch" then
 		first, second = second, first

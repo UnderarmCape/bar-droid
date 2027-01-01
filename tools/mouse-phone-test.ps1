@@ -9,7 +9,6 @@
 #   5. a skirmish started with the mouse connected: BAR's own interface from its first frame, and no Lua error.
 # Pictures: build\mouse-<n>-*.png, to look at. What it changes (the launcher's settings, BAR's widget list, the engine's
 # settings, each side's widgets) is kept on the phone first and put back at the end. Nothing on the laptop. ~8 minutes.
-# NOT RUN YET (2027-01-01: no phone was in reach); its first run checks the test as well.
 #   powershell -ExecutionPolicy Bypass -File tools\mouse-phone-test.ps1 [-Seconds 120]
 param([int]$Seconds = 120)
 $ErrorActionPreference = "Stop"
@@ -25,6 +24,7 @@ $kept = @("shared_prefs/bardroid.xml", "files/bar/LuaUI/Config/BYAR.lua", "files
   "files/bar/LuaUI/Config/bardroid_widgets_touch.txt", "files/bar/LuaUI/Config/bardroid_widgets_mouse.txt",
   "files/bar/LuaUI/Config/bardroid_controls.txt")
 $script:bad = 0
+$script:ended = $false   # (true at the last step: a run that stops before it is no pass)
 
 function InApp([string]$command) { & $adb exec-out run-as $pkg sh -c $command }
 function AppScript([string]$text) {
@@ -67,7 +67,10 @@ function Ev([int]$id, [int[]]$events) {
   $script:u.StandardInput.Write('{"id":' + $id + ',"command":"inject","events":[' + (($events + @(0, 0, 0)) -join ",") + "]}`n")
   $script:u.StandardInput.Flush()
 }
-function Move([int]$dx, [int]$dy, [int]$steps = 12) { for ($i = 0; $i -lt $steps; $i++) { Ev 1 @(2, 0, $dx, 2, 1, $dy); Start-Sleep -Milliseconds 16 } }
+# (not "Move": PowerShell's alias for Move-Item runs instead of a function of that name, and the first run ended there)
+function Move-Mouse([int]$dx, [int]$dy, [int]$steps = 12) { for ($i = 0; $i -lt $steps; $i++) { Ev 1 @(2, 0, $dx, 2, 1, $dy); Start-Sleep -Milliseconds 16 } }
+# what has the input now: the game's window, or something of Android's over it (the notification shade)
+function Focus { "$(& $adb shell "dumpsys window 2>/dev/null | grep -m 1 mCurrentFocus")".Trim() -replace '^mCurrentFocus=', '' }
 function Key([int]$code, [int]$ms = 60) { Ev 2 @(1, $code, 1); Start-Sleep -Milliseconds $ms; Ev 2 @(1, $code, 0) }
 function Click([int]$button) { Ev 1 @(1, $button, 1); Start-Sleep -Milliseconds 50; Ev 1 @(1, $button, 0) }
 function Tap([int]$n) {
@@ -107,9 +110,9 @@ try {
   $script:u.StandardInput.Flush()
   Start-Sleep 3
   Say (@(& $adb shell dumpsys input | Select-String "Test (Mouse|Keyboard)").Count -ge 2) "the virtual mouse and keyboard are there"
-  Move 12 6
-  $ok = Wait-For { (Changes).Count -ge 1 } 20
-  $c = Changes
+  Move-Mouse 12 6
+  $ok = Wait-For { @(Changes).Count -ge 1 } 20
+  $c = @(Changes)   # (one line alone is a string, its [0] a letter)
   Say ($ok -and $c[0] -match "mouse and keyboard, BAR's own interface") "the mouse moved: BAR's own interface" "$c"
   $c | ForEach-Object { "[mousetest] ($($_ -replace '^(\[[^\]]*\])+ ?', ''))" }
   Start-Sleep 3
@@ -121,36 +124,55 @@ try {
   while ((Get-Date) -lt $until) {
     $n++
     Key $keys[$rnd.Next($keys.Count)]
-    Move ($rnd.Next(-9, 10)) ($rnd.Next(-9, 10)) 8
+    # (each move undone by the next: a walk of its own reached the top edge, whose status bar took a click, below)
+    if ($n % 2) { $dx = $rnd.Next(-9, 10); $dy = $rnd.Next(-9, 10) } else { $dx = -$dx; $dy = -$dy }
+    Move-Mouse $dx $dy 8
     if ($n % 3 -eq 0) { Click 272 }
     if ($n % 4 -eq 0) { Ev 2 @(1, 42, 1); Click 273; Ev 2 @(1, 42, 0) }       # Shift + the right button
     if ($n % 5 -eq 0) { Ev 1 @(2, 8, $(if ($n % 2) { 1 } else { -1 })) }
     if ($n % 7 -eq 0) { Ev 2 @(1, 29, 1); Key 46; Ev 2 @(1, 29, 0) }          # Ctrl + C
     if ($n % 40 -eq 0) { Tap 1; $palm++ }
   }
-  $c = Changes
+  $c = @(Changes)
   Say ($c.Count -eq 1) "$Seconds s of keys, moves, clicks and the wheel ($n rounds, $palm single touches): the interface never changed" "$($c.Count) changes: $($c -join ' / ')"
   Say (@(AppLog '\[input\] controls: (touch|gamepad)').Count -eq 0) "the app never took the controls back to touch or the gamepad"
+  $f = Focus
+  Say ($f -match 'bardroid') "nothing of Android's over the game after it" $f
   Shot "3-after-keys"
+
+  # 2b. the top edge, where BAR scrolls and has its buttons: Android shows its status bar over a full-screen app when a
+  # mouse rests there half a second, and a click then opens the notification shade (2027-01-01, a minute into the first
+  # whole run). Said, not judged: holding the mouse (pointer capture) would end it and is Kailil's to decide, who had it
+  # taken out on 2026-10-27
+  Move-Mouse 0 -60 40
+  Start-Sleep -Milliseconds 1200
+  Click 272
+  Start-Sleep 1
+  $f = Focus
+  "[mousetest] note: a click with the mouse resting at the top edge: $(if ($f -match 'bardroid') { 'the game has it' } else { "Android's: $f" })"
+  Shot "3b-top-edge"
+  & $adb shell cmd statusbar collapse
+  Start-Sleep 1
+  Move-Mouse 0 30 20
 
   # 3. back to touch, and to the mouse
   Start-Sleep 2
   Tap 3
-  $ok = Wait-For { (Changes).Count -ge 2 } 20
-  Say ($ok -and (Changes)[-1] -match "touch and gamepad, the app's interface") "three quick taps: the app's interface" "$((Changes)[-1])"
+  $ok = Wait-For { @(Changes).Count -ge 2 } 20
+  Say ($ok -and @(Changes)[-1] -match "touch and gamepad, the app's interface") "three quick taps: the app's interface" "$(@(Changes)[-1])"
   Start-Sleep 3
   Shot "4-touch-again"
-  Move 12 6
-  $ok = Wait-For { (Changes).Count -ge 3 } 20
-  Say ($ok -and (Changes)[-1] -match "mouse and keyboard, BAR's own interface") "the mouse again: BAR's own interface" "$((Changes)[-1])"
+  Move-Mouse 12 6
+  $ok = Wait-For { @(Changes).Count -ge 3 } 20
+  Say ($ok -and @(Changes)[-1] -match "mouse and keyboard, BAR's own interface") "the mouse again: BAR's own interface" "$(@(Changes)[-1])"
 
   # 4. the hard switch, as BAR's Settings write it
   InApp "echo 'only 1' > files/bar/LuaUI/Config/bardroid_controls.txt"
   Say (Wait-For { @(AppLog "mouse and keyboard only: on \(BAR's settings\)").Count -gt 0 } 10) "Mouse and keyboard only, on"
-  $before = (Changes).Count
+  $before = @(Changes).Count
   Tap 5
   Start-Sleep 4
-  Say ((Changes).Count -eq $before) "five taps change nothing with it on" "$((Changes)[-1])"
+  Say (@(Changes).Count -eq $before) "five taps change nothing with it on" "$(@(Changes)[-1])"
   Start-Sleep 1
   InApp "echo 'only 0' > files/bar/LuaUI/Config/bardroid_controls.txt"
   Say (Wait-For { @(AppLog "mouse and keyboard only: off \(BAR's settings\)").Count -gt 0 } 10) "Mouse and keyboard only, off again"
@@ -164,15 +186,19 @@ try {
   Say (@(AppLog 'controls at the start: mouse').Count -gt 0) "with a mouse connected the game starts with it"
   Say (@(GameLog "\[bardroid-mode\] controls mouse, BAR's own interface").Count -gt 0) "BAR's own interface from the start"
   Start-Sleep 6
-  Say ((Changes).Count -eq 0) "nothing to change over after it" "$(Changes)"
+  Say (@(Changes).Count -eq 0) "nothing to change over after it" "$@(Changes)"
   $errors = @(GameLog 'Error in|\[bardroid-mode\] error|bardroid_[a-z]+\.lua.*[Ee]rror')
   Say ($errors.Count -eq 0) "no Lua error in that game" "$($errors | Select-Object -First 3)"
   Shot "5-started-with-mouse"
+  $script:ended = $true
 } finally {
   if ($script:u -and -not $script:u.HasExited) { try { $script:u.StandardInput.Close() } catch {}; if (-not $script:u.WaitForExit(3000)) { $script:u.Kill() } }
+  & $adb shell cmd statusbar collapse
   & $adb shell am force-stop $pkg
   # (a file there was none of before goes again)
   AppScript ((($kept | ForEach-Object { $b = $_.Split("/")[-1]; "if [ -f $keep/$b ]; then cp -p $keep/$b $_; else rm -f $_; fi`n" }) -join "") +
     "rm -rf $keep files/bar/dev-springsettings.cfg`n")
-  if ($script:bad -eq 0) { "[mousetest] ALL PASS" } else { "[mousetest] $($script:bad) FAILED" }
+  if ($script:bad) { "[mousetest] $($script:bad) FAILED" }
+  elseif (-not $script:ended) { "[mousetest] FAIL the test stopped before its end" }
+  else { "[mousetest] ALL PASS" }
 }

@@ -3,8 +3,8 @@ Claude Code's session transcripts (~/.claude/projects/*/*.jsonl). Kailil (2026-1
 with you and feedback is logged so they can know the effort and time spent geting this up and running. i want the time
 logging from now moving forward as well for statistics."
 
-Writes ..\\worklog-archive, beside the checkout and never in it (Kailil, 2027-01-01, the repository being public: "delete
-what is exposed in my github"): worklog/data/{sessions.json,messages.jsonl} (merged with what is there: Claude Code
+Writes ..\\worklog-archive, beside the checkout and never in it (Kailil, 2027-01-01,
+the repository being public): worklog/data/{sessions.json,messages.jsonl} (merged with what is there: Claude Code
 deletes transcripts after a month, the log keeps them), worklog/<day>.md and WORKLOG.md. Rerun it at the end of every
 work session. A BAR Droid session is one whose transcript names the project often enough (MARKERS, MIN_MARKERS).
 Usage: python -I tools/worklog.py [--transcripts DIR] [--quiet]

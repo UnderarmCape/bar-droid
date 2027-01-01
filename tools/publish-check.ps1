@@ -188,12 +188,15 @@ try {
   # history
   if (-not $NoHistory) {
     $old = @()
-    $iconCommits = @(& $git log --all --format=%h -- 'app/src/main/res/drawable-xxhdpi/ic_fg.png' 'app/src/main/res/drawable-xxxhdpi/ic_fg.png')
+    # (what a push can publish; --all also reads where each worktree stands, and the train's stood on a commit from before
+    # the 2027-01-01 rewrite: six terms found in commits that were nowhere but on this PC)
+    $refs = @('--branches', '--tags', '--remotes')
+    $iconCommits = @(& $git log @refs --format=%h -- 'app/src/main/res/drawable-xxhdpi/ic_fg.png' 'app/src/main/res/drawable-xxxhdpi/ic_fg.png')
     if ($iconCommits.Count) { $old += "the owner's icon (BAR-derived) in $($iconCommits.Count) commits" }
     foreach ($t in $terms) {
-      $n = @(& $git log --all -i --format=%h -S $t).Count
+      $n = @(& $git log @refs -i --format=%h -S $t).Count
       if ($n) { $old += "a private term in $n commits" }
-      $m = @(& $git log --all -i -F --format=%h "--grep=$t").Count
+      $m = @(& $git log @refs -i -F --format=%h "--grep=$t").Count
       if ($m) { $old += "a private term in $m commit messages" }
     }
     Result ($old.Count -eq 0) "the history holds none of it (else: publish a fresh history or rewrite it, docs/DELIVERY.md)" $old

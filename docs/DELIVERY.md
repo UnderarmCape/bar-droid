@@ -42,11 +42,23 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
   Laptop: launcher-pictures (every page on seven screen shapes, looked at), status-text-test.
 - [x] "Remove the play vs Ai button on the launcher. Just use play": the button gone, and the map setting that was only
   its own; BAR's lobby has Skirmish. `--es start skirmish` stays for the phone tests, on `Prefs.mapName`.
-- [ ] NONE OF IT HAS RUN ON A PHONE: both were out of reach that day. First thing when the dev phone is back, before any
-  release: a smoke train; a fresh-install run through the new launcher (the download starts by itself, the bar, BAR
-  opens at the end, also with another app in front); `tools/mouse-phone-test.ps1` (written, in the smoke set, not run
-  yet: its first run checks the test too) and its pictures looked at against BAR on a PC; "only" switched by a tap in
-  the launcher and in BAR's Settings, Control tab.
+- [ ] On the dev phone (2027-01-01, fe5dc545, from the desktop): the smoke set, then the eight tests below on BAR
+  test-32409. Seen: BAR's own interface with the mouse, whole, in a game it takes over and in one it starts; a minute of
+  keys, moves and clicks with no change of controls (Android's shade lay over the second minute, below); "only" on and
+  off; no Lua error. Still to do: the fixes below on the phone,
+  the fresh-install run through the new launcher (the download starts by itself, the bar, BAR opens at the end, also with
+  another app in front), "only" by a tap in the launcher and in BAR's Settings.
+  - [x] Found: the mouse taking over in a game reloaded bardroid_mode.lua in the middle of its own change (the scale's
+    reload took it for a widget that reads ui_scale). The new one began again with the app's widgets already out and wrote
+    "none" down as the touch side: back to touch there would have been no dock. It keeps itself out of the reload now. To be
+    seen on the phone: mouse-phone-test's "three quick taps".
+  - [x] mouse-phone-test: its first run ended at `Move` (PowerShell's alias for Move-Item) and said ALL PASS; a run that
+    stops early fails now, one log line is read as a list, and taps are refused while Android's shade lies over the game
+    (Assert-GameInFront, every phone test).
+  - [ ] **The top edge, Kailil's to decide:** with a mouse resting at the very top Android shows its status bar over the
+    game, and a click there opens the notification shade (13:41:35 in the test). BAR scrolls at that edge and has its
+    buttons there. Holding the mouse (Android's pointer capture) would end it; he had that taken out on 2026-10-27,
+    content with the mouse as it is, and it can change how the mouse feels. The test says what happens.
 
 - [ ] publish-check FAILs on pictures since the user guide (2026-11-24: `docs/guide/img`, screenshots of BAR) and now
   the launcher's (`res/drawable*/launcher_*`, `guide_*`: BAR's menu art, NOTICE.md). Kailil's to say before anything goes
@@ -327,10 +339,12 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
     test-32409, Settings on BAR's new window size (its keybinds page: sideways in the window, upright declined, so BAR
     opens the editor's own window). remake-check -Cdn PASS (5 copies, 22 patches); no name the app uses gone from the 284
     files; luacheck adds no undefined name to BAR's.
-  - [ ] **Not run on a phone yet.** When the dev phone is back: the smoke set on this commit, with settings-phone-test
-    (and the keybinds page both ways up), replay-phone-test (the column upright and sideways: BAR hides it under its
-    menus now), buildbar-phone-test, touchfix-phone-test (the sea twin), stats-phone-test, dock-phone-test; then the full
-    set, a release, and the Fold7 (still on 8d31696d).
+  - [x] On the dev phone (2027-01-01 13:31, BAR updated there by the app itself): dock, touchfix (the sea twin), remake-check,
+    stats, settings and replay PASS, buildbar PASS on its second run (the GPU driver's fault closed the first). touchfix's
+    "a tap lifted on QUEUE's place" failed twice (2026-11-24, 2027-01-01) by the test's own timing: the finger was up before
+    the game's next frame; a gap of 0.15 s.
+  - [ ] Left: the settings' keybinds page both ways up, the replay column upright and sideways by eye, the full set, then a
+    release (the project's own icon) and the Fold7 (still on the 2026-11-24 build).
 
 RC done: its commit passes the smoke set (classified flakes rerun green) and the full set within 24 hours, no open
 blocker, every fixed-but-unchecked item confirmed in play or reopened, the soak with no new fault class, remake-check
@@ -5474,8 +5488,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       e-mail addresses), keys and logins, files over 50 MB, a missing LICENSE, a version without a CHANGELOG entry,
       an APK with Kailil's icon or the debug key, and reports what old commits still hold. Run before every release.
 - [x] **History.** The icon and the personal data were in old commits. 2027-01-01: both repositories were found public;
-      Kailil: "delete what is exposed in my github that you mentioned. and make sure it doesnt happene again". The history
-      rewritten (2,788 commits, every one kept with its date and message): the work log and his icon out, the private
+      Kailil had what was exposed taken out, for good. The history rewritten (2,788 commits, every one kept with its date and message): the work log and his icon out, the private
       terms, home and Tailscale addresses out of the files, GitHub's noreply address for his e-mail. The ten pre-releases
       (all with his icon) deleted. From now on `tools/push-guard.py` reads every push, and github-sync.ps1 -Release
       refuses an APK with his icon.

@@ -153,7 +153,12 @@ function Wait-PhoneCharge([string]$adb, [string]$device = "", [int]$Low = 30, [i
 function Assert-GameInFront([string]$adb, [string]$device = "") {
   $on = if ($device) { @("-s", $device) } else { @() }
   # (dumpsys's own "Broken pipe" once head has its line: on the phone's stderr, not here)
-  $top = "$(& $adb @on shell "dumpsys activity activities 2>/dev/null | grep -e topResumedActivity -e ResumedActivity: | head -n 1")".Trim()
+  $top = "$(& $adb @on shell "dumpsys activity activities 2>/dev/null | grep -e topResumedActivity -e ResumedActivity: | head -n 1; dumpsys window 2>/dev/null | grep -m 1 mCurrentFocus")".Trim()
+  # (the notification shade lies over the game with the game still the resumed activity: a mouse's click on the status
+  # bar opened it, and the test's next taps went to it; 2027-01-01)
+  if ($top -match 'mCurrentFocus=.*(NotificationShade|com\.android\.systemui)') {
+    throw "[guard] FAIL Android's own window is over the game, no tap: $top"
+  }
   if ($top -notmatch 'com\.underarmcape\.bardroid/\.GameActivity') {
     throw "[guard] FAIL the game screen is not in front, no tap: $top"
   }

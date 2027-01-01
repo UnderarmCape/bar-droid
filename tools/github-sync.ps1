@@ -1,7 +1,7 @@
 # The project on GitHub (Kailil, 2026-11-18: "make sure that our new builds and work is reflected via github as well").
 # Both repositories are PUBLIC (found so 2027-01-01): whatever goes up is published. tools/push-guard.py, installed
 # into both at every run, refuses a push with private data, the work log or his icon in it; -Release refuses an APK with
-# his icon. (Kailil, 2027-01-01: "delete what is exposed in my github ... make sure it doesnt happene again")
+# his icon.
 #   UnderarmCape/bar-droid         this repository: every branch
 #   UnderarmCape/bar-droid-engine  the phone engine's source: the bardroid/* branches of ..\hailmary-work\recoil-src
 #                                  (Recoil, BAR's engine; the APK carries a build of bardroid/combined)

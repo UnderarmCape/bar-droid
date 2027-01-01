@@ -142,7 +142,9 @@ try {
     $gx = [int]($gm[0] * $script:k); $gy = [int]($gm[1] * $script:k)
     $script:stageN++
     Assert-GameInFront $adb
-    & $adb shell "input motionevent DOWN $gx $gy; run-as $pkg sh -c 'echo guarddrop \#$($script:stageN) > $cfg/bardroid_fixtest_cmd.txt'; input motionevent UP $gx $gy"
+    # (the gap: without it the finger was up ~65 ms after the widget was told, now and then before the game's next frame
+    # and so before the change: 2026-11-24 and 2027-01-01. The dock drops taps for 0.4 s; a press is long at 0.45 s)
+    & $adb shell "input motionevent DOWN $gx $gy; run-as $pkg sh -c 'echo guarddrop \#$($script:stageN) > $cfg/bardroid_fixtest_cmd.txt'; sleep 0.15; input motionevent UP $gx $gy"
     Start-Sleep 1; Stage "guard?"
     Tap $gm[0] $gm[1]; Start-Sleep 1; Stage "guardlater?"; Shot "guard-later"
     Tap $gm[0] $gm[1]; Start-Sleep -Milliseconds 600
