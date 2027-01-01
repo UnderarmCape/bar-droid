@@ -5,7 +5,7 @@
 # its own) from "Starting Benchmark" (game frame 15) to "Benchmark Results" (frame 2017).
 #   bench-cycles.ps1 -Engines official,gcc-stock,gcc-sim1 [-Rounds 2]   ("+auto", "+allcpu" as in bench-engines.ps1)
 # Rows: C:\Tools\BARANDROID\engine-sim\runs\cycles.csv
-param([string[]]$Engines = @("official", "gcc-stock"), [int]$Rounds = 1, [string]$Device = "(removed)")
+param([string[]]$Engines = @("official", "gcc-stock"), [int]$Rounds = 1, [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])")
 $ErrorActionPreference = "Continue"
 $Engines = @($Engines | ForEach-Object { $_ -split ',' } | Where-Object { $_ })
 $tools = Split-Path $PSScriptRoot

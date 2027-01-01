@@ -4,7 +4,7 @@
 # icons), the engine's lines matching -Grep; then the phone's files as they were. ~2 min.
 #   skirmish-shots.ps1 -Engine gcc-x [-Settings "Key = value", ...] [-Label x] [-Grep "BarDroid\]"] [-Wait 95]
 param([string]$Engine = "gcc-tex", [string[]]$Settings = @(), [string]$Label = "", [string]$Grep = "BarDroid\]",
-      [int]$Wait = 95, [string]$Device = "(removed)")
+      [int]$Wait = 95, [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])")
 $ErrorActionPreference = "Stop"
 . "C:\Tools\BARANDROID\bar-droid-app\tools\toolchain.ps1"
 $adb = Join-Path $TC "android-sdk\platform-tools\adb.exe"

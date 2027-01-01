@@ -3,7 +3,7 @@
 #   bench-engines.ps1 -Engines official,gcc-stock,gcc-sim1 [-Rounds 2]
 # Rows go to build\phone-bench.csv labelled es:<engine>:r<round>; the engine's own infolog of each run is kept in
 # C:\Tools\BARANDROID\engine-sim\runs\ (its thread and core lines, the engine timers).
-param([string[]]$Engines = @("official", "gcc-stock", "gcc-sim1"), [int]$Rounds = 2, [string]$Device = "(removed)")
+param([string[]]$Engines = @("official", "gcc-stock", "gcc-sim1"), [int]$Rounds = 2, [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])")
 $ErrorActionPreference = "Continue"
 $Engines = @($Engines | ForEach-Object { $_ -split ',' } | Where-Object { $_ })   # (powershell -File passes "a,b" as one string)
 $tools = Split-Path $PSScriptRoot

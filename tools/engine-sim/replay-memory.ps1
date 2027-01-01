@@ -11,7 +11,7 @@
 # phone's springsettings.cfg as it was before the run.
 # The launcher.log of the run (the app starts a new one at each start) is kept beside the log as <...>-launcher.log (tools/tex-memory.py reads it with the texture log on).
 param([string]$Engine = "gcc-sim1", [string[]]$Settings = @(), [string]$Replay = "isthmus8v8-20261013a.sdfz",
-      [int]$Skip = 600, [int]$Seconds = 30, [int]$Minutes = 25, [string]$Device = "(removed)", [string[]]$DevEnv = @(),
+      [int]$Skip = 600, [int]$Seconds = 30, [int]$Minutes = 25, [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])", [string[]]$DevEnv = @(),
       [switch]$KillAll, [string]$Label = "", [int]$Every = 20, [switch]$Pacer, [switch]$Timers, [switch]$Widgets, [switch]$HideUi, [switch]$NoDeferred, [int]$Shots = 0)
 $ErrorActionPreference = "Continue"
 # one run at a time: a run started while the last one still cleans up was force-stopped by it (2026-11-05)

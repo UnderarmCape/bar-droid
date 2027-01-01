@@ -13,7 +13,7 @@ $ErrorActionPreference = "Continue"
 $tools = "C:\Tools\BARANDROID\bar-droid-engine\tools"
 $es = "$tools\engine-sim"
 $adb = "C:\Tools\BARANDROID\toolchain\android-sdk\platform-tools\adb.exe"
-$dev = "(removed)"
+$dev = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])"
 $pkg = "com.underarmcape.bardroid"
 if ($Chunk -like "abba*" -and (Test-Path "$PSScriptRoot\skip-abba.flag")) { "$Chunk skipped (skip-abba.flag: the in-game A/B settled it; the phone is wanted elsewhere)"; return }
 if ($DelayMinutes) { Start-Sleep ($DelayMinutes * 60) }   # (another session's turn first)

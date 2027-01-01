@@ -5,7 +5,7 @@ $ErrorActionPreference = "Continue"
 $es = "C:\Tools\BARANDROID\bar-droid-engine\tools\engine-sim"
 $app = "C:\Tools\BARANDROID\bar-droid-app\tools"
 $adb = "C:\Tools\BARANDROID\toolchain\android-sdk\platform-tools\adb.exe"
-$dev = "(removed)"
+$dev = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])"
 $pkg = "com.underarmcape.bardroid"
 function T($m) { "$(Get-Date -Format HH:mm:ss) $m" }
 $set = @{ BarDroidDeferSwap = 1; BarDroidMaxSimPerDraw = 1; BarDroidModelSimplify = 0.1; BarDroidModelSimplifyError = 6;

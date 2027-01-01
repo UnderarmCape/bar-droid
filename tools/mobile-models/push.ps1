@@ -1,8 +1,8 @@
 # The mobile models onto a phone (engine branch: BarDroidModelOverrideDir = bardroid-models): mobile_models' output
 # folder (its objects3d/) packed, pushed and unpacked into the app's files/bar/bardroid-models, replacing what was there.
-#   push.ps1 [-Models C:\Tools\BARANDROID\engine-sim\mobile-models\out] [-Device (removed)] [-Remove]
+#   push.ps1 [-Models C:\Tools\BARANDROID\engine-sim\mobile-models\out] [-Device <serial>] [-Remove]
 # -Remove: deletes files/bar/bardroid-models (BAR's own models drawn again, also with the setting on).
-param([string]$Models = "C:\Tools\BARANDROID\engine-sim\mobile-models\out", [string]$Device = "(removed)", [switch]$Remove)
+param([string]$Models = "C:\Tools\BARANDROID\engine-sim\mobile-models\out", [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])", [switch]$Remove)
 $ErrorActionPreference = "Stop"
 $tools = Split-Path $PSScriptRoot
 . (Join-Path $tools "toolchain.ps1")

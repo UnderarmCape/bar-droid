@@ -5,7 +5,7 @@
 #   ab-runs.ps1 -Summarize <run prefix>[,<run prefix>...]      (C:\...\runs\<stamp>-mem-<engine>-<label>)
 param([string]$Engine = "gcc-shader2", [string[]]$Order = @("A", "B"), [string[]]$A = @(), [string[]]$B = @(),
       [string[]]$Settings = @(), [string[]]$DevEnv = @(), [string]$Replay = "isthmus8v8-20261026.sdfz", [int]$Skip = 1210,
-      [int]$Seconds = 120, [string]$Label = "abba", [string]$Device = "(removed)", [string[]]$Summarize = @(), [switch]$Timers)
+      [int]$Seconds = 120, [string]$Label = "abba", [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])", [string[]]$Summarize = @(), [switch]$Timers)
 $ErrorActionPreference = "Continue"
 $py = "C:\Tools\BARANDROID\toolchain\hosttools\python\python.exe"
 function Summary([string]$prefix) {

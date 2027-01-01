@@ -7,7 +7,7 @@
 param([string]$Engine = "gcc-shader", [Parameter(Mandatory)][string]$Key, [int[]]$Values = @(0, 1), [int]$Period = 20,
       [int]$From = 1210, [switch]$Timers, [string]$Replay = "isthmus8v8-20261026.sdfz", [int]$Skip = 1210,
       [int]$Seconds = 240, [string[]]$Settings = @(), [string[]]$DevEnv = @(), [string]$Label = "ab",
-      [string]$Device = "(removed)", [string]$Summarize = "", [string]$Cpu = "")
+      [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])", [string]$Summarize = "", [string]$Cpu = "")
 $ErrorActionPreference = "Stop"
 function Summary([string]$infolog) {
   $rows = foreach ($l in (Get-Content $infolog | Select-String -Pattern '\[abswitch\] (\d+):(\d+) \S+ (\d+): ([\d.]+) fps, x([\d.]+)(?:; GPU ms a frame: (.*))?')) {

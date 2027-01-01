@@ -2,7 +2,7 @@
 # simpleperf samples the engine (user space, every 0.5 ms of CPU: -c, as -f fails from the app, which may not raise the sample-rate property) for -Seconds, from -After seconds past "Starting Benchmark",
 # then reports per thread and per function on the laptop (the build's own binary with its symbol table as symfs).
 #   perf-bench.ps1 -Engine gcc-sim1 [-After 40] [-Seconds 40] [-Top 40] [-Record "--call-graph dwarf"]
-param([string]$Engine = "gcc-sim1", [int]$After = 40, [int]$Seconds = 40, [int]$Top = 40, [string]$Record = "", [string]$Device = "(removed)")
+param([string]$Engine = "gcc-sim1", [int]$After = 40, [int]$Seconds = 40, [int]$Top = 40, [string]$Record = "", [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])")
 $ErrorActionPreference = "Continue"
 $tools = Split-Path $PSScriptRoot
 . (Join-Path $tools "toolchain.ps1")

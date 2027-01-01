@@ -17,7 +17,7 @@ python -I tools\mobile-models\extract.py --out C:\Tools\BARANDROID\engine-sim\mo
 cd C:\Tools\BARANDROID\engine-sim\mobile-models
 .\mobile_models.exe build --src src --out out --qa                # every model (~3.5 min on 32 threads) + out\report.tsv
 .\mobile_models.exe render --a src\objects3d\units\armcom.s3o --b out\objects3d\units\armcom.s3o [--c ... --lod c] --tex src\unittextures --png x.png [--size 320] [--zoom 1.6]
-powershell -File tools\mobile-models\push.ps1 [-Device (removed)] [-Remove]   # out\objects3d -> files/bar/bardroid-models
+powershell -File tools\mobile-models\push.ps1 [-Device <serial>] [-Remove]   # out\objects3d -> files/bar/bardroid-models
 ```
 
 ## What the cut does

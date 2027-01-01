@@ -5,7 +5,7 @@
 # set to the build folder); on the phone that is one file name each in files/bar/pgo/, on the laptop a plain file in
 # pgo-data (the rebuild with -fprofile-use=pgo-data looks for "pgo-data\rts#...gcda").
 #   pgo-train.ps1 [-Engine gcc-pgogen] [-Runs 1] [-Keep]   (-Keep: add to pgo-data, else it starts empty)
-param([string]$Engine = "gcc-pgogen", [int]$Runs = 1, [switch]$Keep, [string]$Device = "(removed)")
+param([string]$Engine = "gcc-pgogen", [int]$Runs = 1, [switch]$Keep, [string]$Device = "$(@(Get-Content 'C:\Tools\BARANDROID\phone-device.txt' | Where-Object { $_ -match '^[^#\s]' })[0])")
 $ErrorActionPreference = "Continue"
 $tools = Split-Path $PSScriptRoot
 . (Join-Path $tools "toolchain.ps1")
