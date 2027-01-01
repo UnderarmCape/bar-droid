@@ -481,9 +481,20 @@ cfg="$BAR/springsettings.cfg"
 byar="$BAR/LuaUI/Config/BYAR.lua"
 printf -- '-- Widget Custom data and order, order = 0 disabled widget\nreturn {\n\tdata = {\n\t\tEcostats = {\n\t\t\torder = 7,\n\t\t},\n\t},\n\torder = {\n\t\tEcostats = 0,\n\t\t["Grid menu"] = 0,\n\t\t["BAR Droid walls"] = 0,\n\t\t["BAR Droid chat"] = 12,\n\t\t["Chat"] = 13,\n\t},\n\treplaced = {\n\t\tOptions = "BAR Droid settings",\n\t},\n}\n' > "$byar"
 printf 'ui_scale = 2.0\nWindowedEdgeMove = 0\nFullscreenEdgeMove = 0\nDoubleClickTime = 350\nCamSpringLockCardinalDirections = 0\n' > "$cfg"
+# what a game leaves in springsettings.cfg: the widget's own names for the side's settings, the settings that have the
+# engine's own value gone (ConfigHandler) and filled with the phone's again by the app (SettingsMerge)
+engine_ran() {
+  [ "$(cfg_get BarDroidUiMode)" = mouse ] && s=Pc || s=Phone
+  [ -n "$(cfg_get BarDroidUiMode)" ] || return 0
+  for kv in $MODE_KEYS; do k=${kv%%:*}; cfg_set "BarDroid$s$k" "$(cfg_get "$k")"; done
+  [ "$(cfg_get WindowedEdgeMove)" != 1 ] || cfg_set WindowedEdgeMove 0
+  [ "$(cfg_get FullscreenEdgeMove)" != 1 ] || cfg_set FullscreenEdgeMove 0
+  [ "$(cfg_get DoubleClickTime)" != 200 ] || cfg_set DoubleClickTime 350
+  [ "$(cfg_get CamSpringLockCardinalDirections)" != 1 ] || cfg_set CamSpringLockCardinalDirections 0
+}
 mode_start() {   # mode_start <touch|mouse|pad>: what a start does to the widgets and settings (the scale: a wide phone's)
   MODE=skirmish BARDROID_INPUT=$1 UI_MODE=touch; [ "$1" = mouse ] && UI_MODE=mouse
-  mode_before; start "$made"; widget_order "Info" 0; widget_order "Ecostats" 0; cfg_set ui_scale 2.0; mode_after
+  engine_ran; mode_before; start "$made"; widget_order "Info" 0; widget_order "Ecostats" 0; cfg_set ui_scale 2.0; mode_after
 }
 val() { [ "$(cfg_get "$1")" = "$2" ]; }
 has() { [ "$(printf '%s\n' "$1" | orders_now)" = "$2 $1" ]; }   # has <name> <order>: once, with that order, either spelling
@@ -504,6 +515,7 @@ all_m2() { val ui_scale 1 && val WindowedEdgeMove 1 && val FullscreenEdgeMove 1 
 mode_start mouse
 sort "$work/mouse1.lua" > "$work/a"; sort "$byar" > "$work/b"   # (a table: its lines' order says nothing)
 check "mouse again: the same" cmp -s "$work/a" "$work/b"
+check "... and BAR's own settings still, though the engine saves none of them" all_m2
 # the player's choices with the mouse, as BAR saves them: Build menu instead of Grid menu, no Ecostats, the scale 0.9
 widget_order "Grid menu" 0; widget_order "Build menu" 88; widget_order "Ecostats" 0; cfg_set ui_scale 0.9; cfg_set DoubleClickTime 260
 mode_start touch
@@ -515,6 +527,10 @@ all_m5() { has "Grid menu" 0 && has "Build menu" 88 && has "Ecostats" 0 && none 
 all_m6() { val ui_scale 0.9 && val DoubleClickTime 260 && val WindowedEdgeMove 1; }; check "... and settings" all_m6
 mode_start pad
 all_m7() { val BarDroidUiMode touch && has "BAR Droid build menu" 165; }; check "the gamepad: the app's side" all_m7
+for k in WindowedEdgeMove FullscreenEdgeMove CamSpringLockCardinalDirections; do cfg_set "BarDroidPc$k" 0; done; cfg_set BarDroidPcDoubleClickTime 350
+mode_start mouse
+all_m8() { val WindowedEdgeMove 1 && val FullscreenEdgeMove 1 && val DoubleClickTime 200 && val CamSpringLockCardinalDirections 1; }; check "the phone's settings once kept for the mouse: BAR's own again" all_m8
+mode_start touch
 names_known() {   # every app widget in the list is one the app ships, and every one it ships is in the list but the silent few
   for w in $APP_WIDGETS; do sed -n 's/^\t\tname = "\(BAR Droid [^"]*\)".*/\1/p' "$here/app/src/main/assets/bardroid/$w.lua" | head -n 1; done | sort > "$work/ships"
   { mode_names app; printf '%s\n' "BAR Droid input mode" "BAR Droid touch camera" "BAR Droid benchmark" "BAR Droid nano spray"; } | sort > "$work/lists"

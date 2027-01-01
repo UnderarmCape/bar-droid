@@ -62,7 +62,10 @@ function Start-Skirmish {
   InApp "rm -f files/bar/infolog.txt"
   & $adb shell am start -n "$pkg/.LauncherActivity" --es start skirmish | Out-Null
   # (a frame past the first second: the widgets run, the changes over can be made)
-  Wait-For { @(GameLog '^\[t=[^]]*\]\[f=0*[1-9][0-9]+\]').Count -gt 0 } 360
+  $up = Wait-For { @(GameLog '^\[t=[^]]*\]\[f=0*[1-9][0-9]+\]').Count -gt 0 } 360
+  # (the app begins a new log once the old one is large: this start's lines are all of it then)
+  if ([int]"$(InApp 'wc -l < files/logs/launcher.log 2>/dev/null')".Trim() -lt $script:from) { $script:from = 0 }
+  $up
 }
 
 # the virtual devices: uinput reads its lines from here as they are written (EV_KEY 1, EV_REL 2; REL_X 0, REL_Y 1,
@@ -81,6 +84,8 @@ function Click([int]$button) { Ev 1 @(1, $button, 1); Start-Sleep -Milliseconds 
 function Camera { Start-Sleep -Milliseconds 1300; $l = @(GameLog '\[mousecam\]')[-1]; , @([regex]::Match("$l", '\[mousecam\] (-?\d+) (-?\d+) (-?\d+)').Groups[1..3] | ForEach-Object { [int]$_.Value }) }
 function Went([scriptblock]$what) { $a = Camera; & $what; $b = Camera; [int][Math]::Sqrt([Math]::Pow($b[0] - $a[0], 2) + [Math]::Pow($b[1] - $a[1], 2) + [Math]::Pow($b[2] - $a[2], 2)) }
 function Interface { [regex]::Match("$(@(GameLog '\[mouseui\]')[-1])", '\[mouseui\] (.*) ->').Groups[1].Value }
+$pc = 'edges 1 1 double click 200 camera lock 1'
+function Settings { [regex]::Match("$(@(GameLog '\[mouseset\]')[-1])", '\[mouseset\] (.*) ->').Groups[1].Value }
 function Tap([int]$n) {
   Assert-GameInFront $adb
   $size = [regex]::Match(((& $adb shell wm size) -join " "), '(\d+)x(\d+)\s*$')
@@ -93,7 +98,7 @@ $stray = Get-StrayWidgets $adb @("mousecam_test.lua")
 if ($stray) { "[mousetest] warning: widgets on the phone that are not the app's (they run in the test's game): $($stray -join ', ')" }
 AppScript ("rm -rf $keep; mkdir -p $keep`n" + (($kept | ForEach-Object { "[ -f $_ ] && cp -p $_ $keep/`n" }) -join "") +
   "sed -i -E 's/name=.mouseOnly. value=.(true|false)./name=`"mouseOnly`" value=`"false`"/; s/(name=.firstInput.>)[a-z]+/\1touch/; /name=.mouseScale/d' shared_prefs/bardroid.xml`n" +
-  "echo 'LogFlushLevel = 0' > files/bar/dev-springsettings.cfg; true`n")
+  "printf 'LogFlushLevel = 0\nMouseDragScrollThreshold = 0.3\n' > files/bar/dev-springsettings.cfg; true`n")
 Send-AppFile $adb (Join-Path $PSScriptRoot "mouse-phone-test\mousecam_test.lua") $eye
 $script:u = $null
 try {
@@ -133,7 +138,9 @@ try {
   @(AppLog 'the mouse: held by the game') | Select-Object -Last 1 | ForEach-Object { "[mousetest] ($($_ -replace '^.*the mouse: ', ''))" }
   $learned = @(AppLog "the mouse's speed on a display of").Count
   Say ($learned -eq 1 -and @(AppLog 'held by the game.*\(a guess\)').Count -eq 0) "at the speed learned from Android's pointer" "learned $learned times"
+  Say ((Settings) -eq $pc) "BAR's own edge scrolling, double click and camera lock" "$(Settings)"
   # the middle button as on a PC: held it drags the camera, a short click locks the mouse to the camera until the next
+  # (BAR's Middle-click toggle, off in BAR's lobby settings: on for this run)
   $still = Went { Start-Sleep 1 }
   $drag = Went { Ev 1 @(1, 274, 1); Start-Sleep -Milliseconds 500; Move-Mouse 5 3 20 }
   $back = Went { Move-Mouse -5 -3 20; Ev 1 @(1, 274, 0) }
@@ -231,6 +238,9 @@ try {
   # (the mouse's first move: held at once, its speed known from the game before)
   Move-Mouse 12 6
   Say (Wait-For { @(AppLog 'the mouse: held by the game').Count -eq 1 } 6) "held from its first move, its speed remembered"
+  Say ((Settings) -eq $pc) "BAR's own edge scrolling, double click and camera lock again" "$(Settings)"
+  $edge = Went { Move-Mouse 60 0 30; Start-Sleep 1 }
+  Say ($edge -gt 100) "the map scrolls at the screen's edge" "$edge"
   Say (@(AppLog "the mouse's speed on a display of").Count -eq 0 -and @(AppLog 'held by the game.*\(a guess\)').Count -eq 0) "nothing to learn again"
   Shot "5-started-with-mouse"
   $script:ended = $true

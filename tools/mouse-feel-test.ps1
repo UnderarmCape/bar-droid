@@ -86,7 +86,10 @@ try {
   $got = @{}
   foreach ($how in "free", "hold") {
     & $adb shell "am start -n $pkg/com.underarmcape.bardroid.MouseFeel --es do $how >/dev/null 2>&1"
-    Start-Sleep -Milliseconds 2500
+    # (in front, and the mouse held: right after a game the small app took longer to come up, and missed its first moves)
+    $ready = if ($how -eq 'hold') { 'captured' } else { 'in front' }
+    for ($i = 0; $i -lt 60 -and -not (& $adb logcat -d -s "MouseFeel:I" | Select-String $ready); $i++) { Start-Sleep -Milliseconds 250 }
+    Start-Sleep -Milliseconds 1500
     Play (@(1..12 | ForEach-Object { , @(1, 0, 0); , @(2, 0, 0) }) + @(1..12 | ForEach-Object { , @(-1, 0, 0); , @(-2, 0, 0) })) 16   # (slow: the speed is learned)
     Start-Sleep -Milliseconds 800; $b = Rested 48
     if ($how -eq 'hold') { "[mousefeel] the app takes $($b.Curve)" }

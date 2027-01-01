@@ -38,6 +38,8 @@ public final class MouseFeel extends Activity {
         }, 400);
     }
 
+    @Override public void onWindowFocusChanged(boolean has) { android.util.Log.i("MouseFeel", has ? "in front" : "behind"); }
+
     @Override public void onPointerCaptureChanged(boolean has) { android.util.Log.i("MouseFeel", has ? "captured" : "released"); }
 
     @Override public boolean dispatchGenericMotionEvent(MotionEvent e) {

@@ -206,6 +206,21 @@ local function swapSettings(to)
 	return rescaled
 end
 
+-- This side's settings by the app's own names as the player has them now, looked at once a second. The engine drops a
+-- setting from springsettings.cfg as soon as it has the engine's own value, the app fills the gap with the phone's at the
+-- next start (SettingsMerge), and launch-bar.sh took that for the mouse's: from the second game on no edge scrolling, a
+-- slow double click, no camera lock (dev phone, 2027-01-01).
+local keptAs = {}
+local function keepSettings()
+	for _, s in ipairs(SETTINGS) do
+		local key, now = (side == "mouse" and "BarDroidPc" or "BarDroidPhone") .. s.key, getSetting(s)
+		if keptAs[key] ~= now then
+			keptAs[key] = now
+			Spring.SetConfigString(key, tostring(now))
+		end
+	end
+end
+
 -- All of it asked of BAR's handler at once: it queues the calls and does them in order as this frame's Update ends. Its
 -- settings file is written once, after (finish): every one of the ~40 calls writes it whole.
 local function change(to)
@@ -371,5 +386,6 @@ function widget:Update(dt)
 	if sinceOptions >= 1 then
 		sinceOptions = 0
 		addOptions()
+		keepSettings()
 	end
 end

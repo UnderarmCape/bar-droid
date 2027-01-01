@@ -420,7 +420,18 @@ mode_before() {
   UI_WAS=$(cfg_get BarDroidUiMode)
   [ "$UI_WAS" = mouse ] || UI_WAS=touch
   if [ "$UI_WAS" = mouse ]; then side=Pc; else side=Phone; fi
-  for kv in $MODE_KEYS; do k=${kv%%:*}; v=$(cfg_get "$k"); [ -z "$v" ] || cfg_set "BarDroid$side$k" "$v"; done
+  # (the phone's four, kept for the mouse's by the builds of 2027-01-01 before this one: BAR's own again)
+  if [ "$(for k in WindowedEdgeMove FullscreenEdgeMove DoubleClickTime CamSpringLockCardinalDirections; do cfg_get "BarDroidPc$k"; done | tr '\n' ' ')" = "0 0 350 0 " ]; then
+    sed -i -E '/^BarDroidPc(WindowedEdgeMove|FullscreenEdgeMove|DoubleClickTime|CamSpringLockCardinalDirections) *=/d' "$BAR/springsettings.cfg"
+  fi
+  # bardroid_mode.lua keeps them in the game. Not from the settings' own names but once, for a phone without them yet:
+  # the engine drops a setting that has the engine's own value, and the app has filled it with the phone's by now.
+  if [ "$side" = Phone ]; then
+    for kv in $MODE_KEYS; do
+      k=${kv%%:*}; v=$(cfg_get "$k")
+      [ -z "$v" ] || [ -n "$(cfg_get "BarDroidPhone$k")" ] || cfg_set "BarDroidPhone$k" "$v"
+    done
+  fi
   [ "$UI_WAS" = mouse ] || return 0
   mode_names bars | orders_now > "$SIDE_MOUSE"
   # (off stays off; on: the default, which the copies' own switches below then set)

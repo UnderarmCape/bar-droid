@@ -17,4 +17,6 @@ function widget:Update(dt)
 	local map = WG.minimap and WG.minimap.getHeight and WG.minimap.getHeight() or 0
 	Spring.Echo(string.format("[mouseui] %dx%d scale %.2f top bar %d %d %d %d minimap %d ->", w, h,
 		Spring.GetConfigFloat("ui_scale", 1) or 1, bar[1] or 0, bar[2] or 0, bar[3] or 0, bar[4] or 0, map))
+	Spring.Echo(string.format("[mouseset] edges %d %d double click %d camera lock %d ->", Spring.GetConfigInt("WindowedEdgeMove", 1),
+		Spring.GetConfigInt("FullscreenEdgeMove", 1), Spring.GetConfigInt("DoubleClickTime", 200), Spring.GetConfigInt("CamSpringLockCardinalDirections", 1)))
 end
