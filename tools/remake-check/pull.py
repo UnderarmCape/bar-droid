@@ -1,17 +1,20 @@
 """BAR's gui_buildmenu.lua, gui_ordermenu.lua, gui_mission_info.lua, gui_teamstats.lua and gui_options.lua from the
 phone's BAR release, read as the make-*.py tools read them (tools/remake-check.ps1):
     python -I pull.py <repository> <adb> <outdir>   -> <outdir>/<buildmenu|ordermenu|missioninfo|teamstats|options>.bar and .info
-ANDROID_SERIAL names the phone."""
+ANDROID_SERIAL names the phone. A folder in <adb>'s place: a BAR data folder (tools/bar-release-pull.py)."""
 import importlib.util, os, sys
 
 repo, adb, out = sys.argv[1:4]
+bar = None
+if os.path.isdir(adb):
+    bar, adb = adb, None
 for tool, name in (("make-buildmenu.py", "buildmenu"), ("make-ordermenu.py", "ordermenu"),
                    ("make-missioninfo.py", "missioninfo"), ("make-teamstats.py", "teamstats"),
                    ("make-options.py", "options")):
     spec = importlib.util.spec_from_file_location(name, os.path.join(repo, "tools", tool))
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
-    release, md5, raw = mod.bar_file(None, adb)
+    release, md5, raw = mod.bar_file(bar, adb)
     with open(os.path.join(out, name + ".bar"), "wb") as f:
         f.write(raw)
     with open(os.path.join(out, name + ".info"), "w", encoding="utf-8", newline="\n") as f:
@@ -35,7 +38,7 @@ for path in sorted(glob.glob(os.path.join(assets, "phone-*.lua.patch"))):
         name = base[len(prefix):-len(".patch")]
         mb.FILE = folder + name
         try:
-            release, md5, raw = mb.bar_file(None, adb)
+            release, md5, raw = mb.bar_file(bar, adb)
         except SystemExit:
             print("phone", folder + name, "not in BAR's release")
             continue
