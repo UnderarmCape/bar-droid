@@ -20,6 +20,7 @@ if (-not (Test-Path $git)) { $git = "git" }
 # on its own against what is allowed, so an allowed address on the same line hides nothing.
 $patterns = @{
   'a home-network address' = '\b(192\.168|10\.[0-9]{1,3})\.[0-9]{1,3}\.[0-9]{1,3}\b'
+  'a Tailscale address'    = '\b100\.(6[4-9]|[7-9][0-9]|1[01][0-9]|12[0-7])\.[0-9]{1,3}\.[0-9]{1,3}\b'
   'a user profile path'    = '[A-Za-z]:\\\\?Users\\\\?[A-Za-z0-9._-]+'
   'an e-mail address'      = '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}'
   # (an online game's start script as the engine logs it, its join password with it: a pasted log; LogRedact keeps them
@@ -31,6 +32,7 @@ $patterns = @{
 $allowedMail = 'noreply@|@example\.|@users\.noreply\.github\.com|@gnu\.org|@fsf\.org'
 $allowed = @{
   'a home-network address' = '^10\.0\.2\.'   # the Android emulator's own network (10.0.2.2 is the host)
+  'a Tailscale address'    = '(?!)'
   'a user profile path'    = '(?!)'
   'an e-mail address'      = $allowedMail
   'a join password'        = '(?!)'
@@ -62,6 +64,7 @@ if ($SelfTest) {
     $plant = @{
       'address.txt'   = "adb connect 192.168" + ".77.5:5555"
       'address10.txt' = "the router at 10.4" + ".0.1"
+      'tailscale.txt' = "adb connect 100.101" + ".7.5:4"
       'profile.txt'   = "C:\" + "Users\someone\Downloads"
       'mail.txt'      = "write to player" + "@mail.test"
       'mixed.txt'     = "noreply" + "@example.com and player" + "@mail.test"
@@ -75,6 +78,7 @@ if ($SelfTest) {
     & $git add -A 2>$null
     $found = Find-PrivateData @("plantednet")
     $want = @('address.txt: a home-network address', 'address10.txt: a home-network address',
+      'tailscale.txt: a Tailscale address',
       'mail.txt: an e-mail address', 'mixed.txt: an e-mail address', 'profile.txt: a user profile path',
       'term.txt: a private term', 'passwd.txt: a join password', 'battle.txt: a battle password')
     $missing = @($want | Where-Object { $found -notcontains $_ })
@@ -126,8 +130,9 @@ try {
   # keys, keystores, logins
   $secrets = @($files | Where-Object {
       ($_ -match '\.(jks|keystore|p12|pem|key)$' -and $_ -ne 'app/bardroid-debug.jks') -or
-      $_ -match '(^|/)(local\.properties|CLAUDE\.local\.md|bar-lobby-login[^/]*|phone-device\.txt|worklog-redact\.txt)$' })
-  Result ($secrets.Count -eq 0) "no keys, keystores, logins or local settings tracked" $secrets
+      $_ -match '(^|/)(local\.properties|CLAUDE\.local\.md|bar-lobby-login[^/]*|phone-device\.txt|worklog-redact\.txt)$' -or
+      $_ -match '^docs/(WORKLOG\.md$|worklog/)|(^|/)ic_fg(_personal)?\.png$' })   # (on this PC only, 2027-01-01)
+  Result ($secrets.Count -eq 0) "no keys, keystores, logins, local settings, work log or owner's icon tracked" $secrets
 
   # size
   $big = @($files | Where-Object { (Test-Path -LiteralPath $_) -and (Get-Item -LiteralPath $_).Length -gt 50MB })

@@ -34,7 +34,7 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
 
 ### Kailil's asks of 2027-01-01: mouse and keyboard, the launcher
 - [x] "play full BAR with mouse and keyboard ... BAR switch fully out of touch and gamepad modes and UI", "100percent ui
-  and play 100percent vanilla": `InputMode`, `bardroid_mode.lua`, launch-bar.sh's mode_before / mode_after (9bca7d98).
+  and play 100percent vanilla": `InputMode`, `bardroid_mode.lua`, launch-bar.sh's mode_before / mode_after (a0ce75be).
   Laptop: launch-bar-test, input-mode-test, settings-merge-test ALL PASS, luacheck 0, remake-check -Cdn PASS.
 - [x] "add a HARD toggle in the controls section in game and in the launcher": "Mouse and keyboard only".
 - [x] "fully rebuild the launcher menu to look like BAR's main menu ... simple and advanced toggle ... first time
@@ -75,68 +75,68 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
    or a low-memory kill ended, one PASS/FAIL/FLAKY line per test in `build\phone-round\`. Done: a baseline on HEAD in
    which every smoke test passes or carries a classified flake. (coordinator) 2026-11-22: written; a train builds
    the commit in a clean worktree (`C:\Tools\BARANDROID\train\bar-droid-app`, `-Build <commit>`), installs it and runs
-   that commit's own tests. Baseline 02347f64 (the app as 3104771e): 9 of 10 PASS; touchfix-phone-test's sea-twin
+   that commit's own tests. Baseline 8f0f2ea4 (the app as 18fa1219): 9 of 10 PASS; touchfix-phone-test's sea-twin
    case "no water or land spot in sight" FAIL twice in a row (the fixer's). Still open: the baseline all green.
-   DONE: cb78d317 (every RC fix of items 4-7 and the ALL UNITS default; the sea twin's setup mended in b484c032)
+   DONE: c452f82e (every RC fix of items 4-7 and the ALL UNITS default; the sea twin's setup mended in 786992d5)
    smoke ALL PASS, 10 of 10, no flakes (16:59-17:20, build\phone-round\20261122-1659-smoke-cb78d317.txt). On the
    Fold7 17:21 (the APK's engine phone-2026.09.03-83a8536d37, no game running); latest-build is that APK
    (github-sync.ps1 -Release -Apk, new: a train build goes up under the usual name). The full set: next, nightly.
-   6646611f (86012f7f's faction fix, item 8) smoke ALL PASS 10 of 10 (19:08, 20261122-1908-smoke-6646611f.txt); on
-   the Fold7 19:29 in place of cb78d317 (no game running, engine phone-2026.09.03-83a8536d37), latest-build updated.
-   The first full set, 715761ed (19:40-20:58, 20261122-1940-full-715761ed.txt): 25 PASS, 1 FLAKY (driverwatch: the
+   e666f402 (025ca028's faction fix, item 8) smoke ALL PASS 10 of 10 (19:08, 20261122-1908-smoke-6646611f.txt); on
+   the Fold7 19:29 in place of c452f82e (no game running, engine phone-2026.09.03-83a8536d37), latest-build updated.
+   The first full set, 242dde11 (19:40-20:58, 20261122-1940-full-715761ed.txt): 25 PASS, 1 FLAKY (driverwatch: the
    GPU driver's fault, its rerun PASS), 5 FAIL. Three were the runner's: retreat-phone-test and dgun-speed-test report
    measurements with no PASS line (every kind fell back; the D-gun walk 98 %), x11-probe needs a running game (now
-   started first: dea503f5). Real: factory-preset-test (STRAFE's place 3987 elmos off, no sway; first run since before
+   started first: 0dc84fd0). Real: factory-preset-test (STRAFE's place 3987 elmos off, no sway; first run since before
    the RC fixes; with the fixer) and overgame-phone-test once (a drag over the lobby moved the camera 11 elmos; it
-   passed in both smoke runs that day; rerun in dea503f5's smoke).
-   dea503f5 (+ a5b70023, 861a505f, 62ed4996): smoke 10 of 11 (overgame PASS: the 715761ed fail was a flake), the three
+   passed in both smoke runs that day; rerun in 0dc84fd0's smoke).
+   0dc84fd0 (+ f8da7996, 22145b50, 400e6253): smoke 10 of 11 (overgame PASS: the 242dde11 fail was a flake), the three
    reclassified tests PASS (x11-probe with a game up, retreat, dgun-speed); touchfix's sea-twin "a real tap on the water:
    its Tidal twin picked" FAIL twice (with the fixer; not a blocker, the Tidal has its own tile). factory-preset-test:
-   the phone's state (five tests turned Play upright off: bd25173a), ALL PASS after. dea503f5 on the Fold7 21:41,
+   the phone's state (five tests turned Play upright off: a1bc9fde), ALL PASS after. 0dc84fd0 on the Fold7 21:41,
    latest-build updated.
-   ccb4f0cc (item 9's libatomic fix, + 82ae55a5, bd25173a): smoke 11 of 11 with one FLAKY (dock-phone-test's circle
+   3bd7faa2 (item 9's libatomic fix, + a839cb57, a1bc9fde): smoke 11 of 11 with one FLAKY (dock-phone-test's circle
    drawn into the dock picked the Pawn behind it once, 23:17; its rerun 23:40 PASS; with the fixer), touchfix's sea twin
    PASS. The dev phone's container (new from item 9's run, without libatomic1) repaired at the train's first start:
    "installing libatomic1", 0 upgraded, "the phone engine runs again", every game after on the phone engine. On the
    Fold7 23:46 (no game running, engine phone-2026.09.03-83a8536d37; its container has libatomic1, the step a no-op
    there), latest-build updated.
-   379e98bc (item 7's menu watch, + the fixer's tests to b5cba4f7's parent): the full set 04:43-06:37
+   91e21285 (item 7's menu watch, + the fixer's tests to fb82fc60's parent): the full set 04:43-06:37
    (20261123-0443-full-379e98bc.txt), 32 of 34 PASS, the smoke set within it 12 of 12 (remake-check PASS: the morning
    check). lobbychat-phone-test FAIL: the chat box held brought up Android's "Allow ... to record audio?" over the
    lobby, not speak to chat's panel: item 9's pm clear had reset the microphone's "denied for good" (still not granted;
-   the test now leaves the hold out in that state, 40b205af; rerun PASS 06:09). pad-test -Chat FAIL once ("launch-bar.sh
+   the test now leaves the hold out in that state, 95bde4e5; rerun PASS 06:09). pad-test -Chat FAIL once ("launch-bar.sh
    never put the app's widgets in as the game's", 3.1 min, right after -Dgun and -Share passed); rerun 06:38 PASS:
    FLAKY, with the fixer if it comes back. Not on the Fold7 yet: it did not answer at 06:45 (adb over Tailscale timed
    out, no ping); installed when it is back and no game runs. On the Fold7 09:04 (back on Tailscale, Wireless
    debugging on a new port; screen off, no game; engine phone-2026.09.03-83a8536d37), latest-build updated.
    2026-11-23 (fixer): the vacuous-pass audit of 11 suites (dock, touchfix, factory-preset, menusession, pregame, types,
-   camctl, attack-ping, overgame, walls, retreat; 0efe1023 to a249e6fa), each a commit after a dev-phone PASS: a check
+   camctl, attack-ping, overgame, walls, retreat; fbbb93ae to e2c9cbcb), each a commit after a dev-phone PASS: a check
    that read nothing or found no setup now FAILs or says NOT RUN (counted in the last line), every result line printed
-   (the dock's last-20 print had hidden three FAILs). Tests only: 379e98bc stays the RC. PLAYTEST 464 was the driver's
-   aim (9b8154f5).
-   912e7b2a (Kailil 2026-11-23's asks: the unit info panel in the dock, a5506ad3 to b3af18df; the user guide,
-   ec4fa42c): smoke ALL PASS 14 of 14 with info-phone-test upright and unfolded added to the set (2026-11-24
+   (the dock's last-20 print had hidden three FAILs). Tests only: 91e21285 stays the RC. PLAYTEST 464 was the driver's
+   aim (8693569e).
+   dcc67323 (Kailil 2026-11-23's asks: the unit info panel in the dock, c358a6bb to 2d370db3; the user guide,
+   5b50bf86): smoke ALL PASS 14 of 14 with info-phone-test upright and unfolded added to the set (2026-11-24
    01:19-02:05, build\phone-round\20261124-*-smoke-912e7b2a.txt). Kailil the same night: "do not require my zfold
    for any of this ... it will not be avialble" and "after you make big changes ... treat it as a release": not on the
    Fold7; latest-build is that APK (engine phone-2026.09.03-83a8536d37). It is the RC now; item 11's checklist on it.
    Its full set 01:58-03:10 (20261124-0158-full-912e7b2a.txt): 36 of 37 PASS; attack-ping-test FAIL once ("a light
-   fight beside a busy one: its own entry": 4 entries, none at it, 18 hits there), PASS on 6e74d7d8's run at 03:48 with
+   fight beside a busy one: its own entry": 4 entries, none at it, 18 hits there), PASS on 77b6f307's run at 03:48 with
    no change to the pings' code between: a flake, watched (its rerun "one 0 elmos from it").
-   6e74d7d8 (the fixer's controller restyle, Kailil 2026-11-23: "bring the gamepad support side ... in sync visually
+   77b6f307 (the fixer's controller restyle, Kailil 2026-11-23: "bring the gamepad support side ... in sync visually
    and kinda functionally with our super optimized touch ui"): smoke ALL PASS 14 of 14 (overgame FLAKY: the GPU
    driver's fault, its rerun PASS), with attack-ping-test, pad-test -Dgun, -Share and -Chat PASS (03:14-03:56).
    latest-build is that APK (engine phone-2026.09.03-83a8536d37); not on the Fold7 (Kailil away). It is the RC now.
-   3b6936bb (the fixer's under-attack fix: attack-ping-test's flake was real, a sprawling fight's own new entries took
+   8d31696d (the fixer's under-attack fix: attack-ping-test's flake was real, a sprawling fight's own new entries took
    the one 4 s gap and a far fight went unalerted; the sprawl case FAIL 2 of 2 before, PASS 3 of 3 after): smoke ALL
-   PASS 15 of 15 (info-phone-test -Sideways added, 1d13c3d4), attack-ping-test and pad-test -Dgun, -Share, -Chat PASS
+   PASS 15 of 15 (info-phone-test -Sideways added, 94c4b2c4), attack-ping-test and pad-test -Dgun, -Share, -Chat PASS
    (04:36-05:11). latest-build is that APK. On the Fold7 05:52 (Kailil sent its Wireless debugging port at 05:50;
-   over Tailscale, no game running, the APK's engine phone-2026.09.03-83a8536d37; it had 379e98bc). It is the RC now;
+   over Tailscale, no game running, the APK's engine phone-2026.09.03-83a8536d37; it had 91e21285). It is the RC now;
    item 11's checklist on it.
-   ae0e6b0b (Kailil 2026-11-24's asks: the long press's forgiving aim, da36fc4d to ae0e6b0b, snap-phone-test in the
-   smoke set; a build option's first tap shows its numbers, 5d555d38; the fixer's D-gun full auto never on a commander,
-   19510b4f): the full set 17:40-18:52 (20261124-1740-full-ae0e6b0b.txt): 36 of 37 PASS, snap-phone-test's five
+   dbf3ce99 (Kailil 2026-11-24's asks: the long press's forgiving aim, ea34cfd5 to dbf3ce99, snap-phone-test in the
+   smoke set; a build option's first tap shows its numbers, 02c5c8c1; the fixer's D-gun full auto never on a commander,
+   fa104b74): the full set 17:40-18:52 (20261124-1740-full-ae0e6b0b.txt): 36 of 37 PASS, snap-phone-test's five
    cases in one run for the first time; touchfix-phone-test FAIL in full auto's case, its setup (4 clear places, none
-   90 degrees apart: no enemies given), the test's pick made the widest pair, 60 degrees at least (c93e9aa3), then ALL
+   90 degrees apart: no enemies given), the test's pick made the widest pair, 60 degrees at least (b03baa86), then ALL
    PASS alone on the same APK. Kailil: "I want a full release after you finish these corrections": release
    build-2026.11.24-ae0e6b0b and latest-build. Not on the Fold7 yet: Wireless debugging off (36641 refused, the scan
    found only 47820, not adb); it goes on when he is back on it. It is the RC now; item 11's checklist on it.
@@ -157,7 +157,7 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
      within 30 px and before a long press's time it is RtsTouch's ordinary tap there (a building's spot, a pick);
      camctl-phone-test's knob tap picks the Pawn under it, the camera still;
    - dock taps ignored for a moment after the dock's layout changes (selection change, energy bar in QUEUE's place),
-     as 3104771e's faction guard; [x] DONE: for 0.4 s after the dock's layout changes (its grids' kinds, the
+     as 18fa1219's faction guard; [x] DONE: for 0.4 s after the dock's layout changes (its grids' kinds, the
      selection's row, any tile's kind, unit, label or source) a tap on the dock is dropped, QUEUE and INSERT's too
      (bardroid_pad.lua); touchfix-phone-test's new case: a tap lifted on QUEUE's place as the selection goes, HEAD:
      the energy panel opened, now dropped, the same place tapped 1 s later opens it;
@@ -180,7 +180,7 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
    deliberate engine crash (SIGSEGV) on the dev phone, recorded here: what launcher.log, infolog.txt and Android's
    exit record hold; `setProcessStateSummary` with the screen and map, read back after a death. Done: a forced
    exception leaves its stack in launcher.log (a developer build's "start crashtest": 11 stack lines). (fixer, after 4-5)
-   DONE (ExitRecord, b736e9f3; tools/exitrecord-phone-test.ps1 [-EngineCrash] ALL PASS on the dev phone, 2026-11-22).
+   DONE (ExitRecord, 78338a96; tools/exitrecord-phone-test.ps1 [-EngineCrash] ALL PASS on the dev phone, 2026-11-22).
    The engine's SIGSEGV (`kill -SEGV` at frame 5626 of a skirmish on the phone engine) leaves:
    - launcher.log: the engine's CrashHandler lines with the frame and engine version ("Segmentation fault in Spring
      2026.09.03-2-g83a8536 bardroid/sim-2026.09.03", "Halted Stacktrace ... (SIGSEGV) using libunwind:"), then
@@ -207,7 +207,7 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
    applied but erred in a game: <BAR's error line>"); launch-bar-test.sh's three new cases PASS on the laptop.
    2026-11-23 (fixer): the next game seen, and it had two build menus. New tools/menusession-phone-test.ps1 (nightly
    set): the offline lobby starts two skirmishes in one engine through its own start (Chobby's StartGameFromString,
-   Spring.Reload; Spring.Reload("") back between them, as BAR's Leave), the copy broken in the first. On ccb4f0cc as
+   Spring.Reload; Spring.Reload("") back between them, as BAR's Leave), the copy broken in the first. On 3bd7faa2 as
    installed: game 1 PASS (the copy, then BAR's own on in its place), game 2 FAIL "copy running, WG.buildmenu BAR's":
    BAR's handler keeps a widget it removed for an error at its place in the saved order, so the next game loaded the
    copy again beside BAR's own. Fixed: the menu watch also switches the copy off (DisableWidget, saved); the same run
@@ -219,14 +219,14 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
    2026-11-22 (PLAYTEST.md "in-play tours"): FIXED+PLAY: the pre-game hint, QUEUE row and "+ QUEUE", INSERT on the
    commander, Back with units picked, PAUSE, the D-gun tap on an enemy, the AIM stick on a turned camera. The faction
    guard REOPENED as a BLOCKER: every faction tap of every pre-game erred (DiffTimers on seconds) and the buttons did
-   nothing; fixed in 86012f7f and FIXED+PLAY on that build. Still open: the commander warning (asked of the fixer as a
+   nothing; fixed in 025ca028 and FIXED+PLAY on that build. Still open: the commander warning (asked of the fixer as a
    retreat-phone-test case) and an AUTO RETREAT that did not fire once (after the dock's D-gun mode; the fixer
    reproduces).
-   2026-11-23 (fixer): both in 861a505f (2026-11-22 19:36, not noted here then). The retreat that did not fire was the
+   2026-11-23 (fixer): both in 22145b50 (2026-11-22 19:36, not noted here then). The retreat that did not fire was the
    pauses, not the D-gun mode (the dock's X clears the pad's mode): the catch-up estimate counted paused time, so after
    5 s paused the game read as catching up and AUTO RETREAT dropped every hit (widget:GamePaused now keeps the server's
    frame). retreat-phone-test -Commander (nightly set) plays the tour's case: the D-gun mode in and out, 12 s paused,
-   two Bulldogs in 1 s steps between 6 s pauses, then the player's Fight back for the warning. On ccb4f0cc, nine runs:
+   two Bulldogs in 1 s steps between 6 s pauses, then the player's Fight back for the warning. On 3bd7faa2, nine runs:
    the retreat 0-11 frames after half in eight, 60 frames once (02:45, its cause not kept: the case now lists the hits
    from 55 % and whether each was read as catching up). The warning check raced the Bulldogs (the Fight came back at
    0-19 %, the commander dead first in 2 runs): they are now removed for the retreat's watch (god mode for a moment:
@@ -237,16 +237,16 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
    late retreat in nine is watched by the case's per-hit lines in the nightly set). None reopened.
 9. [x] First run end to end on the dev phone from empty storage (its saves and replays backed up and put back):
    minutes and GB recorded for the release notes. (coordinator)
-   2026-11-22 22:02 (tools/fresh-install-phone-test.ps1, d3586410/88bca5e9; dea503f5's APK): the backup 459 entries,
+   2026-11-22 22:02 (tools/fresh-install-phone-test.ps1, 7947ae57/88bca5e9; 0dc84fd0's APK): the backup 459 entries,
    3.0 GB, put back whole after. Installed (container, Mesa, engine, BAR's game 3.4 GB, the lobby, the first map) in
    11.8 min on the home Wi-Fi; then a BLOCKER: the phone engine's first start ended in "libatomic.so.1: cannot open
    shared object file" (127), the first game failed and BAR's official engine ran from then on (.bardroid-phone-failed).
    The apt step never named libatomic1; older containers had it through packages the slim step removes. Fixed in
-   ccb4f0cc (the apt step installs it; a container without it gets it once at the next start, setup-container.sh "libs",
+   3bd7faa2 (the apt step installs it; a container without it gets it once at the next start, setup-container.sh "libs",
    and the phone engine set aside for it runs again). Space after: the app's data 2.69 GB (container 0.37 GB, BAR
    2.31 GB), the APK 34 MB.
-   DONE on ccb4f0cc (2026-11-22 23:44, 20261122-2344-fresh.txt; the test now also fails a first game the phone engine
-   did not play, 5e9a6d25): installed after 11.7 min, the first game's first frame after 13.4 min, on the phone engine;
+   DONE on 3bd7faa2 (2026-11-22 23:44, 20261122-2344-fresh.txt; the test now also fails a first game the phone engine
+   did not play, 4d46b68b): installed after 11.7 min, the first game's first frame after 13.4 min, on the phone engine;
    the space after: the app's data 2.69 GB (container 0.37 GB, BAR 2.32 GB: the game 3.4 GB packed, the lobby, the
    first map), the APK 34 MB; the backup (459 entries, 3.0 GB) put back, the permissions as before. For the release
    notes: about 12 minutes and 3 GB on home Wi-Fi before the first game, about 2.7 GB on the phone after.
@@ -255,37 +255,37 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
     2026-11-23 00:28: the first try ended each chunk at once (error 21): the server replays' map was gone after item 9's
     run and the bench mode downloads nothing; the container cannot download from adb either (run-as has no network).
     tools/soak-phone.ps1 now plays only the replays the phone has the content for (tools/demo-info.py), and fills the
-    other chunks with BARb against BARb, watched (b7a788ba): the server replays need their BAR version and maps fetched
+    other chunks with BARb against BARb, watched (fafc5276): the server replays need their BAR version and maps fetched
     through the app first (the lobby's Replays tab) to count. Running from 00:44: six AI chunks on Starwatcher, the
     phone engine, 29-30 fps in the first minutes.
-    The AI part, 00:44-05:16 on ccb4f0cc (build\phone-round\20261123-0044-soak.txt): six 40-min games of BARb against
+    The AI part, 00:44-05:16 on 3bd7faa2 (build\phone-round\20261123-0044-soak.txt): six 40-min games of BARb against
     BARb, watched, each to its time, all on the phone engine with the start script applied; driver refusals 0,
     low-memory kills 0, engine errors 0, thermal status 2 throughout (two steps in the first minutes of chunk 1, none
     after); fps mean 28.2, 26.5, 26.2, 27.3, 24.4, 24.6, min 16-22. No new fault class. Chunk 4 was written down as a FAIL
     ("official engine, the AI start script not applied") by the soak's own read of a launcher.log the app rotated
     mid-game: its whole 40 minutes in launcher.old.log + launcher.log have the phone engine, the script applied, no
-    refusal or error (fixed in b794947a). The mean fps fell ~4 over the four hours with the thermal status unchanged (the
+    refusal or error (fixed in bfdefbc6). The mean fps fell ~4 over the four hours with the thermal status unchanged (the
     same map and AIs each game, BARb's games differ): to watch in the replay chunks. The phone left clean (no
     dev-env.sh, widget or bench file). The server replays: BAR's own of the phone's engine and game exist again
-    (BAR's servers run test-32018-ad135b9 on 2026.09.03 today); tools/soak-fetch.ps1 (30697212) downloads the newest
+    (BAR's servers run test-32018-ad135b9 on 2026.09.03 today); tools/soak-fetch.ps1 (a4e35629) downloads the newest
     on the laptop with their maps and copies them in, and soak-phone closes background apps before a replay chunk and
-    says whether the phone kept up at 1x (2ddb7aab). Two 8v8s (Bismuth Valley 34 min, Hyperion Shale 44 min) are queued
-    after the full set on 379e98bc; "a long Medium game": the BARb-against-BARb games stand in (heavier: two armies
+    says whether the phone kept up at 1x (763cc74e). Two 8v8s (Bismuth Valley 34 min, Hyperion Shale 44 min) are queued
+    after the full set on 91e21285; "a long Medium game": the BARb-against-BARb games stand in (heavier: two armies
     the phone draws and simulates, no player).
-    The replay part, 06:41 on 379e98bc (All That Glitters 57 min, Supreme Isthmus 30 min, both 8v8 of 2026-11-23): NOT
+    The replay part, 06:41 on 91e21285 (All That Glitters 57 min, Supreme Isthmus 30 min, both 8v8 of 2026-11-23): NOT
     DONE. The dev phone left adb (USB and Wi-Fi, no ping) ~07:12, 30 min into the first; the soak wrote both chunks
-    down as PASS from empty answers (fixed: 567e9915; build\phone-round\20261123-0640-soak.txt marked INVALID). The
+    down as PASS from empty answers (fixed: dfba1ea7; build\phone-round\20261123-0640-soak.txt marked INVALID). The
     Fold7 was offline from 06:45 as well: most likely both went with Kailil. Once the phone is back: its uptime says
     whether it reset at ~07:12 (a new fault class if so; the 2026-11-03 reset was a plain skirmish), then the two
     replays again.
     Back 08:31: its battery had run out (booted 07:53 from charging, "reboot,lpm", 12 %): a game draws more than the
     laptop's USB gives (-1.3 A), and the night's ~7.5 h of chunks and trains emptied it. Not the app's; the tools now
-    wait for 45 % when under 30 % (Wait-PhoneCharge, 513622b9). What the first replay gave before (All That Glitters,
-    8v8, phone engine, 379e98bc; loaded in 3.5 min): the game kept up at 1x all 26 minutes (x0.99-1.01, never under
+    wait for 45 % when under 30 % (Wait-PhoneCharge, 0c608383). What the first replay gave before (All That Glitters,
+    8v8, phone engine, 91e21285; loaded in 3.5 min): the game kept up at 1x all 26 minutes (x0.99-1.01, never under
     x0.95), fps mean 15.9, 8-11 from minute ~22 with ~2,570 units; the GPU at its thermal cap (295-348 MHz, levels 6-7,
     96-99 % busy), thermal status 2, 660 MB available, no driver refusal or low-memory kill. The two replays again once
     charged.
-    The replay part, about 10:25-11:48 on 379e98bc (build\phone-round\20261123-0833-soak.txt; the soak waited from 21 % to
+    The replay part, about 10:25-11:48 on 91e21285 (build\phone-round\20261123-0833-soak.txt; the soak waited from 21 % to
     45 %): both PASS on the phone engine, driver refusals 0, low-memory kills 0, engine errors 0. All That Glitters ran
     its 40 minutes (the chunk's time before the replay's 57), fps mean 19.7, min 7.4, thermal status 2, battery 45 ->
     41 %. Supreme Isthmus played to its end (replay done at 39.7 min): fps mean 15.4, min 4, thermal status 3 once,
@@ -303,8 +303,8 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
 12. [ ] README known limits, KNOWN_ISSUES (the GPU driver fault, low memory in big online games, the official engine
     if BAR's servers move off 2026.09.03), CHANGELOG 0.2.0, HANDOFF.md's staleness note; the laptop's non-BAR checks.
     (coordinator)
-    2026-11-22: README "Problems" lists the three known issues (6a0ba69b; no separate KNOWN_ISSUES file), and Back's
-    new behaviour; CHANGELOG 0.2.0 has every RC fix so far (4abffa07, 536988d1); HANDOFF.md opens with a staleness note
+    2026-11-22: README "Problems" lists the three known issues (f1f46c70; no separate KNOWN_ISSUES file), and Back's
+    new behaviour; CHANGELOG 0.2.0 has every RC fix so far (f4d4ae67, 1e0251e7); HANDOFF.md opens with a staleness note
     pointing at DELIVERY, CHANGELOG, CLAUDE.md and PLAYTEST. The laptop's non-BAR checks (laptop-tests.ps1 itself is
     stopped by the no-BAR guard, so each was run on its own): luacheck 0 warnings once 18 were mended (unused
     arguments, shadowed names: bardroid_walls.lua and five test widgets, none changing behaviour), lua-locals 0 over,
@@ -330,7 +330,7 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
   - [ ] **Not run on a phone yet.** When the dev phone is back: the smoke set on this commit, with settings-phone-test
     (and the keybinds page both ways up), replay-phone-test (the column upright and sideways: BAR hides it under its
     menus now), buildbar-phone-test, touchfix-phone-test (the sea twin), stats-phone-test, dock-phone-test; then the full
-    set, a release, and the Fold7 (still on 3b6936bb).
+    set, a release, and the Fold7 (still on 8d31696d).
 
 RC done: its commit passes the smoke set (classified flakes rerun green) and the full set within 24 hours, no open
 blocker, every fixed-but-unchecked item confirmed in play or reopened, the soak with no new fault class, remake-check
@@ -367,13 +367,13 @@ boxes, the GPU driver's fault closing a frozen game).
       the shape's keys (Shift a line, Shift+Alt a grid, Shift+Alt+Ctrl a border), the finger's way its far corner, the
       dock lighting the shape, PLACE lets go (a plain drag with a shape picked, BAR's own drag, as before).
       dock-phone-test's new cases (LINE, then BORDER: picked, a press held on open ground 0.8 s, dragged 220 px; held?
-      then PLACE): on the old build all four FAIL ("picked nil, button false", nothing queued), on e3d35199 ALL PASS
+      then PLACE): on the old build all four FAIL ("picked nil, button false", nothing queued), on 61569d42 ALL PASS
       with the rest: the line 2 Solar Collectors, the border 4. The APK went on the Fold7 at 04:44 (no game running;
       --no-streaming, 123 s), github-sync -Release.
 - [x] **Back in a game is contextual**: from anywhere (the build place menu, a factory's queue, the presets, ...) Android's
       Back clears the unit selection so the bottom dock's own row shows (Commander, base, pings ...); pressed again
       there, BAR's leave-battle path with its "are you sure" question. (2026-11-20 ~04:46-05:40, dev phone, BAR
-      test-32018, 8acbde4f.) Back was Escape alone: BAR dropped the selection, the dock's menus stayed, a second press
+      test-32018, 647093c3.) Back was Escape alone: BAR dropped the selection, the dock's menus stayed, a second press
       did nothing. Now with the touch dock RtsTouch.back sends "act dock_back" with the Escape: bardroid_portrait.lua
       SP.back puts away the D-gun mode, the presets and an armed preset, the share picker, a resource panel, a factory's
       queue, MULTI's types, an armed PING, the building or order picked and the selection, and opens the menu on the
@@ -427,7 +427,7 @@ boxes, the GPU driver's fault closing a frozen game).
       top strip's foot); the strip along the top (the legend's teams, BAR's Group by team switch in a team game) now ends
       short of it: in a team game the button lay over that switch. Seen in the pictures, left for later: at the first
       open the chart titles lack their " · " ("Damage  Received"), there after a scroll. On the Fold7 2026-11-20 13:17
-      (eb3936f5's build, port 39985).
+      (5dba8f22's build, port 39985).
 - [x] **Settings' search field, tested by real taps and keys** (hardening of 2026-11-19's system, 2026-11-20 13:23-13:39,
       dev phone): tools/settings-phone-test.ps1 (new): BAR's Settings tapped on the top bar; its search field (x 254-795,
       49 high upright) tapped: focused, Android's keyboard asked (bardroid_lobby_ask.txt "keyboard g...", the app's log
@@ -450,7 +450,7 @@ boxes, the GPU driver's fault closing a frozen game).
       first Load is not the newest save, a 2026.07.04 one the phone cannot open; WG.uiScale read 2.0 over the game where
       the lobby's scale is 1.35, so taps are placed by the screen's width over Chili's). Nothing to fix; no UI polish
       due (its pictures: Replays, Load Game and the game after read right). The Fold7 timed out at 13:41 and 13:45
-      (10060), 67b915ef not on it yet.
+      (10060), ce41e675 not on it yet.
 - [x] **The one-finger camera tested by real drags** (hardening of 2026-11-19's system, 2026-11-20 14:12-14:20, dev
       phone upright): tools/camctl-phone-test.ps1 (new): the knob (791,979 r 56), the zoom rail (x 880-936, y 834-1375)
       and the turn rail (x 468-869) in RtsTouch's file; the knob dragged up: the camera's distance x1.11, down x0.90, no
@@ -522,7 +522,7 @@ boxes, the GPU driver's fault closing a frozen game).
       real fault (Mesa's own lines; the guarded close still closed them, 7 s and 6 s after the refusal, with its
       note), each after BORDER's held drag had failed; upright again ALL PASS (33), at 1080x1198 once 2 FAILED (the
       GRID's far corner not held at the dock's edge, the held LINE's PLACE nothing queued; no driver fault) and then
-      ALL PASS (33): flaky, nothing in the day's app changes touches the dock (git diff since 728cbc77: the copies,
+      ALL PASS (33): flaky, nothing in the day's app changes touches the dock (git diff since 25c81b9a: the copies,
       the lobby, DriverWatch, StatusText). factory-preset-test, types-phone-test ALL PASS. The two faults and the
       failed drags before them in docs/research/mesa-kgsl-submit-deadlock.md. UI polish, the open item: Chobby's Load
       Game showed a green Load on saves of another engine (two of 2026.07.04 among 2026.09.03 ones), which on a phone
@@ -530,7 +530,7 @@ boxes, the GPU driver's fault closing a frozen game).
       read as Chobby reads them, a row found by its date, the engine compared as Chobby does; the skin's foreground,
       tinted by borderColor, is the green). overgame-phone-test checks it: 2 greyed of 2, ALL PASS.
 - [x] **On the Fold7** (2026-11-20 17:47, Kailil's wireless debugging port 35305 over Tailscale; it had timed out from
-      13:41 to 16:19): latest-build 60f104df, BAR closed (pidof spring empty), the APK's engine
+      13:41 to 16:19): latest-build 28bca835, BAR closed (pidof spring empty), the APK's engine
       phone-2026.09.03-83a8536d37, installed in 90 s; github-sync -Release. On it since the 13:17 install: Statistics'
       chart titles, the replay column's and the lobby chat's tests, speak to chat's dark ground, DriverWatch and the app's
       state no longer moved by chat lines, Load Game's grey Load for saves of another engine. No game played since 13:17
@@ -548,7 +548,7 @@ boxes, the GPU driver's fault closing a frozen game).
       (dumpsys window) covers the zoom rail to the last column; ALL PASS, and launcher.log shows the rects follow
       Settings (gone, back) and the left-handed side (x 0-67). The dev phone has three-button navigation, so the swipe
       itself is Kailil's to feel on the Fold7 (nothing on the phone's settings changed). On the Fold7 at 18:04
-      (aa59c6fb's build, BAR closed), github-sync -Release.
+      (b59068a1's build, BAR closed), github-sync -Release.
 - [x] **Round and round: the rest of the day's tests again** (hardening, 2026-11-20 17:59-18:31, dev phone, the
       exclusion's build): attack-ping-test, walls-phone-test, replay-phone-test, stats-phone-test, settings-phone-test,
       lobbychat-phone-test ALL PASS; dgun-speed-test 99 % of a plain move's speed both through the D-gun mode and the
@@ -590,7 +590,7 @@ boxes, the GPU driver's fault closing a frozen game).
       764,563-820,1028, the icons' taps still picking the lab with the knob on), camctl-phone-test ALL PASS; its picture:
       the rail's line left of the icon, the knob clear. The two other open items next in line stay as they are: the
       dock's texture redraw (its 2026-11-17 verdict: only if a measured late game shows the dock's cost) and RB on the
-      dock's grid with a pad upright (Kailil's call, not asked for). On the Fold7 2026-11-20 20:02 (5e915ca7's build,
+      dock's grid with a pad upright (Kailil's call, not asked for). On the Fold7 2026-11-20 20:02 (d8854caa's build,
       BAR closed, not played since 19:25), github-sync -Release.
 - [x] **Round and round; a left-out type's strike clear of its count** (hardening, 2026-11-20 20:05-20:34, dev phone):
       dock-phone-test upright and at 1080x1198, factory-preset-test, types-phone-test, overgame-phone-test,
@@ -602,7 +602,7 @@ boxes, the GPU driver's fault closing a frozen game).
       (RtsTouch's gesture exclusion, the Build Bar's blocks); the widget files read ahead ~20 s into each game
       (uiRescale.readAhead) cost nothing visible in the per-second frame rates of five games (28-31 in those seconds,
       one dip to 26). Every open item left waits on Kailil (his test or his call), on a live microphone (speak to chat's
-      restart race), or is parked (see 19:57). On the Fold7 2026-11-20 20:37 (ecebf1e0's build, BAR closed, not played
+      restart race), or is parked (see 19:57). On the Fold7 2026-11-20 20:37 (bcc0badf's build, BAR closed, not played
       since 20:02), github-sync -Release.
 - [x] **Under attack: a light fight beside a busy one got no entry** (hardening of the day's attack pings, 2026-11-20
       20:40-21:23, dev phone): the round first: attack-ping-test, walls-phone-test, camctl-phone-test,
@@ -618,7 +618,7 @@ boxes, the GPU driver's fault closing a frozen game).
       units is looked at no more than once every 2 s, at most 4 a frame (ATTACK.LOOK, BUDGET; the units seen forgotten
       once a minute): a busy fight's units are each looked at now and then, the light fight's first hit gets its turn.
       The fix: its own entry 2 of 2 (27 and 30 hits, the busy fight still on); the rest of the test ALL PASS. On the
-      Fold7 2026-11-20 21:27 (5fcad075's build, BAR closed, not played since 20:37), github-sync -Release.
+      Fold7 2026-11-20 21:27 (9abc986b's build, BAR closed, not played since 20:37), github-sync -Release.
 - [x] **LOCAL UNITS over only left-out types brought every left-out type back** (hardening of the day's ALL UNITS
       left-out types, 2026-11-20 21:29-21:57, dev phone): the round first: dock-phone-test upright and at 1080x1198,
       factory-preset-test, overgame-phone-test, driverwatch-phone-test, touch-phone-test, lobby-phone-test, pad-test
@@ -631,7 +631,7 @@ boxes, the GPU driver's fault closing a frozen game).
       Pawns given far off and the camera on them, LOCAL UNITS tapped: the Pawns back in and picked; then ALL UNITS at
       home: the Maces still out) FAILED on the build before (the Maces back: 9 picked); now only the list's types come
       back (bardroid_portrait.lua), ALL PASS twice (7 picked, the Maces left out). On the Fold7 2026-11-20 22:02
-      (1f4ea320's build, BAR closed, not played since 21:27), github-sync -Release.
+      (df3f327b's build, BAR closed, not played since 21:27), github-sync -Release.
 - [x] **Round and round; factory presets, camctl and the attack badge read** (hardening, 2026-11-20 22:05-22:27, dev
       phone): attack-ping-test (with its busy and light fights), walls-phone-test, camctl-phone-test, replay-phone-test,
       stats-phone-test, settings-phone-test, lobbychat-phone-test, buildbar-phone-test ALL PASS; dgun-speed-test 98 %
@@ -664,7 +664,7 @@ boxes, the GPU driver's fault closing a frozen game).
       BAR's message line on any console line holding the engine's save words, and a player's chat is one (online
       every phone in the game would show it). driverwatch-phone-test now says those words as chat, then makes a real
       save (deleted after): on the build before "Game saved" twice; now only a line that begins with the engine's
-      words counts, once, the real save's, ALL PASS twice. On the Fold7 2026-11-20 23:44 (56ff79fe's build, BAR
+      words counts, once, the real save's, ALL PASS twice. On the Fold7 2026-11-20 23:44 (b41c8879's build, BAR
       closed, not played since 22:02), github-sync -Release.
 - [x] **Chat could fake the chat box's system lines and BAR's Autoquit countdown** (hardening, 2026-11-20 23:47 to
       2026-11-21 00:27, dev phone): the round first: dock-phone-test upright and at 1080x1198, factory-preset-test,
@@ -682,7 +682,7 @@ boxes, the GPU driver's fault closing a frozen game).
       ALL PASS twice. A third run met the GPU driver's real fault (Mesa's own lines, 47 s in, 30 s after the test's real
       pause and save), which the test blamed on chat: it now says a real fault plainly. The lobby widget's other Chobby
       wraps (the popup's words, the drop-down's height) act on nothing a player types. On the Fold7 2026-11-21 00:33
-      (dae3578c's build, BAR closed, not played since 23:44), github-sync -Release.
+      (141a3b41's build, BAR closed, not played since 23:44), github-sync -Release.
 - [x] **Another player's widget could take every phone's fingers off the game** (hardening, 2026-11-21 00:36-01:32,
       dev phone): the round first: attack-ping-test, walls-phone-test, camctl-phone-test, replay-phone-test,
       stats-phone-test, settings-phone-test, lobbychat-phone-test, buildbar-phone-test ALL PASS; dgun-speed-test 100 %
@@ -701,7 +701,7 @@ boxes, the GPU driver's fault closing a frozen game).
       the game: "1", then "0"), dock-phone-test and touch-phone-test ALL PASS (its stand-in for BAR's lobby now writes
       the lobby widget's file too). The test's chat-box count follows: BAR pauses a singleplayer game while the lobby is
       over it, so its check is that no line shown as the game's own begins like chat (the tools line names its first
-      word). On the Fold7 2026-11-21 01:38 (6604ab43's build, BAR closed, not played since 00:33), github-sync -Release.
+      word). On the Fold7 2026-11-21 01:38 (13a84d3d's build, BAR closed, not played since 00:33), github-sync -Release.
 
 #### The release overhaul (Kailil, 2026-11-21 ~01:20: "Conduct massive overhaul loops on the entire bar android port. Look for things to Harden. Deprecated things we have sunset. Bloat, etc. We are releasing this in the next 4 days.")
 Four read-only audits of the whole port (2026-11-21 01:25-01:40): the Java app's retired code, the Lua and scripts'
@@ -992,9 +992,9 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       status-text-test (laptop, pure Java) checks 23 rule cases, ALL PASS; bridge-phone-test ALL PASS twice (both files
       refused and not written, the replay refused, the third connection closed, the lobby's manifest download allowed);
       the real lobby: replay-phone-test, lobby-phone-test, overgame-phone-test ALL PASS, its manifest downloads "done".
-      On the Fold7 2026-11-21 02:17 (513c0cd2's build with the dev hooks, the compressed dex and the bridge; 31.7 MB; BAR
+      On the Fold7 2026-11-21 02:17 (f6299e92's build with the dev hooks, the compressed dex and the bridge; 31.7 MB; BAR
       closed), github-sync -Release. (Correction, 02:20: the notes of the 01:38 and 02:17 installs said "not played since
-      00:33"; Kailil played 01:02-01:20 on dae3578c: BAR updated test-32010 -> test-32018 at the lobby's start, then a
+      00:33"; Kailil played 01:02-01:20 on 141a3b41: BAR updated test-32010 -> test-32018 at the lobby's start, then a
       15-minute online game, SpeedMetal BAR V2, ended normally; no driver fault, watchdog or app error. One BAR error: its
       Notifications widget failed to load, below. Only pidof had been read before those installs: the log now first.)
 - [x] **Item 2: others' words in the engine's log, every shape** (2026-11-21 02:20-02:59): StatusText.isChat knew a
@@ -1023,7 +1023,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       WG.notifications unchecked, and the main widget had not loaded.) remake-check PASS (2 blocks on test-32018); dev phone: the widget loads, "phone version of
       LuaUI/Widgets/snd_notifications.lua (LuaUI): 2 patches", no "Failed to load". A game with a unit taken out was not
       staged (BAR's tweakdefs would have to remove it): the block is BAR's own idiom. On the Fold7 2026-11-21 03:05
-      (eb319e7d's build; its log last at 01:20, BAR closed), github-sync -Release. Regression round (02:21-02:46, dev
+      (37409f53's build; its log last at 01:20, BAR closed), github-sync -Release. Regression round (02:21-02:46, dev
       phone, the build before these two): dock-phone-test upright and at 1080x1198, factory-preset-test,
       types-phone-test, overgame-phone-test, touch-phone-test, lobby-phone-test, pad-test -Online, bridge-phone-test ALL
       PASS.
@@ -1242,14 +1242,14 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       proof widget picking the commander and logging first person, a virtual pad holding LB + L3, then gone): HEAD's
       build turned first person on at frame 500 and kept it after "gamepad disconnected"; this one on at frame 520,
       off at frame 610 right after the pad went, "pad only" cleared. pad-test, -Dgun, -Online, dock-phone-test upright
-      and lobby-phone-test ALL PASS on it (17:05-17:16; round B on b0533e07 before it, 16:34-16:56: ALL PASS).
+      and lobby-phone-test ALL PASS on it (17:05-17:16; round B on 7b5e8c33 before it, 16:34-16:56: ALL PASS).
 - [x] **Item 27: the pad let go of when the window loses focus** (2026-11-21 17:20-17:57): GameActivity's
       onWindowFocusChanged releases the pad when the window loses focus without a pause (the notification shade, split
       screen's other half: the stick's own release goes to the window that has focus), and ControllerBridge takes a
       cancelled joystick stream as a let-go. On the dev phone (a temporary proof widget logging the camera's heading, a
       virtual pad holding the right stick, the shade down 2.5 s later, the stick let go under it, the shade up again,
       the pad gone 10 s after the let-go): HEAD's build kept turning the camera for 15 s after the let-go (0.4 to 29.0,
-      until the pad went); this one stopped as the shade came down (4.286 from then on). Round A on HEAD 4f09daef before it
+      until the pad went); this one stopped as the shade came down (4.286 from then on). Round A on HEAD df46a4d0 before it
       (17:24-17:53): ALL PASS.
 - [x] **Item 28: the touch log begun anew without losing a gesture** (2026-11-21 17:52-18:20): RtsTouch makes the new
       log 500 ms after a lift, and only if no finger is down by then (the widgets have read the lift's lines), and the
@@ -1289,7 +1289,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       controls hold (a building's drag keys, QUEUE's Shift, QUEUE+INSERT's Alt unless a LINE's drag keeps it up). On the
       dev phone upright (the same proof widget): QUEUE tapped on the dock (Shift down in the game), then a Shift key press
       and release (input keyevent): HEAD's build had Shift up after it, QUEUE still lit; this one kept it down.
-      HEAD 4a99fcd8 (items 27-33) on the dev phone: round B (18:41-19:04) and touch, dock upright, camctl, lobby,
+      HEAD 73d09e0e (items 27-33) on the dev phone: round B (18:41-19:04) and touch, dock upright, camctl, lobby,
       factory, pad and pad -Online (19:28-19:43) ALL PASS. (A first run of the latter, 19:08-19:28, overlapped another
       round on the phone: both took the lock under one name, which lets its holder in; rerun alone.)
 - [x] **Item 34: the menu copies' remake stays within Lua's 200 locals** (2026-11-21 19:00-19:52): the build menu
@@ -1314,7 +1314,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       build said "first start of engine 2026.09.03 ... (last good: engine 2026.07.04 ...); rolled back if it fails
       within 120 s", good 2026.07.04; the first-check change alone (old pin) "starting engine 2026.09.03", good
       2026.09.03; both the same with no engine step. updater-test ALL PASS.
-      Round A on HEAD 80562d9f (items 27-35, 39; 2026-11-21 19:57-20:26): ALL PASS.
+      Round A on HEAD 84e3773e (items 27-35, 39; 2026-11-21 19:57-20:26): ALL PASS.
 - [x] **Item 44: Install / Update ends its service and notification** (2026-11-21 19:58-20:28): GameService closes the
       service after Install / Update as after a game (a Stop meanwhile closes through closeGently), and a start whose
       install failed closes it too (play returned before its try/finally). On the dev phone (the launcher's Install /
@@ -1339,8 +1339,8 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       state put back after, the launcher opened): HEAD's build said "Not installed, idle", this one "Not installed: tap
       Install / Update".
       The Fold7 (Wireless debugging's new port 36899 from Kailil, over Tailscale; its last game, a lobby session,
-      ended 12:07 with exit 0; no game running) has HEAD 54cba210's build since 20:41 (items 27-35, 39, 41, 42, 44; its
-      first since 08:41's 9768b8f1); latest-build too. Round B on HEAD 54cba210 (20:37-21:00): ALL PASS.
+      ended 12:07 with exit 0; no game running) has HEAD 3ebd3600's build since 20:41 (items 27-35, 39, 41, 42, 44; its
+      first since 08:41's cb10e4eb); latest-build too. Round B on HEAD 3ebd3600 (20:37-21:00): ALL PASS.
 - [x] **Item 50: the build's Mesa is not saved as the player's choice** (2026-11-21 20:55-21:01): Prefs.save leaves the
       Mesa URL out when it is the build's default (DEFAULT_MESA_URL; one saved before, as on every phone today, goes at
       the next save), so the next app's newer Mesa is not pinned away; a note at the default says the old one joins
@@ -1360,7 +1360,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       each throwing once from the track after 16 MB of sound (~85 s, in the game) and logging the FIFO's bytes read
       every 10 s, a skirmish each on the dev phone: HEAD's ended its stream at the failure, a new one opened with
       nothing read after it, the game on without sound (frame 1745); this one "AudioTrack failed ... the stream goes
-      on", "a new AudioTrack" a second later, 16.9 MB to 26.3 MB read over the next 50 s. Round A on HEAD 96d4c0cb
+      on", "a new AudioTrack" a second later, 16.9 MB to 26.3 MB read over the next 50 s. Round A on HEAD ff99717e
       (21:07-21:36): ALL PASS.
 - [x] **Item 54: Stop ends a stalled download at once** (2026-11-21 21:33-21:44): Downloader keeps the connection in
       use and cancel() disconnects it (a cancel between redirect hops ends it too; the cut connection's error reads
@@ -1380,7 +1380,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       and the maps kept; no maps folder) and log-redact-test's ("MyPassWd"): HEAD's LogRedact failed the mixed case, its
       MapStore had nothing to clear; this one ALL PASS. On the dev phone, a 5 MB maps/zz_cut_test.sd7.tmp six hours
       old planted, then a skirmish started: HEAD's build left it; this one removed it ("a cut-off map download removed:
-      zz_cut_test.sd7.tmp (5 MB)"). (Round A on 4f65e229 before it, 15:58-16:27, bridge-phone-test's new cases
+      zz_cut_test.sd7.tmp (5 MB)"). (Round A on 338694e1 before it, 15:58-16:27, bridge-phone-test's new cases
       included: ALL PASS, no driver fault.)
 - [x] **Item 23: the lobby bridge survives another app's messages** (2026-11-21 15:30-15:45): a line nested deeper than
       32 (BridgeRules.depth: its { and [ outside strings; the lobby's own nest 3) is refused before org.json sees it,
@@ -1400,7 +1400,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       new case (pr-downloader ending 5 through the stand-in: the tag not updated, its package kept, the line naming
       storage; any other failure "not everything updated, see log" as before) ALL PASS with the rest. On the dev phone
       with it: lobby-phone-test, pad-test, factory-preset-test ALL PASS, the update's start lines as before (round B on
-      725bcba9 before it, 15:13-15:36: ALL PASS, no driver fault).
+      ca345d75 before it, 15:13-15:36: ALL PASS, no driver fault).
 - [x] **Item 21: the Updater's judgement of a first start** (2026-11-21 14:35-14:55): launchEnded rolls an update back
       only when the start failed before BAR's lobby or a game came up (the lobby's widgets loading in the run's
       infolog: Updater.lobbyRan), keeps the set on a clean end, a game frame, or a lobby that ran past the two-minute
@@ -1410,7 +1410,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       21: undecided; a crash while a skirmish loaded at 130 s with no frame: undecided; the lobby up 3 minutes then a
       crash: kept): HEAD's Updater failed the first two (rolled back; kept as good), this one ALL PASS with the rest.
       On the dev phone with it: lobby-phone-test, pad-test, factory-preset-test ALL PASS, the update's start lines as
-      before. (Round A on 2a2ae0fe before it, 14:32-15:00: ALL PASS, no driver fault.)
+      before. (Round A on d68d701e before it, 14:32-15:00: ALL PASS, no driver fault.)
 - [x] **Item 17: a map name typed in another case starts the map** (2026-11-21 14:00-14:25): the launcher's map field is
       free text; "starwatcher_1.0" counted as on the phone (Installer.hasMap lowercases and joins with "_"), the start
       script took it as typed, and the engine, whose lookup is exact, ended the skirmish within seconds (on the first
@@ -1484,7 +1484,7 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       Set back on (the app stopped, its settings file), both ALL PASS. Noted for the tests: the ones that tap by hand
       could check GameActivity is in front before each tap. overgame-phone-test's summary now counts "the test did not
       finish" (it said "ALL PASS" under that line).
-- [x] **Round B, 2026-11-21 09:58-10:54** (dev phone, HEAD 78d5f06a's code): camctl, replay, stats, settings, lobbychat,
+- [x] **Round B, 2026-11-21 09:58-10:54** (dev phone, HEAD ef9b9693's code): camctl, replay, stats, settings, lobbychat,
       buildbar ALL PASS; dgun-speed and retreat done. attack-ping-test failed once ("a light fight beside a busy one: its
       own entry": 4 entries, none at the solar, 18 hits on it), then ALL PASS twice: 1 in 3, the case's timing (each unit
       looked at once every 2 s, at most 4 a frame) against the busy fight; noted for after the release. walls-phone-test
@@ -1520,14 +1520,14 @@ stand-in way), in a skirmish; phone-bench.ps1 -Profile changes the screen's brig
       pump, AudioPump, the process readers, PerfLog, LogShare, LoadPictures, LobbyBridge and the import threads catch
       what they run, and the Android calls that can return null are checked.)
 - [x] **On the Fold7** (2026-11-20 12:35, Kailil's new wireless debugging port 39985 over Tailscale, a relay): latest-build
-      18e85202, the day's ten queue items and the hardening since (no game played on it since the 04:44 install: two
+      57878209, the day's ten queue items and the hardening since (no game played on it since the 04:44 install: two
       app starts, no error lines, 0 ANRs and crashes). Tested first on the dev phone with the same app code:
       dock-phone-test ALL PASS (twice, 33), factory-preset-test, types-phone-test, attack-ping-test ALL PASS,
       retreat-phone-test (on 9/14 alive, off 8/14), walls-phone-test with two failures of its own making (an extra
       Sentry given over a queued wall, which the engine dropped; no spot found at that start for the last case): the
       test fixed. github-sync -Release: the APK as latest-build.
 - [x] **Factory presets**: a factory given a preset's formation: every unit it builds joins that formation, the
-      formation growing however many are built. (2026-11-20 ~05:56-06:40, dev phone, BAR test-32018, e36aff35.) A
+      formation growing however many are built. (2026-11-20 ~05:56-06:40, dev phone, BAR test-32018, 492df259.) A
       factory picked (one that builds units that move): PRESETS in its orders; a preset, a tap (or a drawn line) on the
       map; from then on each unit it builds goes to a place of its own in that formation there (a frame after it comes
       out, the factory's own orders in first) and, there, goes side to side on repeat at once. The formation grows
@@ -1696,22 +1696,22 @@ same, that stays the simpler way.
         The flag stayed set until a lobby started from the launcher (his last check was 20:21), and the launcher shared
         the icon's task, so once shown the icon brought it back without asking StartActivity. Now the flag is cleared
         as the launcher shows for it (once), and LauncherActivity has a task of its own (StartActivity's closes
-        itself). Dev phone, flag set, icon taps by `monkey`: the launcher, Home, then the lobby (fdb4fe9, sent).
+        itself). Dev phone, flag set, icon taps by `monkey`: the launcher, Home, then the lobby (b3ee711, sent).
         BAR's Alpha set that evening: engine 2026.07.04 (unchanged), lobby test-4674 (the dev phone's), game
         test-31908-af896c5 (the dev phone has test-31836). The four copies' patches all find their places in
         test-31908's files (GitHub at af896c5: build menu 26, order menu 12, mission info 4, team stats 3), so the
         missed adjustment is one of launch-bar.sh's config checks (`layer_miss`), named in the Fold7's launcher.log.
         A review of the warning's code (11-11 ~01:10) found a stale case, not the Fold7's (its engine did not change): a
         newer engine's springsettings miss stayed counted after a rollback to the older engine; now it counts only
-        while that engine plays (797e625, updater-test). The miss is named on the line under the warning, smaller and
-        grey (0dafd9e). With updates off the last check's line no longer repeats "(automatic updates off)" over "BAR
+        while that engine plays (617d6de, updater-test). The miss is named on the line under the warning, smaller and
+        grey (56db7af). With updates off the last check's line no longer repeats "(automatic updates off)" over "BAR
         updates: only with Install / Update".
       - **Presets from the void** (review, 11-11 ~01:20): a preset's drag that began over no ground (the void past
         the map's edge, upright at the top of the view near an edge) was lost whole, the preset still armed; the aim
-        now begins where the finger reaches the ground (68f62ea). dock-phone-test drags STRAFE from the void by the
+        now begins where the finger reaches the ground (cd16ee1). dock-phone-test drags STRAFE from the void by the
         nearest edge (the old build: no orders; the new: 2 fights each) and, after its build stage lost the commander
         in 2 runs of 5 (the dock's menu not open 4 s after the first tap, so the spot's tap picked the ground), taps
-        again with a note and waits for the building before its spot (8be7fec): ALL PASS. Its timings since (1dd18f6;
+        again with a note and waits for the building before its spot (065433b): ALL PASS. Its timings since (3ad02ed;
         3 runs: the menu 0.5-1.0 s after the first tap, the building 0.26-0.5 s after the second): the lost commander
         not seen again. `-Shots` keeps screenshots of the placing panel, the D-gun mode and a preset's aim
         (build\dock-*.png). From one: an armed preset looked like nothing on the dock once its note had gone, so
@@ -1721,7 +1721,7 @@ same, that stays the simpler way.
         BAR on a PC some time.
       - **The D-gun's walk stop over a shot** (review, 11-11 ~02:15): fired while walking, then the stick let go: the
         stop held back over the shot went out 0.6 s later and dropped a shot still turning, walking into range or
-        waiting for energy; a shot ordered after the last step now ends the walk itself (12ae122; pad-test -Dgun's
+        waiting for energy; a shot ordered after the last step now ends the walk itself (aa897fb; pad-test -Dgun's
         new case: the old build sent a move over the shot, the new none). The infolog and launcher.log of the evening's
         games: BAR's own warnings only, and the lobby's two downloads failing offline. Polish from the -Shots
         screenshot: in full auto the stick's red aim line and target ring pointed at a spot AUTO ignores; they are
@@ -1828,7 +1828,7 @@ same, that stays the simpler way.
       - **A preset's drag lifted over the dock** (11-11 ~05:45): it was sent to the ground hidden behind the dock. Lifted
         there it now backs out ("STRAFE: NOT SENT, DRAG TO THE DESTINATION"), the preset still armed for another drag.
         dock-phone-test's new case (a drag from the map onto the dock: 0 fights, still armed), then STRAFE as before:
-        ALL PASS. (The Fold7 out of AirDrop's reach since 03:10: no build sent tonight after 9e4e462.)
+        ALL PASS. (The Fold7 out of AirDrop's reach since 03:10: no build sent tonight after 2865e9e.)
       - **A path drawn on into the dock** (11-11 ~06:00): BAR's right drag (units picked, a drag on the game) went on
         behind the dock and let go there: the order's end on ground the dock hides (Pawns' goals down to y 482 with the
         dock's top at 974). RtsTouch now holds the drawing point at the dock's top edge, moves and release. Dev phone,
@@ -1860,7 +1860,7 @@ same, that stays the simpler way.
         of "Offline" for their few seconds). Dev phone: Next and Advanced clear, the note at the top right;
         lobby-phone-test ALL PASS. The upright Skirmish screens after (Game Type, Difficulty, Faction, and Advanced's
         battle room: teams, map, options, Start in reach) looked over: nothing of the app's to change.
-      - **The phone tests after the dock-edge and tap changes** (11-11 ~06:45, dev phone, f169632's build):
+      - **The phone tests after the dock-edge and tap changes** (11-11 ~06:45, dev phone, 2a1b878's build):
         touch-phone-test, pad-test, -Online, -Dgun, -Share, -Chat, lobby-phone-test, fp-save-test, with
         dock-phone-test just before: ALL PASS.
       - **BAR's top bar buttons upright** (found 11-11 ~07:30, dev phone, a lobby skirmish upright on Onyx Cauldron):
@@ -1910,7 +1910,7 @@ same, that stays the simpler way.
         on after it. Every save holds the game about 4.5 s on the dev phone and leaves nothing picked; the same
         sideways with BAR's own Save button (the app's widget not in it), so BAR's or the engine's way, left as it is.
       - **The Fold7 reached again, its logs read** (11-11 ~09:25, Kailil: "Try the fold again"; adb over Tailscale on
-        Wireless debugging's new port, found by trying the ports; no BAR running, so today's build b220f4f installed).
+        Wireless debugging's new port, found by trying the ports; no BAR running, so today's build 365623c installed).
         Its launcher.log (to 11-10 23:56) answered the two open questions:
         - *The adjustment that did not apply* was the order menu copy: removed by BAR in one game on 11-05 23:29, its
           mark named only BAR's file, so BAR's own order menu ran there through every app update since. The mark names
@@ -1924,10 +1924,10 @@ same, that stays the simpler way.
           last run played 9.5 minutes, so its next start keeps a27e1c0e, and the app update there clears the bad mark.
           updater-test ALL PASS (four new cases).
         The build with both and the next item installed on the Fold7 at 09:43 (no BAR running), after dock-phone-test
-        ALL PASS on the dev phone; bd75ca1's at 09:56 (Kailil: "Send the latest to the fold"). Its first start, 10:00:
+        ALL PASS on the dev phone; 1e57b8e's at 09:56 (Kailil: "Send the latest to the fold"). Its first start, 10:00:
         "the app was updated: ... another try", "the last run of ... a27e1c0e ran 572 s with a game and ended from
         outside: judged now", "... started fine", then "starting" (no longer "first start"), BAR's test-31908-af896c5
-        up to date; "order menu: the app's copy of BAR's", no ANDROID LAYER line. The sweep on bd75ca1's build, dev
+        up to date; "order menu: the app's copy of BAR's", no ANDROID LAYER line. The sweep on 1e57b8e's build, dev
         phone: pad-test -Share, -Online, -Dgun, lobby-phone-test, dock-phone-test ALL PASS.
         The Fold7's 10:00 start on BAR's newer release (test-31908-af896c5): all four copies in BAR's place, the build
         menu's made again on the phone for BAR's changed file (9dde14ed), no ANDROID LAYER line. The dev phone stays on
@@ -1956,7 +1956,7 @@ same, that stays the simpler way.
       - **INSERT with a factory** blocked its +1 / +5 / +20 (BAR's CommandInsert makes a CMD.INSERT, which a factory's
         queue does not take): with only factories picked no CommandInsert key, the dock gives Alt (BAR's alt-click to
         the queue's front). **The upright loading bar** across the screen, BAR's words fitted; **Free memory** on the
-        loading screen of a game the lobby starts too (4f640bd).
+        loading screen of a game the lobby starts too (bd8f1ce).
       - **No IDLE UNITS or IDLE BUILDER buttons**, the idle units list gone. **The idle builders in the groups row**,
         at its right: one tile per type (BAR's builders, as its Idle Builders widget counts them), its idle count at the
         top right; a tap picks the nearest unvisited one from the middle of the view and the camera goes there, taps on
@@ -1992,7 +1992,7 @@ same, that stays the simpler way.
         rests there, and the order menu copy under the dock showed its tooltip for 2.5 s, "Patrol" or "Fire at will",
         of its own hidden button under the pointer, not the dock's. None over the dock now (make-ordermenu.py,
         tooltipShows). Dev phone: Hold pos tapped, nothing shown a second later. dock-phone-test, touch-phone-test ALL
-        PASS. On the Fold7 at 12:41 (89f5471's build, BAR not running there), with the batch above.
+        PASS. On the Fold7 at 12:41 (aa892d6's build, BAR not running there), with the batch above.
       - **A review of the batch** (11-11 ~13:00): PING stayed armed after units were picked, so the next map tap was a
         ping, not theirs: it disarms as the home grid goes (dev phone: PING, COMMANDER, a map tap: deselected, no ping).
         A ping's release that never came could have eaten a later dock tap (reset at each press). A GRID held after a
@@ -2149,10 +2149,10 @@ same, that stays the simpler way.
       the lobby stayed whole at the screen's size each time (the X server keeps a full-screen window at the screen's
       size, patch 0003), and the next start came back Borderless (springsettings.cfg Fullscreen 0, WindowBorderless 1).
       Left as they are. The Lobby tab upright fits too (the longest label just clears its checkbox).
-- [x] **The phone tests after the night of 2026-11-12** (~05:50, dev phone, the build of 11ec9a2 with all that night's
+- [x] **The phone tests after the night of 2026-11-12** (~05:50, dev phone, the build of 079147a with all that night's
       changes: the upright spectating cameras, the share list, the lobby's Replays row, the launcher's map list and
       status line): dock-phone-test, touch-phone-test, fp-save-test, lobby-phone-test, pad-test (plain, -Online, -Dgun,
-      -Share, -Chat) and pace-test all pass, ~16 minutes in all. Again at ~08:15 on the build of 960b3d1 (the
+      -Share, -Chat) and pace-test all pass, ~16 minutes in all. Again at ~08:15 on the build of 14c4fb0 (the
       container on the phone's time zone, Save keeping the selection and saying so): all 10 pass.
 - [x] **The phone tests after the evening's changes** (2026-11-10 ~21:50, dev phone; and 11-11 ~00:30 on the build
       with the lobby pointer patch, the icon's task and the updater's retry: fp-save-test, pad-test -Chat, dock-phone-test,
@@ -2371,13 +2371,13 @@ Added 2026-11-10 ~05:00 (with screenshots):
       resignation: the awards came up; a replay is the way to see it.)
 - [x] **The 2026.09.03 phone engine's APK: on the Fold7, the folded turn quick again** (2026-11-18 ~16:05, after
       the engine session's gate passed; Kailil ~13:30: "do everything required to get that functionality running"):
-      the APK from main 1195062c carries only phone-2026.09.03-83a8536d37 (37.9 MB). Dev phone (BAR test-31992):
+      the APK from main 05e3a4d6 carries only phone-2026.09.03-83a8536d37 (37.9 MB). Dev phone (BAR test-31992):
       launch "phone engine: phone-2026.09.03-83a8536d37"; sideways, a folded turn (wm size 1080x1080 and back) "21
       widgets loaded again in 1079 ms" and "747 ms (no reload)"; upright the top bar's Settings opens the app's own
       ("Loading widget from mod: BAR Droid settings", BAR's Options not loaded): the tab grid over the full-width
-      list, the close button, the screen's width; touch-phone-test (the void's cases with af1535eb), dock-phone-test,
+      list, the close button, the screen's width; touch-phone-test (the void's cases with df6ca837), dock-phone-test,
       pad-test ALL PASS. The Fold7 refused its last port (39645) at ~16:05; on Kailil's new port it took the APK at
-      17:38 (no game running; --no-streaming, 62 s), github-sync -Release: latest-build e9a3e090, built from 1195062c.
+      17:38 (no game running; --no-streaming, 62 s), github-sync -Release: latest-build e1b66ffa, built from 05e3a4d6.
       His first game (17:40-17:51, the lobby, then a skirmish against an inactive AI, ~9 min, folded): launch "phone
       engine: phone-2026.09.03-83a8536d37 (not yet proven on this phone)", BAR test-31992; six folded turns in a row
       (2096x900 ↔ 896x2100) each "21 widgets loaded again in" 561-1010 ms "(no reload)", BAR's own ViewResize after
@@ -2399,7 +2399,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       kept from the box, no curl line in it, all 96 in the file, an engine line starting "* " still shown. The maps moved
       aside put back. touch-phone-test, lobby-phone-test and status-text-test ALL PASS; BAR's own load warnings in
       every game since 2026-10-28 (yardmaps, shield.energyupkeep, groundflash_anim) looked into: BAR's content, the
-      official engine's days too. With it StatusText's stray comment back on isResultNote. The APK from main ea8f9f7c
+      official engine's days too. With it StatusText's stray comment back on isResultNote. The APK from main c4e43820
       (phone engine phone-2026.09.03-83a8536d37) went on the Fold7 at 04:28 (no game running; --no-streaming, 90 s),
       github-sync -Release.
 - [x] **PerfLog, LoadPictures and Share logs go on past a RuntimeException** (hardening, 2026-11-20 ~02:08-02:14, dev
@@ -2411,7 +2411,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       With that every background thread the app starts catches what it meets. Dev phone: Share logs zipped (1851 KB in
       653 ms) and showed its sheet, closed with Back; a Play vs AI skirmish's minute line "[perf] thermal 0, headroom
       0.66; GPU 295 MHz of 615 ..." at 02:12, its loading pictures set with no error. No UI polish this run (the
-      launcher and the share sheet looked over). The APK from main 8e1136c4 (phone engine phone-2026.09.03-83a8536d37)
+      launcher and the share sheet looked over). The APK from main eab6fb1b (phone engine phone-2026.09.03-83a8536d37)
       went on the Fold7 at 02:14 (no game running; --no-streaming, 85 s), github-sync -Release.
 - [x] **The pad's pump, the lobby bridge and the sound pump go on past a RuntimeException** (hardening, 2026-11-20
       ~01:47-02:05, dev phone, BAR test-32018; the Fold7 not played since 01:39). The pad's pump below, then the rest of
@@ -2421,9 +2421,9 @@ Added 2026-11-10 ~05:00 (with screenshots):
       one read; the sound pump logs (the first three) and opens the stream again; a track not set up is released and
       the sound drained ("AudioTrack not set up"). HangDump's reads and the replay import already catch theirs; left
       for a next run, catching only their I/O errors: PerfLog's minute thread, LoadPictures' and LogShare's. Dev phone: lobby-phone-test and touch-phone-test
-      ALL PASS, "stream 48000 Hz, 2 ch, 16-bit" and "lobby connected" as before. The APK from main 5c140dee (phone
+      ALL PASS, "stream 48000 Hz, 2 ch, 16-bit" and "lobby connected" as before. The APK from main 498506be (phone
       engine phone-2026.09.03-83a8536d37) went on the Fold7 at 02:05 (no game running; --no-streaming, 87 s; the one
-      from 2b76483d at 01:58 before it), github-sync -Release.
+      from 309d8717 at 01:58 before it), github-sync -Release.
 - [x] **The pad's pump goes on past a tick that throws** (hardening, 2026-11-20 ~01:47-01:58, dev phone, BAR
       test-32018; the Fold7 not played since 01:39, its Android reports still none for the app). After Proc's reader,
       the app's other long-lived threads looked over for the same hazard: ControllerBridge's pump (the pad's packets,
@@ -2432,7 +2432,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       throws is logged (the first three, "a pad tick failed, going on") and the next one runs (a packet that failed
       stays due, tried again a tick later). Dev phone: a temporary throw in the first three ticks with a pad: the three
       lines, then pad-test ALL PASS; the clean build's pad-test ALL PASS. The runs at 01:43-01:47 reviewed
-      ReplayImportActivity and Proot: nothing to fix. No UI polish this run. The APK from main 2b76483d (phone engine
+      ReplayImportActivity and Proot: nothing to fix. No UI polish this run. The APK from main 309d8717 (phone engine
       phone-2026.09.03-83a8536d37) went on the Fold7 at 01:58 (no game running; --no-streaming, 82 s).
 - [x] **The engine's output read on past a line whose handling throws** (hardening, 2026-11-20 ~01:26-01:40, dev
       phone, BAR test-32018; the Fold7 not played since 01:01, its Android reports still none for the app). Proc
@@ -2445,7 +2445,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       removed after). touch-phone-test ALL PASS on the clean build. The runs between 01:05 and 01:24 reviewed AudioPump,
       PerfLog, SettingsMerge, KeyboardShortcuts, SplashPicture, LoadPictures, XServer, BuildMenuPatches and BarApp's
       start: nothing to fix. No UI polish this run (the launcher's screens looked over, nothing out of place). The APK
-      from main 9119bd05 (phone engine phone-2026.09.03-83a8536d37) went on the Fold7 at 01:39 (no game running;
+      from main a0f327c0 (phone engine phone-2026.09.03-83a8536d37) went on the Fold7 at 01:39 (no game running;
       --no-streaming, 79 s), github-sync -Release.
 - [x] **The hang dump read before the driver's fault closes the game; the map hint in plainer words** (hardening,
       2026-11-20 ~00:47-01:01, dev phone, BAR test-32018; the Fold7 not played since 00:09, its Android reports still
@@ -2458,14 +2458,14 @@ Added 2026-11-10 ~05:00 (with screenshots):
       running | R (running)", the others in futex, clock_nanosleep or pselect6 waits), exit 137, the launcher's note
       (widget removed after). touch-phone-test and status-text-test ALL PASS. UI polish (launcher screenshot): the Play
       vs AI map's hint "... as BAR lists it, with the version (it is downloaded)" reads "... any map's name and version
-      as BAR lists it: a map not here is downloaded", two lines upright. The APK from main e3ae4ca0 (phone engine
+      as BAR lists it: a map not here is downloaded", two lines upright. The APK from main d54e9e12 (phone engine
       phone-2026.09.03-83a8536d37) went on the Fold7 at 01:01 (no game running; --no-streaming, 89 s), github-sync
       -Release.
 - [x] **The phone tests on the night's last build** (hardening, 2026-11-20 ~00:12-00:20, dev phone, BAR test-32018,
-      the APK from clean main dbb4cb59; the Fold7 not played since 00:09, its Android reports still none for the app).
+      the APK from clean main 8544c98d; the Fold7 not played since 00:09, its Android reports still none for the app).
       GameService reviewed for main-thread work after the ANR: its installs and starts run on its worker thread, Stop
       only signals the processes. lobby-phone-test, touch-phone-test, dock-phone-test and pad-test ALL PASS; no new ANR
-      on the dev phone through them (3, all from before 6eebf8b8). No UI polish this run.
+      on the dev phone through them (3, all from before 9614fdbf). No UI polish this run.
 - [x] **The launcher's map list read off the main thread** (hardening, 2026-11-20 ~00:02-00:08, dev phone; the Fold7
       not played since 2026-11-19 23:56, its Android reports still none for the app). After the ANR, the launcher's
       other main-thread work reviewed: the Play vs AI map list read the engine's archive cache (4.4 MB, 65 archives,
@@ -2475,11 +2475,11 @@ Added 2026-11-10 ~05:00 (with screenshots):
       (LauncherActivity.loadMapsInBackground, "map list made again: 39 maps (53 ms, off the main thread)"). Dev phone:
       the launcher started, the line in its log, a tap on the map field listed the maps as before; the settings
       unchanged. The 1.5 s ticker's work (status, installed check, update summary) is small file checks. On the Fold7
-      at 00:09 (BAR not running): the APK from clean main dbb4cb59; github-sync -Release.
+      at 00:09 (BAR not running): the APK from clean main 8544c98d; github-sync -Release.
 - [x] **Android's own reports on both phones: no ANR, no crash of the app on the Fold7** (hardening, 2026-11-19
       ~23:59-00:05; the Fold7 not played since 23:56). dumpsys dropbox on the Fold7: data_app_anr none,
       data_app_crash none for the app, data_app_native_crash one, of another app (not BAR Droid). The dev phone: no app
-      crash or native crash; its three ANRs are the log box's, fixed in 6eebf8b8. Nothing else feeds every log line to
+      crash or native crash; its three ANRs are the log box's, fixed in 9614fdbf. Nothing else feeds every log line to
       the main thread (Log's one listener is the launcher's; the engine's lines are read on their own thread). No UI
       polish this run.
 - [x] **The launcher stopped answering in front of a running game: its log box laid out again at every line**
@@ -2496,7 +2496,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       append; the box is made from Log's last lines each time the launcher is shown (it heard nothing while hidden).
       Dev phone: Play vs AI, the launcher brought to the front at once and left there through the game's loading for
       90 s: no new ANR (3 before, 3 after), the box filling and following with its indent, the launcher answering.
-      On the Fold7 at 23:56 (BAR not running): the APK from clean main 6eebf8b8; github-sync -Release.
+      On the Fold7 at 23:56 (BAR not running): the APK from clean main 9614fdbf; github-sync -Release.
 - [x] **The camera knob in the layout editor, after the day's camera changes: as built** (hardening, 2026-11-19
       ~23:31-23:40, dev phone upright, BAR test-32018; the Fold7 not played since 23:11). One of his test's items,
       checked on the dev phone: /hud typed in the app's chat box opened the layout editor ("Camera knob" outlined, its
@@ -2537,7 +2537,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       note is only in memory after a real fault, so its lines are counted, not shown). The launcher's other exit notes
       are a line each. Hunted: the launcher's GL check on the dev phone, "GL check: Adreno 740 (Freedreno), OpenGL 4.3,
       Mesa 27.0.0-devel" in two lines, the version kept whole. status-text-test ALL PASS. On the Fold7 at 23:11 (BAR not
-      running): the APK from clean main cfed1869; github-sync -Release.
+      running): the APK from clean main fdb0b500; github-sync -Release.
 - [x] **The GPU driver's fault met on the dev phone and closed as planned; the game type's line above the turn rail;
       the launcher back without its keyboard** (hardening, 2026-11-19 ~22:36-23:00, dev phone, BAR test-32018; the
       Fold7 not played since 22:19). UI polish: in a replay upright the game type's "Victory condition" line sat on
@@ -2554,7 +2554,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       layout (the settings' scroll view handed it to its first field, the map's, whose focus opens the list). Dev
       phone: the field tapped (keyboard up), Home, the launcher again: no keyboard, no list; a tap on the field brings
       both back; the settings unchanged (autoUpdate false, Starwatcher). On the Fold7 at 23:02 (BAR not running): the
-      APK from clean main b59ef347; github-sync -Release.
+      APK from clean main 0285f683; github-sync -Release.
 - [x] **A lobby skirmish's pre-game upright with the camera controls: nothing to fix** (hardening, 2026-11-19
       ~22:22-22:33, dev phone, BAR test-32018, the quick Skirmish 1v1 on Onyx Cauldron 2.2.2, draft start positions;
       the Fold7 not played since 22:19, its launcher.log only the app process starting at 22:16). Hunted after the quit
@@ -2574,7 +2574,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       runs, zoomed the camera ("zoom" lines). Now hiddenNow also asks WG.teamstats and WG.missioninfo isvisible().
       Dev phone: Statistics open, the file "none", the same drag no zoom; closed, the knob and rails back;
       dock-phone-test and touch-phone-test ALL PASS. On the Fold7 at 22:19 (BAR not running): the APK from clean main
-      ef7bdde8; github-sync -Release.
+      7b4815f7; github-sync -Release.
 - [x] **BAR's quit screen: the camera knob and rails stand aside, its Quit button answers** (hardening, 2026-11-19
       ~21:38-21:55, dev phone upright, BAR test-32018; the Fold7 not played since 21:35). First the rest of the phone
       tests on 32018: pad-test -Dgun, -Chat and pace-test ALL PASS (the whole set green on it). Checked and not a
@@ -2585,7 +2585,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       is up (bardroid_camctl.lua hiddenNow: WG.topbar.showingQuit, as BAR's own panels ask; "none" to RtsTouch). Dev
       phone: the quit screen open, bardroid_camctl.txt "none" and no rails or knob drawn ("GAME PAUSED" clear); Stay,
       back as before; Quit tapped where the knob lies: the game ended ("engine exited (0)"); dock-phone-test and
-      touch-phone-test ALL PASS. On the Fold7 at 22:02 (BAR not running): the APK from clean main fb8e68df;
+      touch-phone-test ALL PASS. On the Fold7 at 22:02 (BAR not running): the APK from clean main be480292;
       github-sync -Release.
 - [x] **The phone tests on BAR test-32018; Load Game's version broken at its hyphen** (hardening, 2026-11-19
       ~21:13-21:35, dev phone upright; the Fold7 not played since 21:10). After the BAR update the run's hunt was the
@@ -2594,7 +2594,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       Load Game's Game Version column upright broke "BAR-31992-e7a6cff" after its last hyphen, "BAR-31992-" over
       "e7a6cff"; now, where the version is wider than its column, it is broken there by the app, "BAR-31992" over
       "e7a6cff" (upright.saveRows). Dev phone: the rows so; lobby-phone-test ALL PASS. On the Fold7 at 21:35 (BAR not
-      running): the APK from clean main 1eec91e3; github-sync -Release.
+      running): the APK from clean main f1b9bed3; github-sync -Release.
 - [x] **The dev phone on BAR test-32018; the copies remade for it; Statistics' last time label whole** (hardening,
       2026-11-19 ~20:52-21:10). The Fold7 (port 44111) not played since the 20:51 install. His 17:08 game's 2 min 48 s
       load was the other players: the phone loaded in ~30 s (its "[Game::Load]" at 5:04 of the log, the last player's
@@ -2606,7 +2606,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       the axis's end the right column's "0:30" was cut to "0:3" at the window's edge; the Graphs hook of the copy now
       also moves a time label that would pass its chart's right edge in to end at it (graph.lua drawGrid,
       tools/make-teamstats.py). Dev phone: Flow and Combat's right column "0:30" whole, no errors; remake-check PASS.
-      On the Fold7 at 21:10 (BAR not running): the APK from clean main fbc2d07e; github-sync -Release.
+      On the Fold7 at 21:10 (BAR not running): the APK from clean main a6460c14; github-sync -Release.
 - [x] **The Fold7 on today's build again** (2026-11-19 20:51): Kailil gave its new wireless debugging address at
       ~20:48, an address on a home network the laptop is not on (timed out); the port over Tailscale,
       100.x.y.z:44111, answered (SM-F966N). His logs since the 13:55 install: an online game 17:08-17:38 (joined,
@@ -2614,8 +2614,8 @@ Added 2026-11-10 ~05:00 (with screenshots):
       the end at up to ~2,900 units (slowest frames 48-115 ms), no errors or warnings from the app's widgets or the
       engine, no SIGSEGV; back in the lobby at its end, then swiped away: "asked the engine to quit", "the engine quit
       in 1407 ms", the replay 3.0 MB, its infolog kept (logs/infolog-20261119-173813.txt); the app opened again at 19:16,
-      nothing after. Nothing to fix. Installed with BAR not running: the APK from clean main 16e48e9e (phone engine
-      phone-2026.09.03-83a8536d37), everything from d44e02dd to 16e48e9e for his test; github-sync -Release.
+      nothing after. Nothing to fix. Installed with BAR not running: the APK from clean main a98610cb (phone engine
+      phone-2026.09.03-83a8536d37), everything from 4c95c563 to a98610cb for his test; github-sync -Release.
 - [x] **Replays in the lobby over a game as in the lobby** (hardening, 2026-11-19 ~20:35-20:45, dev phone upright,
       offline; the Fold7 still refused port 38389). The lobby over a game is a lobby of its own in the game's engine,
       and the walk that finds Replays' row (Open Folder made Add, its tooltip, upright.replayPanel for the rows' fixes;
@@ -2637,7 +2637,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       and Delete apart, the new one too, the dates "2026-11-19 20:28"; lobby-phone-test ALL PASS.
 - [x] **In a game, a tap on Settings' search field brings up Android's keyboard** (hardening, 2026-11-19 ~19:56-20:15,
       dev phone upright, a skirmish; the Fold7 still refused port 38389). touch-phone-test and dock-phone-test ALL PASS
-      on b26cd195 (the turn rail's build). Then Settings' Control tab upright (the "Camera with one finger" rows whole);
+      on deeccd4f (the turn rail's build). Then Settings' Control tab upright (the "Camera with one finger" rows whole);
       a tap on its search field gave it focus but no keyboard came up (only the three-finger double tap had one). Now
       the Settings copy's search field, pressed, asks for it through bardroid_touch.lua's WG.BarDroidAskKeyboard in the
       lobby's file (bardroid_lobby_ask.txt, "keyboard g<id>"; tools/make-options.py, regenerated --adb), and RtsTouch
@@ -2675,7 +2675,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **The server list's search box with Android's keyboard; its hint "Search"** (hardening, 2026-11-19
       ~17:13-17:25, dev phone upright, fake servers offline; the Fold7 still refused port 38389). A tap on the search
       box brought up the keyboard, "duel" typed filtered the list to the one Duel server, Back put the keyboard away,
-      a tap on that row ringed it (the ring of 01712624 in a filtered list), the filter cleared after. UI polish (its
+      a tap on that row ringed it (the ring of 2d91e81c in a filtered list), the filter cleared after. UI polish (its
       screenshots): the box's hint, Chobby's "Search for lobby, map ...", was cut at the box's edge upright, "Search
       for lobby, ma"; "Search" where it does not fit (upright.serverRows). lobby-phone-test ALL PASS.
 - [x] **The picked server ringed in the server list** (Kailil, 2026-11-19 ~17:03, with a screenshot of the list, a
@@ -2686,12 +2686,12 @@ Added 2026-11-10 ~05:00 (with screenshots):
       the details window and the bar, taps going through; gone with Close, a join, the list going away. Dev phone,
       fake servers in Chobby's own list offline: a tap on "flow | 1v1" ringed it under its details, Next twice moved
       the ring two rows down to "Duel - Any map - Ranked", Close took it away. lobby-phone-test ALL PASS.
-- [x] **pad-test -Dgun and -Chat on 3f767e95; "Update check today 07:33"** (hardening, 2026-11-19 ~16:56-17:05, dev
+- [x] **pad-test -Dgun and -Chat on f86a181f; "Update check today 07:33"** (hardening, 2026-11-19 ~16:56-17:05, dev
       phone upright; the Fold7 still refused port 38389). pad-test -Dgun (v0.8.5's D-gun mode through the app's
       clicks) and -Chat (speak to chat's sends, the touch log for the microphone) ALL PASS. UI polish (the launcher):
       a check made today reads "Update check today 07:33" (Updater.summary), not a date to compare with the phone's;
       updater-test has the case, ALL PASS.
-- [x] **touch-phone-test and lobby-phone-test on fcc78899; the Settings copy's long names down to 70 %** (hardening,
+- [x] **touch-phone-test and lobby-phone-test on 1868569b; the Settings copy's long names down to 70 %** (hardening,
       2026-11-19 ~16:34-16:55, dev phone upright; the Fold7 still refused port 38389). Both ALL PASS on the build with
       the RtsTouch watch change. The nudge path read for the dock-edge case: a nudge keeps its spot and draws it where it
       is, a building nudged under the dock waits there until nudged back (no change). UI polish (the in-game Settings'
@@ -2786,7 +2786,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       after the refusal line, "engine exited (137)", the note (removed after). UI polish (the launcher after it): the
       hang dump's ~22 thread lines ("[hang] 20419 ? | ? | ? | ?") filled the log box under the note; they go to the
       shared logs only (HangDump, Log.detail). touch-phone-test ALL PASS on the clean build; the APK from main
-      1bdd9823 went on the Fold7 at 13:55 (73 s; BAR closed), github-sync -Release.
+      8a778c0f went on the Fold7 at 13:55 (73 s; BAR closed), github-sync -Release.
 - [x] **Today's lobby code, its costs: lobby requests only off a game, the lobby's searches only after a press; a
       long Settings caption clear of its box** (hardening, 2026-11-19 ~13:20-13:40, dev phone upright; the Fold7 not
       played since 13:17). A review of the day's code: RtsTouch's lobby requests (lobbyAskWatch) started 3 s of checks
@@ -2798,7 +2798,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       before, the search box's tap brings up the keyboard. UI polish (screenshot of the lobby's Settings upright):
       "Show Battles with Test Engine Versions" ran up to its box; a checkbox's caption with under 12 before its box in
       a smaller size of its font, Chobby's back with the rows (settingsRows). lobby-phone-test ALL PASS. The APK from
-      clean main 0503b86b went on the Fold7 at 13:36 (107 s; BAR closed), github-sync -Release.
+      clean main 3bffc271 went on the Fold7 at 13:36 (107 s; BAR closed), github-sync -Release.
 - [x] **An online room's SPADS strip upright, clear of Playing and Ready; the launcher's log box without the disk
       check's "Error"** (hardening, 2026-11-19 ~13:05-, dev phone upright; the Fold7 not played since 13:02). Kailil's
       screenshot of an online room: BAR's SPADS strip (Autobalance, BalanceMode, Preset over Balance, Lock, Unlock; in
@@ -2810,15 +2810,15 @@ Added 2026-11-10 ~05:00 (with screenshots):
       in a skirmish room as an online room has it: labels 86 and 94 wide ending before their boxes, the strip to 416 and
       the right column from 415. UI polish (launcher screenshot): the engine's "Warning: [IsPathOnSpinningDisk] Error
       'No such file or directory' ..." twice in the log box at every start (its disk check; the container has no such
-      file) goes to launcher.log only (Log.quiet). lobby-phone-test ALL PASS; the APK from clean main 51bc9e30 went
+      file) goes to launcher.log only (Log.quiet). lobby-phone-test ALL PASS; the APK from clean main 96a9ff75 went
       on the Fold7 at 13:17 (83 s; BAR closed since 12:55, not played since 13:02), github-sync -Release.
-- [x] **128b8182 on the Fold7; his online game's empty replay** (2026-11-19 ~13:00-13:05). The APK from clean main
-      128b8182 (phone-2026.09.03-83a8536d37) went on the Fold7 at 13:02 (93 s), BAR closed since 12:55; github-sync
+- [x] **609c7d45 on the Fold7; his online game's empty replay** (2026-11-19 ~13:00-13:05). The APK from clean main
+      609c7d45 (phone-2026.09.03-83a8536d37) went on the Fold7 at 13:02 (93 s), BAR closed since 12:55; github-sync
       -Release. His log since 11:43: online games joined and left four times ("the game ended: back in the lobby"),
       folded turns 562 ms, once 3387 ms (12:36); no error from the app's widgets, no SIGSEGV. His last game (online,
       12:32-12:55) left a replay of 0 bytes: it never logged "finished loading" either, so GameService counted it as
       loading for all 23 minutes, and the swipe from recent apps at 12:55 skipped the quit that writes the replay
-      (closeGently: "still loading: stopped at once") and killed it. 5c5fcefb's first-frame check (that game had frames,
+      (closeGently: "still loading: stopped at once") and killed it. f111eb3f's first-frame check (that game had frames,
       10183 by 12:40) ends the loading there now, so a swipe or Stop saves such a game's replay.
 - [x] **The lobby's text boxes: a tap for the keyboard, a long press on a chat's box for speak to chat** (Kailil,
       2026-11-19 ~12:42: "Allow double tap or tap on the chat in the lobby to allow you to ooen the android keyboard to
@@ -2837,7 +2837,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       phone during the run (not the app's); closed with Back, nothing on it pressed.
 - [x] **The battle room's rules box, its buttons to the right; the server list's counts; no loading screen over the
       lobby after a game; the camera rails off the replay speed column** (2026-11-19 ~11:39-, dev phone upright;
-      1e4a1918 went on the Fold7 at 11:43, github-sync -Release). Kailil (~12:00, an online room on the Fold7): "There
+      c49eb29d went on the Fold7 at 11:43, github-sync -Release). Kailil (~12:00, an online room on the Fold7): "There
       needs to be wayyyy more space for the lobby special conditions and rules section (the section thabsays ranked =
       1) ... a bunch of free space on the right side. Can yiu love the buttons i circle to the right side?": Chobby's
       modoptions summary was a strip of one line ("Defend Combat Stance = 1") under the middle column's five buttons and
@@ -2858,46 +2858,46 @@ Added 2026-11-10 ~05:00 (with screenshots):
       loaded too. The run's own item: in a replay, left-handed, the zoom rail lay over BAR's speed column (0.5x to 8x,
       their taps the rail's) and the turn rail over "skip" (dev phone screenshot); the rails and the knob now stand past
       any of WG.BarDroidTapPanels' panels on that edge (bardroid_camctl.lua edgeInset).
-- [x] **1569f22b on the Fold7; the phone tests on it; dock-phone-test's Area Mex case** (2026-11-19 ~11:06-11:37, dev
-      phone upright; the run's UI polish too). The Fold7: no game since 10:58; the APK from clean main 1569f22b loaded a
-      skirmish on the dev phone, then went on the Fold7 at 11:10 (72 s); github-sync -Release: latest-build 1569f22b.
+- [x] **01990950 on the Fold7; the phone tests on it; dock-phone-test's Area Mex case** (2026-11-19 ~11:06-11:37, dev
+      phone upright; the run's UI polish too). The Fold7: no game since 10:58; the APK from clean main 01990950 loaded a
+      skirmish on the dev phone, then went on the Fold7 at 11:10 (72 s); github-sync -Release: latest-build 01990950.
       touch-phone-test and pad-test ALL PASS on it; dock-phone-test failed its Area Mex case three runs in four (0 mex
       orders): with its spots kept off the camera knob, the next metal spot lay under the wind's details, which the case
       before opens and which stay 15 s, and the tap was theirs (any press closes them; one on them is theirs, as meant).
       WG.BarDroidPortrait.windClose (tools) and the test widget closes them first; -Shots also takes Area Mex's armed and
-      drawn screens (1b941664): ALL PASS, 2 mex orders. UI polish: the knob's Settings description names "/hud in the
+      drawn screens (0b139175): ALL PASS, 2 mex orders. UI polish: the knob's Settings description names "/hud in the
       chat" beside three fingers held (same commit; dev phone screenshot).
-- [x] **5cbc2e9a on the Fold7; the camera controls away while a pad or a mouse is the input** (2026-11-19
+- [x] **29879abb on the Fold7; the camera controls away while a pad or a mouse is the input** (2026-11-19
       ~10:54-11:08, dev phone upright; the run's UI polish too). The Fold7: no game since 10:44 (its shade in front);
-      the APK from clean main 5cbc2e9a loaded a skirmish on the dev phone, then went on the Fold7 at 10:58 (83 s);
-      github-sync -Release: latest-build 5cbc2e9a. With a gamepad or a mouse BAR's own screen comes back, and the knob
+      the APK from clean main 29879abb loaded a skirmish on the dev phone, then went on the Fold7 at 10:58 (83 s);
+      github-sync -Release: latest-build 29879abb. With a gamepad or a mouse BAR's own screen comes back, and the knob
       stood over its panels with no finger to use it: bardroid_camctl.lua hides the knob and rails while
-      WG.BarDroidInput (bardroid_touch.lua, the app's "src" lines) is pad or mouse (8ed42fcd). Dev phone: "src pad" in
+      WG.BarDroidInput (bardroid_touch.lua, the app's "src" lines) is pad or mouse (db015ad7). Dev phone: "src pad" in
       the touch log, bardroid_camctl.txt "none"; the next tap, the knob back.
-- [x] **59dadadc on the Fold7; the camera knob in the layout editor** (2026-11-19 ~10:40-10:55, dev phone upright;
-      the run's UI polish too). The Fold7: no game since 10:30 (Firefox in front); the APK from clean main 59dadadc
+- [x] **fed85789 on the Fold7; the camera knob in the layout editor** (2026-11-19 ~10:40-10:55, dev phone upright;
+      the run's UI polish too). The Fold7: no game since 10:30 (Firefox in front); the APK from clean main fed85789
       loaded a skirmish on the dev phone with the camera controls, then went on the Fold7 at 10:44 (84 s); github-sync
-      -Release: latest-build 59dadadc. Then the layout editor (opened by a probe through WG.BarDroidLayout): "Camera
+      -Release: latest-build fed85789. Then the layout editor (opened by a probe through WG.BarDroidLayout): "Camera
       knob" outlined with the other panels, but a tap on it to pick it and a drag to move it went to the camera
       ("camheld knob" in the touch log, the knob unmoved): bardroid_camctl.txt still listed it. While the editor is open
-      the widget draws the knob and rails and tells RtsTouch none (06bf6eca). Dev phone: the knob picked (its bar:
+      the widget draws the knob and rails and tells RtsTouch none (a6299c2b). Dev phone: the knob picked (its bar:
       Camera knob, Size, Reset, Done), dragged (dx -0.30, dy 0.14), + to 108 %, Reset back to its place; after Done the
       knob takes the camera's touches again.
-- [x] **76ac3d12 on the Fold7; the knob and rails in a lobby game's pre-game; shorter Settings rows** (2026-11-19
+- [x] **69cd1755 on the Fold7; the knob and rails in a lobby game's pre-game; shorter Settings rows** (2026-11-19
       ~10:26-10:45, dev phone upright). The Fold7: no game since 10:17 (its shade in front); the APK from clean main
-      76ac3d12 loaded a skirmish on the dev phone with the camera controls, then went on the Fold7 at 10:30 (70 s);
-      github-sync -Release: latest-build 76ac3d12. A skirmish from the lobby (Isidis Crack), its pre-game: the dock's
+      69cd1755 loaded a skirmish on the dev phone with the camera controls, then went on the Fold7 at 10:30 (70 s);
+      github-sync -Release: latest-build 69cd1755. A skirmish from the lobby (Isidis Crack), its pre-game: the dock's
       pre-game buttons (UNDO LAST, CLEAR QUEUE, the factions, PING) below, the knob and the rails in the map's corner
       above it, over no panel of BAR's. Seen there: BAR's "Pick a starting location within the green area then click
       Ready" is drawn over the Settings window (another of BAR's widgets, not gui_pregameui): left. UI polish: under
       "Camera with one finger" the rows "Camera controls on the left / colour / sensitivity" ran up to their controls
-      upright; now "Controls on the left", "Controls colour", "Controls sensitivity" (3eca354b; dev phone screenshot).
+      upright; now "Controls on the left", "Controls colour", "Controls sensitivity" (bff32eb4; dev phone screenshot).
 - [x] **Line, grid and border drags queue as BAR's do; Play upright names the knob and rails** (hardening, 2026-11-19
       ~10:21-10:25). With PLACE now a plain click without QUEUE, the drags still hold Shift: the engine builds a line or
       rectangle only while the queue key is down (recoil 2026.09.03 GuiHandler.cpp GetCommand: GetBuildPositions from the
       press only under GetQueueKeystate(); a single building otherwise), so on a PC too a line joins the queue; left as
       they are. UI polish: the launcher's "Play upright" adds "Over the map a knob and edge rails zoom and turn with one
-      finger (in a game: Settings, Control)" (c95ef8da; dev phone screenshot). The Fold7: no game since 10:17.
+      finger (in a game: Settings, Control)" (64f6c357; dev phone screenshot). The Fold7: no game since 10:17.
 - [ ] **The one-finger camera's second build: left side, speed-sensitive, half rails, Minimal in white or the dock's
       grey; PLACE without QUEUE replaces the queue: built, his test pending** (Kailil, 2026-11-19 ~09:30: "allow a
       toggle in the settings also to swap the sides of the bars. for left handed people too. ... make the sensitivity
@@ -2919,7 +2919,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       picked. dock-phone-test (its blocked spot picks the building again; its spots keep off the knob and rails),
       touch-phone-test, pad-test ALL PASS. Line, grid and border drags still hold Shift (BAR's build drag). On the
       Fold7 (Tailscale, port 38389 now; the 192.168.143.x address he gave is not reachable from the laptop) at 10:17
-      (67 s); github-sync -Release: latest-build 343d7504. His game on the first build (09:30-09:37, the lobby, a
+      (67 s); github-sync -Release: latest-build f502989f. His game on the first build (09:30-09:37, the lobby, a
       skirmish on Death Valley): the phone engine, "BAR Droid camera controls" loaded (knob on, rails on), Stop asked the
       engine to quit, "the engine quit in 5625 ms", launch-bar.sh ended after it, its replay 51 KB, a new
       infolog-20261119-093703.txt; no error from the app's widgets, no SIGSEGV.
@@ -2945,32 +2945,32 @@ Added 2026-11-10 ~05:00 (with screenshots):
       Switching the knob off in Settings took it away at once, the rails stayed, the value saved; on again sideways,
       the knob at the bottom left. touch-phone-test, dock-phone-test and pad-test ALL PASS with both on. For his test:
       both on the Fold7, folded and unfolded, upright and sideways; which to keep, the gains, the knob's place.
-- [x] **c961de81 on the Fold7; Play upright names the camera pad's zoom and turn** (2026-11-19 ~08:38-08:48, dev
-      phone upright). The Fold7: no game since 08:26; the APK from clean main c961de81 (only
+- [x] **15ad8636 on the Fold7; Play upright names the camera pad's zoom and turn** (2026-11-19 ~08:38-08:48, dev
+      phone upright). The Fold7: no game since 08:26; the APK from clean main 15ad8636 (only
       phone-2026.09.03-83a8536d37) loaded a skirmish on the dev phone and ended with exit 0, then went on the Fold7 at
-      08:44 (88 s); github-sync -Release: latest-build c961de81. UI polish: the launcher's "Play upright" said only "a
+      08:44 (88 s); github-sync -Release: latest-build 15ad8636. UI polish: the launcher's "Play upright" said only "a
       camera pad"; it names the one-finger zoom and turn now ("drag to pan; double tap and hold, then slide up or down to
-      zoom, sideways to turn"; c9886b79, dev phone screenshot). No hint on the dock itself (Kailil 2026-11-16 had its
+      zoom, sideways to turn"; 928823bd, dev phone screenshot). No hint on the dock itself (Kailil 2026-11-16 had its
       label removed).
-- [x] **3ea7c59f on the Fold7; the launcher's map list with the keyboard up** (2026-11-19 ~08:21-08:36, dev phone
+- [x] **b2153b69 on the Fold7; the launcher's map list with the keyboard up** (2026-11-19 ~08:21-08:36, dev phone
       upright; the run's UI polish too). The Fold7: no game since 08:07 (YouTube in front); the APK from clean main
-      3ea7c59f (only phone-2026.09.03-83a8536d37) loaded a skirmish on the dev phone and stopped cleanly (exit 0), then
-      went on the Fold7 at 08:26 (97 s); github-sync -Release: latest-build 3ea7c59f. Then the launcher's Play vs AI map
+      b2153b69 (only phone-2026.09.03-83a8536d37) loaded a skirmish on the dev phone and stopped cleanly (exit 0), then
+      went on the Fold7 at 08:26 (97 s); github-sync -Release: latest-build b2153b69. Then the launcher's Play vs AI map
       field: a tap brought the keyboard up and the list of maps over the field itself (the name being typed hidden under
       it), and the keyboard's coming re-filtered it by the field's text, so the list then held only the map already
       picked. The list is a third of the screen high at most now (240 dp), above or below the field, and
       LauncherActivity.MapAdapter lists every map while the field holds one's exact name, else those with the typed text
-      anywhere in the name (29ffd19c). Dev phone: a tap, every map over the keyboard with the field in sight; "ravine":
+      anywhere in the name (3c840ee0). Dev phone: a tap, every map over the keyboard with the field in sight; "ravine":
       Seths Ravine Remake 1.3.1; the saved map unchanged after (Starwatcher 1.0, not marked chosen).
-- [x] **2c6efcc7 on the Fold7; the pointer after a scroll in BAR's windows** (2026-11-19 ~08:02-08:24, dev phone
+- [x] **af47fa12 on the Fold7; the pointer after a scroll in BAR's windows** (2026-11-19 ~08:02-08:24, dev phone
       upright; the run's UI polish too). The Fold7: no game since 07:51 (Reddit in front, nothing in BAR); the APK from
-      clean main 2c6efcc7 (only phone-2026.09.03-83a8536d37) loaded a skirmish on the dev phone on that engine, then
-      went on the Fold7 at 08:07 (92 s); github-sync -Release: latest-build 2c6efcc7. Then the in-game Settings (the
+      clean main af47fa12 (only phone-2026.09.03-83a8536d37) loaded a skirmish on the dev phone on that engine, then
+      went on the Fold7 at 08:07 (92 s); github-sync -Release: latest-build af47fa12. Then the in-game Settings (the
       app's copy) upright: its tab grid, the Graphics list (the shading toggles as the engine has them: the low-memory
       mode leaves them alone), the option's description at its foot. A drag through the list scrolled it, but the arrow
       stayed over it: a scroll's wheel turns where the finger came down, so the pointer stays there as after a pan, and
       the lift looked where the finger let go. RtsTouch looks at the down point after a scroll and a quick flick too
-      (334d430f): the same drag, the hover answer 2 at the down point, the pointer gone. touch-phone-test and
+      (3011f749): the same drag, the hover answer 2 at the down point, the pointer gone. touch-phone-test and
       dock-phone-test ALL PASS.
 - [x] **Share logs: the last game's log once; its name whole on the sheet** (hardening, 2026-11-19 ~07:53-08:00,
       dev phone upright; the run's UI polish too). A review of today's changes (the pan's pointer, the floating
@@ -2979,13 +2979,13 @@ Added 2026-11-10 ~05:00 (with screenshots):
       launch-bar.sh's copy in logs/ (the same bytes until the next engine starts; after a long game tens of MB more).
       LogShare leaves out a logs/infolog-* equal to infolog.txt (27 entries, the copy gone). UI polish: on Samsung's
       share sheet its name read "bardroid-logs-20...1119-075702.zip"; now "bar-logs-20261119-0759.zip", whole (the
-      subject keeps "BAR Droid logs"; the sheet ignores EXTRA_TITLE, tried) (723e4ecb). Nothing was shared: the sheet
+      subject keeps "BAR Droid logs"; the sheet ignores EXTRA_TITLE, tried) (6e5a364f). Nothing was shared: the sheet
       closed by Back each time. The Fold7: no game since the 07:51 install.
-- [x] **On the Fold7: dd211bf4** (2026-11-19 ~07:47-07:53). The Fold7 answered on Tailscale (port 37653) after
+- [x] **On the Fold7: d9b746aa** (2026-11-19 ~07:47-07:53). The Fold7 answered on Tailscale (port 37653) after
       03:30-07:46 offline; nothing running in BAR (YouTube in front), no game since the 03:05 install (infolog of 11-18
-      17:51, launcher.log 00:38), so no logs to read. The APK from clean main dd211bf4 carries only
+      17:51, launcher.log 00:38), so no logs to read. The APK from clean main d9b746aa carries only
       phone-2026.09.03-83a8536d37; on the dev phone it started a skirmish on that engine and stopped cleanly. On the
-      Fold7 at 07:51 (--no-streaming, 91 s); github-sync -Release: latest-build dd211bf4, built from dd211bf4. It brings
+      Fold7 at 07:51 (--no-streaming, 91 s); github-sync -Release: latest-build d9b746aa, built from d9b746aa. It brings
       the replay column's IsAbove taken back (drags there pan again), the tap panels (replay speeds, votes, Ready), the
       pointer after a pan, the larger vote buttons, the launcher's and notification's wording and the floating
       window's quieter log. For Kailil's next games: a replay's speed buttons, a vote, Ready in a team game.
@@ -3005,14 +3005,14 @@ Added 2026-11-10 ~05:00 (with screenshots):
       (the lobby widget's scrolling, server details, warnings, scale, quick Skirmish pages, Scenarios, Keys), the
       Android layer's report empty. A Fold7 with "Update BAR at every start" gets it at its next start. UI polish: the
       launcher said "Update check Nov 19 07:27 (up to date)" right after that update; Updater.updatedNote says
-      "(updated: lobby)", "(updated: engine, game, lobby)", "(up to date)" only when nothing changed (c746033e;
+      "(updated: lobby)", "(updated: engine, game, lobby)", "(up to date)" only when nothing changed (607474a9;
       updater-test ALL PASS; dev phone: a check with nothing new still "(up to date)"). The Fold7 did not answer.
 - [x] **pad-test and lobby-phone-test on the newest build; the GPU's model on the launcher** (hardening, 2026-11-19
-      ~07:16-07:25, dev phone; the run's UI polish too). pad-test and lobby-phone-test ALL PASS on b9462831 (the touch
-      and dock tests passed on a1213fc6; the commits since change no widget and no touch path). UI polish: the
+      ~07:16-07:25, dev phone; the run's UI polish too). pad-test and lobby-phone-test ALL PASS on b0192ce3 (the touch
+      and dock tests passed on b3d45fc2; the commits since change no widget and no touch path). UI polish: the
       launcher's GPU line said "Qualcomm Adreno"; it reads the model from the kernel's gpu_model now ("Adreno740v2":
       "GPU: Qualcomm Adreno 740, supported; driver Freedreno", one line upright; "Adreno" alone where the file cannot
-      be read) (86eb66ab; status-text-test PASS). The Fold7 did not answer (offline on Tailscale).
+      be read) (777437be; status-text-test PASS). The Fold7 did not answer (offline on Tailscale).
 - [x] **A lobby game's notification, start to leave; one line upright** (hardening, 2026-11-19 ~07:04-07:15, dev
       phone upright, the lobby offline, the login wait removed after; the run's UI polish too). Skirmish from the lobby
       (Isidis Crack): the notification "Game loading", then "Game running" with its time; Lobby on the top bar, Leave
@@ -3028,7 +3028,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       display 120 Hz" and "... 60 Hz" by turns about twice a second (322 lines in a minute and a half), each also a
       bardroid_screen.txt write: the display's rate follows the app in front there. The rate alone changes nothing in
       the game (bardroid_touch.lua reads the size only); GameActivity skips the display listener in the floating
-      window and gives the rate once as it leaves it (d852fe7f). Dev phone: one line as the window floated, none in the
+      window and gives the rate once as it leaves it (d7a0d94f). Dev phone: one line as the window floated, none in the
       next 48 s, the line on leaving it; Stop then ended the game cleanly ("the engine quit in 5545 ms"). UI polish:
       the floating window's orientation line read "the phone's (-1)" in the launcher's log; now "free (the floating
       window, or as the phone lies)" (same commit). Seen on the way: Samsung's floating-window button with a rectangle
@@ -3039,10 +3039,10 @@ Added 2026-11-10 ~05:00 (with screenshots):
       run's UI polish too). Sideways the column's tap answers 3 ("67 642 3"), "Speed set to 2.0", the pointer gone. A
       drag from the column panned the map, but the arrow stayed over its buttons: a pan leaves the pointer where the
       finger came down, and the lift's check looked where the finger let go, a place the hover file never answered for.
-      RtsTouch looks at the down point after a pan (8b2a2e64): the same drag, the pointer gone; a pan on the map, the
+      RtsTouch looks at the down point after a pan (d015efbe): the same drag, the pointer gone; a pan on the map, the
       pointer shown at its start, the answer 0. UI polish: the notification's line said "Tap to return to the game"
       over the lobby and a replay alike; StatusText.returnLine names the lobby, a game, the replay, the benchmark or the
-      GL check (a1213fc6; status-text-test PASS). Dev phone: "Lobby running" with "Tap to return to the lobby; Stop
+      GL check (b3d45fc2; status-text-test PASS). Dev phone: "Lobby running" with "Tap to return to the lobby; Stop
       ends it", "Replay running" with "... to the replay". touch-phone-test and dock-phone-test ALL PASS. Seen once, not
       reproduced: the launcher brought forward sideways over the lobby showed "Install /" and "Benchma" cut for a moment
       (a fresh launcher sideways has them whole). The Fold7 did not answer (offline on Tailscale, last seen 3 hours
@@ -3051,30 +3051,30 @@ Added 2026-11-10 ~05:00 (with screenshots):
       polish too). Benchmark from the launcher: BAR's scenario ran 150 s, the engine out with 0, the note "Benchmark,
       ms per frame: Sim 24.92, Draw 2.83, Update 3.27" as a result (StatusText.benchNote's scenario path on a real
       run). Display opened the display and touch preferences, its version line "1.03.01, built 2026-11-19 from BAR
-      Droid 97c60896 + changes" (that APK built before its commit: right). UI polish: the note's numbers to a tenth
-      ("Sim 24.9, Draw 2.8, Update 3.3"); the game's log keeps them whole for tools/phone-bench.ps1 (2ef20dca;
+      Droid d2378490 + changes" (that APK built before its commit: right). UI polish: the note's numbers to a tenth
+      ("Sim 24.9, Draw 2.8, Update 3.3"); the game's log keeps them whole for tools/phone-bench.ps1 (4d90a481;
       status-text-test PASS). The Fold7 did not answer.
 - [x] **The launcher's GL check; no Free memory over it** (hardening, 2026-11-19 ~05:57-06:10, dev phone upright;
       the run's UI polish too). GL check from the launcher: "GL check: Adreno 740 (Freedreno), OpenGL 4.3, Mesa
       27.0.0-devel" in the launcher's status, in its own colour. While it ran the loading screen's Free memory button
       stood over the engine's black screen for those seconds, as if a game loaded. GameService notes a GL check (its
-      mode; GameService.glCheck) and GameActivity leaves the button out then (34c2380c). Dev phone: the GL check with no
+      mode; GameService.glCheck) and GameActivity leaves the button out then (357e8cee). Dev phone: the GL check with no
       button, the same result; a skirmish's loading with the button as before. The Fold7 did not answer.
 - [x] **remake-check and pad-test on tonight's patches; "Lobby loading"** (hardening, 2026-11-19 ~05:47-06:05, dev
       phone). remake-check PASS: the five menu copies equal the phone's remakes, and every phone patch finds its place
       in test-31992, tonight's new ones too (clearmapmarks 2, pregameui 6, pregameui_draft 5, replaybuttons 5,
       vote_interface 4 blocks); pad-test ALL PASS after the touch change (HOVER_TAP). CLAUDE.md names the tap panels
-      (1764d268). UI polish: while BAR's lobby itself starts the notification said "Lobby running"; now "Lobby loading"
+      (34b14ef4). UI polish: while BAR's lobby itself starts the notification said "Lobby running"; now "Lobby loading"
       until its menu is up, as a skirmish's "Skirmish loading", and the launcher's status line takes the same words as
       the notification ("Game running" in a game from the lobby; GameService.inGame and playingReplay static as
-      loading) (cb40b425; status-text-test PASS). Dev phone: "Lobby loading" 6 s after the start, "Lobby running" once
+      loading) (5ac21745; status-text-test PASS). Dev phone: "Lobby loading" 6 s after the start, "Lobby running" once
       up. The Fold7 did not answer (offline on Tailscale).
 - [x] **The vote panel as a tap panel; YES and NO a finger's height** (hardening, 2026-11-19 ~05:36-05:55, dev phone
       upright, the scratch vote widget again, removed after; the run's UI polish too). The vote panel's registration
-      (855f13cf) checked: YES tapped, "!vote y", the pointer hidden (BAR then shrinks the panel to its title, so the
+      (0393c7aa) checked: YES tapped, "!vote y", the pointer hidden (BAR then shrinks the panel to its title, so the
       later answer under the old buttons is the map, 0). Its YES and NO were 55 % of a panel a 23rd of the screen high,
       less two margins: about 56 pixels upright, 2.8 mm. The vote patch makes the panel tall enough for buttons of at
-      least 8.5 % of the screen's short side, its words with it (42954d5c). Dev phone: YES and NO about 88 pixels,
+      least 8.5 % of the screen's short side, its words with it (e4763c70). Dev phone: YES and NO about 88 pixels,
       "Stop?", YES, NO and X whole; NO tapped: "!vote n". The Fold7 did not answer (offline on Tailscale, last seen
       2 hours before).
 - [x] **BAR's button panels with no IsAbove: the pointer hides after a tap, drags still pan** (hardening, 2026-11-19
@@ -3082,29 +3082,29 @@ Added 2026-11-10 ~05:00 (with screenshots):
       third hover answer, 3 (bardroid_touch.lua: a panel a BAR widget draws without an IsAbove, registered by its phone
       patch in WG.BarDroidTapPanels as a function giving its rect): RtsTouch takes it as the interface for the pointer
       (hidden after a tap there) and as the map for drags (a pan); a building picked is not placed there, the tap
-      clicks the panel (855f13cf). Registered: the replay speed column, the vote panel, the pre-game Ready buttons of
+      clicks the panel (0393c7aa). Registered: the replay speed column, the vote panel, the pre-game Ready buttons of
       gui_pregameui and its draft version (each unregistered on its Shutdown). Dev phone: a replay from the lobby, 4x
       tapped: the pointer gone, the hover file "33 869 3"; a drag from the column panned the map. A 2v2 from the lobby,
       Ready tapped: "746 481 3", the pointer gone. Found on the way: after Ready the draft button reads "Unlock
       Position", wider, and ran past the right edge upright (it is sized every frame, the clamp was in the team panel's
-      path only): clamped where it is sized (5e3726e7), whole on the screen. touch-phone-test and dock-phone-test ALL
+      path only): clamped where it is sized (b594a575), whole on the screen. touch-phone-test and dock-phone-test ALL
       PASS. The Fold7 did not answer (offline on Tailscale, last seen over an hour before).
 - [x] **The replay speed column's IsAbove taken back: drags there pan again** (hardening, 2026-11-19 ~04:55-05:10,
-      dev phone upright, a replay from the lobby offline, the login wait removed after). ccdfd0d8's IsAbove made the
+      dev phone upright, a replay from the lobby offline, the login wait removed after). 69b0cbfd's IsAbove made the
       column interface for the touch widget: the pointer hid after a tap on a speed, but a finger's drag that began on
       the column became a mouse drag (the pointer dragged across, the map still), no longer a pan, along a tall strip
-      of the screen's left edge upright. Taken back (9096c23e; the patch's 4 blocks as before, its note says why):
+      of the screen's left edge upright. Taken back (cbd36b8f; the patch's 4 blocks as before, its note says why):
       the same drag from the column panned the map. The pointer stays where a tap on a speed was, as on the map. The
-      Fold7's build of 03:05 (ccdfd0d8) has the IsAbove: the next install takes it back. Also read this run: BAR's top
+      Fold7's build of 03:05 (69b0cbfd) has the IsAbove: the next install takes it back. Also read this run: BAR's top
       bar handles no Escape (Android's Back opens no quit dialog, as on a PC), and in a lobby game its "Lobby" opens the
       lobby, Resign only in multiplayer, Leave Battle in the lobby: BAR's own ways, left.
-- [x] **The phone tests on 45053eba; the spawn order's panel on the screen upright** (hardening, 2026-11-19
-      ~04:40-04:55, dev phone). dock-phone-test, touch-phone-test and pad-test ALL PASS on 45053eba (the patches since
+- [x] **The phone tests on 432d32a0; the spawn order's panel on the screen upright** (hardening, 2026-11-19
+      ~04:40-04:55, dev phone). dock-phone-test, touch-phone-test and pad-test ALL PASS on 432d32a0 (the patches since
       the last full pass: the pre-game line, Clear Map Marks, the speed column, the vote panel, the Ready button). In
       team games with a draft spawn order BAR's draft pre-game draws its "Team placement" panel from 78 % of the
       screen's width, as wide as its names or the Ready button: upright on a phone past the right edge, wider still
       with the larger button. phone-widget-gui_pregameui_draft.lua.patch moves it left until it ends on the screen, the
-      button under it as BAR has it (92f3bfea; the patch applies to test-31992's file, luacheck clean). Only human
+      button under it as BAR has it (d768185f; the patch applies to test-31992's file, luacheck clean). Only human
       teammates fill it (a 2v2 from the lobby with an AI teammate drew none: the Ready button at its own place, as
       before), so it shows in online games only: not yet seen in a game, for Kailil's next online team game. The
       Fold7 did not answer.
@@ -3116,9 +3116,9 @@ Added 2026-11-10 ~05:00 (with screenshots):
       (phone-widget-gui_pregameui.lua.patch, phone-widget-gui_pregameui_draft.lua.patch): at least 8.5 % of the
       screen's short side as the quit dialog's buttons, its words as much larger, kept left of the screen's right edge;
       BAR's interface scale stays (the start countdown's place uses it, and the app's chat keeps clear of that by BAR's
-      numbers) (45053eba). Dev phone: the first patch alone left the button as it was (the draft widget drew it); with
+      numbers) (432d32a0). Dev phone: the first patch alone left the button as it was (the draft widget drew it); with
       both, "4 patches" and "3 patches", the button about 90 pixels with its words, Ready tapped: "Battle, Started".
-      The Fold7 did not answer: 45053eba waits for its install.
+      The Fold7 did not answer: 432d32a0 waits for its install.
 - [x] **A skirmish from the lobby end to end; the notification says "Game running"** (hardening, 2026-11-19
       ~04:00-04:20, dev phone upright, the lobby offline with the login wait, removed after; the run's UI polish too).
       Skirmish, 1v1, Onyx Cauldron, Start: BAR's real pre-game (start box, the start point placed by a tap, BAR's Ready
@@ -3128,45 +3128,45 @@ Added 2026-11-10 ~05:00 (with screenshots):
       loaded (no "[LuaMenu] Loading" again). The notification said "Lobby running" all through the game. GameService
       notes a game loaded in the lobby's engine until "[SpringApp::Reload]": the title "Game loading" / "Game running"
       ("Replay ..." for a replay) meanwhile (StatusText.forPlayers, 7 new cases pass), and back in the lobby nothing
-      counts as recording, so a Stop there says "Closing" (87df1957). Dev phone: "Lobby running", "Game loading",
+      counts as recording, so a Stop there says "Closing" (d45bdb1c). Dev phone: "Lobby running", "Game loading",
       "Game running", after Leave Battle "Lobby running" ("the game ended: back in the lobby"). (Android's Back in a
       lobby game opens no quit dialog: the top bar's Lobby and Leave Battle leave it.) The Fold7 did not answer.
 - [x] **dock-phone-test: the dock's taps slow on the dev phone (2026-11-19 ~03:35): the test's setup, settled ~04:00**
-      The rested dev phone (4 GB free) failed the same way; so did 180070df's own build, which passed at 00:20: not
+      The rested dev phone (4 GB free) failed the same way; so did 52e9a280's own build, which passed at 00:20: not
       the app. The test turns "Play upright" on but not "Turn with the phone" off; with it on the game follows how the
       phone lies, and the dev phone lies sideways now, so the upright test ran on the sideways dock, whose taps it does
-      not expect. With "Turn with the phone" off, 5e9c1a03's build: ALL PASS. dock-phone-test now turns it off for the
+      not expect. With "Turn with the phone" off, c7be24b5's build: ALL PASS. dock-phone-test now turns it off for the
       run and back as it was after (on before: ALL PASS, on after). No other phone test sets "Play upright". The
-      Fold7 still did not answer: 5e9c1a03 waits for its install. (The note as first written follows.)
+      Fold7 still did not answer: c7be24b5 waits for its install. (The note as first written follows.)
 - [x] **dock-phone-test: the dock's taps slow on the dev phone (2026-11-19 ~03:35)** (hardening; the Fold7 did not
-      answer, 5e9c1a03 waits). The regression run before the next Fold7 install: touch-phone-test and
-      lobby-phone-test ALL PASS on 5e9c1a03, but dock-phone-test failed twice the same way: a tap on the dock opened
+      answer, c7be24b5 waits). The regression run before the next Fold7 install: touch-phone-test and
+      lobby-phone-test ALL PASS on c7be24b5, but dock-phone-test failed twice the same way: a tap on the dock opened
       its menu 4.2-4.3 s after the tap (the test allows 4 s), the tile's tap picked the building 3.3-3.4 s after (3 s),
-      so "no PLACE" and "the building dragged on into the dock: spot y -1". It passed at 00:20 (180070df's build). The
+      so "no PLACE" and "the building dragged on into the dock: spot y -1". It passed at 00:20 (52e9a280's build). The
       app's changes since touch none of that path (the share list's drawing, the notification's chronometer, the
       bench note, the stop's status, and phone patches for the pre-game line, Statistics, Clear Map Marks, the replay
       speed column and the vote panel). The dev phone had run games for hours: 1.5 GB in swap, 834 MB free, its perf
       line thermal 0 (headroom 0.74), GPU 295 of 615 MHz, at rest afterwards CPU 42-44 C. Next: rerun on a rested
-      phone; still failing, bisect from 180070df before the Fold7 install.
+      phone; still failing, bisect from 52e9a280 before the Fold7 install.
 - [x] **BAR's panels with no IsAbove scanned; the vote panel on the screen upright** (hardening, 2026-11-19
-      ~03:08-03:30, dev phone; the run's UI polish too). After the speed column (ccdfd0d8) BAR's 330 widgets of
+      ~03:08-03:30, dev phone; the run's UI polish too). After the speed column (69b0cbfd) BAR's 330 widgets of
       test-31992 scanned for a MousePress with no IsAbove: 66, most acting on the map (selection, formations, the
       editors) or hidden or under the dock on phones (player list, groups, idle builders, the build and order menus the
       app replaces). Of those a phone player sees over the map, BAR's vote panel (gui_vote_interface: a team's resign,
       stop, forcestart in online games) brought up on the dev phone by a scratch widget echoing the autohost's line
       ("Someone called a vote for command "stop""): upright it ran past the screen's right edge, only YES in sight, the
       title, NO and its close button off the screen. phone-widget-gui_vote_interface.lua.patch: no wider than the screen
-      and moved left until it fits, under the top bar as before (5e9c1a03). Dev phone upright: "Stop?", YES, NO and X
+      and moved left until it fits, under the top bar as before (c7be24b5). Dev phone upright: "Stop?", YES, NO and X
       whole, NO tapped sent "!vote n"; sideways whole too; the scratch widget removed. The Fold7 did not answer (adb
       over Tailscale timed out, no mDNS): the build waits for the next run's install.
 - [x] **A replay from the lobby upright; BAR's speed column is interface** (hardening, 2026-11-19 ~02:54-03:06, dev
       phone; the run's UI polish too). The lobby offline upright (the login wait in, removed after), Replays, a
       replay's Start: the spectator dock (PLAYER CAM, TEAMS, LAST PINGS, HIDE, FOLLOW UNIT, FREE CAM, GROUP, FULL VIEW),
-      BAR's speed column above it, the victory line above the dock (cc5ed927); TEAMS opened the two teams, 4x tapped:
+      BAR's speed column above it, the victory line above the dock (a78bab04); TEAMS opened the two teams, 4x tapped:
       "Speed set to 4.0". But 8 s after the tap the pointer still stood on the 4x button: BAR's Replay buttons answer
       no IsAbove, so the touch widget took the column for map (the pointer stays shown there; a drag from it panned the
       map). A fifth block in phone-widget-gui_replaybuttons.lua.patch: IsAbove over the column while it is shown
-      (ccdfd0d8). Dev phone: "5 patches", 4x tapped, the pointer gone, the speed 4.0. The APK from ccdfd0d8 on the
+      (69b0cbfd). Dev phone: "5 patches", 4x tapped, the pointer gone, the speed 4.0. The APK from 69b0cbfd on the
       Fold7 at 2026-11-19 03:05 (BAR not running).
 - [x] **The lobby's Replays with 247 files; Clear Map Marks off Settings' corner** (hardening, 2026-11-19
       ~02:35-02:52, dev phone). The lobby offline upright, Replays: listed within a second, 59 asked of the bridge
@@ -3176,29 +3176,29 @@ Added 2026-11-10 ~05:00 (with screenshots):
       time from the last key frame); a real game is longer. Not the app's; noted. A replay's Delete asks first (Yes /
       No, finger-sized upright), No kept it. UI polish: BAR's Clear Map Marks button pins itself to the screen's foot,
       so with the dock aside for Settings it stayed in the bottom right corner over the window's frame (the panels
-      stacked on the player list go away with it since 180070df). phone-widget-gui_clearmapmarks.lua.patch: not drawn
-      and taking no presses while the list is away (1e3f1280). Dev phone: "phone version of ... gui_clearmapmarks.lua:
+      stacked on the player list go away with it since 52e9a280). phone-widget-gui_clearmapmarks.lua.patch: not drawn
+      and taking no presses while the list is away (43d2f2eb). Dev phone: "phone version of ... gui_clearmapmarks.lua:
       2 patches"; Settings upright and sideways, the corner clean; closed, the dock over the corner as before. The APK
-      from 1e3f1280 on the Fold7 at 2026-11-19 02:51 (BAR not running).
+      from 43d2f2eb on the Fold7 at 2026-11-19 02:51 (BAR not running).
 - [x] **fp-save-test; the lobby upright; Statistics' menu rows a finger's height** (hardening, 2026-11-19
       ~02:16-02:33, dev phone). fp-save-test PASS (1st person through BAR's mid-game settings save). The lobby offline
       upright (the login wait in, removed after): the login dialog's form spread and its checkboxes enlarged as made
       before, the home grid and its page strip as meant. UI polish: the Statistics panel upright, its menu (Summary,
       Overview, Flow, Economy ...) in rows of 29 * s, about 39 pixels, 2 mm on the dev phone. A tenth patch in
       make-teamstats.py: upright the rows at least 5.5 % of the screen's width (about 59 pixels), their words 15 %
-      larger; where the panes run short of room they scroll (sidebar.fit) (27b67077, regenerated from test-31992
+      larger; where the panes run short of room they scroll (sidebar.fit) (dcb924d0, regenerated from test-31992
       49ea8388; remake-check: teamstats and the phone patches PASS). Dev phone upright: all nine of the menu's entries
-      in the panel, Economy tapped opened Economy's charts. The APK from 27b67077 on the Fold7 at 2026-11-19 02:32 (BAR
+      in the panel, Economy tapped opened Economy's charts. The APK from dcb924d0 on the Fold7 at 2026-11-19 02:32 (BAR
       not running).
 - [x] **The gentle close reviewed; Stop in BAR's lobby says "Closing"** (hardening, 2026-11-19 ~02:03-02:13, dev
       phone; the run's UI polish too). GameService.closeGently and Proc.endEngine read over: the waits, the second
       SIGTERM, the process match and the loading case as meant; but the status said "Closing: saving the replay"
       whenever the engine was not loading or playing a replay, so in BAR's lobby with no game too. GameService now
       notes a game recording ("recording demo to"), cleared at each engine start and as the lobby's menu loads its
-      widget ("[LuaMenu] Loading ... BAR Droid lobby touch"); without one, "Closing" (39ccf5db). Dev phone: the lobby
+      widget ("[LuaMenu] Loading ... BAR Droid lobby touch"); without one, "Closing" (5c0f7b44). Dev phone: the lobby
       offline (the login wait in, removed after), the launcher's Stop: "Closing" on the launcher, the engine quit in
       1108 ms; a skirmish's Stop: "Closing: saving the replay", quit in 5740 ms, its replay 9791 bytes. The APK from
-      39ccf5db on the Fold7 at 2026-11-19 02:13 (BAR not running).
+      5c0f7b44 on the Fold7 at 2026-11-19 02:13 (BAR not running).
 - [x] **The loading screen's Free memory; the pre-game victory line above the dock** (hardening, 2026-11-19
       ~01:36-02:00, dev phone; the run's UI polish too). Screenshots of a skirmish's loading: the Free memory button
       over Recoil's splash and BAR's load screen as meant; tapped while loading it opened Device care, Back returned to
@@ -3206,11 +3206,11 @@ Added 2026-11-10 ~05:00 (with screenshots):
       condition: Kill all enemy Commanders") lay under the touch dock: sideways behind its left block, "Victory c"
       showing beside it (and upright under the dock too by its numbers). A third block in
       phone-widget-gui_game_type_info.lua.patch lifts the lines just above the dock where the dock would cover them
-      (WG.BarDroidPortrait.dock, not aside; the dock across the screen's middle; at most 85 % up) (cc5ed927). The app's
+      (WG.BarDroidPortrait.dock, not aside; the dock across the screen's middle; at most 85 % up) (a78bab04). The app's
       skirmish starts as it loads (StartPosType 1), so the line shows ~3 s ("Game starting in 3..."): caught by
       screenshots taken back to back from GameTypeInfo's load. Dev phone: sideways the line whole just above the
       dock; upright the same above the pre-game dock (UNDO LAST, ARMADA, CORTEX); the patch's 3 blocks applied. The
-      APK from cc5ed927 on the Fold7 at 2026-11-19 02:00 (BAR not running).
+      APK from a78bab04 on the Fold7 at 2026-11-19 02:00 (BAR not running).
 - [x] **A replay benchmark's result in the launcher, in short** (hardening, 2026-11-19 ~01:13-01:34, dev phone). A
       replay on the dev phone (the bench replay, speedmetal1v1-20261117 from game second 60 for 300 s): played through
       at x1.00, 29-30 fps, up to 656 units, "[replaybench] done (300 s played): ..." in its log, the engine out with 0;
@@ -3219,15 +3219,15 @@ Added 2026-11-10 ~05:00 (with screenshots):
       scenario's "Sim ... ms per frame" lines. The parsing moved to StatusText.benchNote, which reads the replay's
       summary too, as a result (not amber), in short (UI polish: the summary as logged ran over three lines of the
       status; "Benchmark, replay: speed x1.00 (lowest x1.00), behind 0% of the time, up to 71 units", two), the whole
-      still in the log (8d776db6). status-text-test: 7 new cases pass (laptop JDK, no BAR). Dev phone: a 40 s replay
-      bench, the note as said in white. The APK from 8d776db6 on the Fold7 at 2026-11-19 01:34 (BAR not running).
+      still in the log (bd713e0d). status-text-test: 7 new cases pass (laptop JDK, no BAR). Dev phone: a 40 s replay
+      bench, the note as said in white. The APK from bd713e0d on the Fold7 at 2026-11-19 01:34 (BAR not running).
 - [x] **The pad tests after the share list's change; the notification's running time** (hardening, 2026-11-19
       ~00:55-01:10, dev phone). pad-test and pad-test -Dgun ALL PASS; the game's log only BAR's and the engine's usual
       lines. UI polish from a screenshot of the notification shade during a skirmish: "Skirmish running 00:59", the
       time it was posted. While a game (or the lobby) runs it now counts how long since it finished loading (Android's
       chronometer: "Skirmish running 00:29", counting); loading, the posted time as before (GameService upSince,
-      f2ecffb9). Dev phone: both screenshots as said. (The sideways build grid's gold "more rows" chevron overlaps the
-      tile above by a few pixels: its placement of 2026-11-15, left.) The APK from f2ecffb9 on the Fold7 at 2026-11-19
+      94d7b352). Dev phone: both screenshots as said. (The sideways build grid's gold "more rows" chevron overlaps the
+      tile above by a few pixels: its placement of 2026-11-15, left.) The APK from 94d7b352 on the Fold7 at 2026-11-19
       01:10 (BAR not running).
 - [x] **The share list reviewed; A and GIVE dimmed while A can give nothing** (hardening, 2026-11-19 ~00:43-00:53,
       dev phone). The share list's code read over (bardroid_pad.lua: teammates, the rules for away and tax, the
@@ -3235,8 +3235,8 @@ Added 2026-11-10 ~05:00 (with screenshots):
       counts a hosted AI's team the same way as its "away" check (numActivePlayers), so AI teammates take gifts.
       pad-test -Share ALL PASS. UI polish from its screenshots: with UNITS and none selected (or nothing to give, or
       the teammate's storage full) A only says why not, yet its key and GIVE stood lit under "NO UNITS SELECTED"; they
-      dim now, as the amount's steps did (48dd0f66). Dev phone: pad-test -Share ALL PASS again, the key lit on METAL
-      with 300 to give, dimmed on UNITS with none picked. The APK from 48dd0f66 on the Fold7 at 2026-11-19 00:52 (BAR
+      dim now, as the amount's steps did (f7299077). Dev phone: pad-test -Share ALL PASS again, the key lit on METAL
+      with 300 to give, dimmed on UNITS with none picked. The APK from f7299077 on the Fold7 at 2026-11-19 00:52 (BAR
       not running; he had only opened the app at 00:38, no game).
 - [x] **No BAR tests on the laptop; the drag hold checked on the dev phone** (hardening, 2026-11-19 ~00:34-00:45).
       Kailil, 00:40: "you are not allowed to run bar tests on my laptopo. use the dev phone." The launch guard had
@@ -3252,19 +3252,19 @@ Added 2026-11-10 ~05:00 (with screenshots):
       windows the player list was hidden, its position collapsed onto its foot, and the panels BAR stacks on it (music,
       unit totals, the clock and fps) stayed there. Aside, the list's position goes far below the screen now, the
       panels with it (phone-widget-gui_advplayerslist.lua.patch, SetHidden's second argument; left and right kept,
-      BAR's build menu reads the left); folded and under the D-gun mode's sticks they stay as before (180070df). Dev
+      BAR's build menu reads the left); folded and under the D-gun mode's sticks they stay as before (52e9a280). Dev
       phone: upright and sideways Settings with nothing beside or under it but BAR's Clear Map Marks button, which
       pins itself to the screen's foot (as before); closed, the dock back; dock-phone-test ALL PASS. The same game's
       logs: no error or warning from the app's widgets (BAR's "icexuick_75/cursorareaattack ... has no frames" and
       the yardmap lines as ever); "Idle Constructors" over the map is BAR's notification in the app's chat box. The
-      APK from 180070df on the Fold7 at 2026-11-19 00:31 (BAR not running; he had not played since 00:00).
+      APK from 52e9a280 on the Fold7 at 2026-11-19 00:31 (BAR not running; he had not played since 00:00).
 - [x] **The quit dialog's buttons a finger can take** (hardening, 2026-11-18 ~23:50-2026-11-19 00:05, dev phone
       upright). The top bar's Quit in a skirmish: BAR's dialog ("Are you sure you want to resign or return to game
       lobby?", Stay / Resign / Quit) above the dock, the game paused; its buttons about 56 pixels high (30 % of a dialog
       320 x BAR's scale wide), some 3 mm. A second block in phone-widget-gui_top_bar_buttons.lua.patch: the buttons at
       least 8.5 % of the screen's short side, the dialog grown up by the difference. Dev phone: "phone version of
       LuaUI/Widgets/gui_top_bar_buttons.lua (LuaUI): 2 patches", the buttons about 90 pixels, their words centred,
-      Stay closed it and the game went on; remake-check's phone patches PASS. The APK from 8f7a53e1 on the Fold7 at
+      Stay closed it and the game went on; remake-check's phone patches PASS. The APK from 4a47c57b on the Fold7 at
       2026-11-19 00:00.
 - [x] **Game info by touch: larger sideways, opaque, a close button** (hardening, 2026-11-18 ~23:35-23:50, dev phone,
       a replay through the benchmark's replay start, `.bardroid-bench-replay` removed after). The top bar's Info in a
@@ -3278,7 +3278,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       version of LuaUI/Widgets/gui_gameinfo.lua (LuaUI): 6 patches"; sideways the window from under the top bar to the
       screen's foot, the X closing it; upright the screen's width as before, the dock aside, the X closing it and the
       spectator dock back; no error; remake-check's phone patches PASS (every block once in 31992's file). The APK from
-      a31d614d on the Fold7 at 23:48.
+      5ae2072b on the Fold7 at 23:48.
 - [x] **Statistics by touch: a close button** (hardening, 2026-11-18 ~23:18-23:35, dev phone). The top bar's
       Statistics opens the app's copy of BAR's TeamStats (test-31992's Tables / Graphs, 12 charts three across upright,
       between the top bar and the dock; sideways as large as fits, the dock aside; BAR pauses a singleplayer game
@@ -3288,7 +3288,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       showOnceMore); two new patches, no new top-level local (BAR's file is at 200), the copy and its .patches made again
       from the dev phone's release (31992, 49ea8388). Dev phone: upright and sideways the X at the header's right end,
       clear of the "You" chip and the charts; a tap closed it, the game resumed, the commander still picked;
-      remake-check PASS (the phone's remake of all five copies equal to the shipped ones). The APK from d0dc8580 on the
+      remake-check PASS (the phone's remake of all five copies equal to the shipped ones). The APK from e82cbe6c on the
       Fold7 at 23:32.
 - [x] **Saving and loading a game by touch on the 2026.09.03 builds** (hardening, 2026-11-18 ~23:08-23:18, dev phone
       upright): the top bar's Save in a skirmish, "Game saved: the lobby's Load Game opens it" at once (LSH::SaveGame,
@@ -3308,7 +3308,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       it, and each engine start) and says "Closing" (dev phone screenshot; the engine quit in 3823 ms). (Once the
       replay did not start: right after an install Android restarts the app by itself and the force-stop and the start
       raced; the next try started. Tooling only.) The laptop's touch-widget-test: a background wait on the launch
-      guard's --wait-idle runs it once Kailil has been away 10 minutes. The APK from a8f4e9dd on the Fold7 at 23:07.
+      guard's --wait-idle runs it once Kailil has been away 10 minutes. The APK from b2796683 on the Fold7 at 23:07.
 - [x] **pace-test on the 2026.09.03 builds; Stop dimmed while the game closes** (hardening, 2026-11-18 ~22:40-22:50,
       dev phone). pace-test (libbardroid_pace.so in the app's container: the ioctl and socket answers, the frame cap,
       the floating window's 15 fps, the vsync grid): one FAIL the first time, "frame cap: 30 fps at most" with 9 frames
@@ -3316,7 +3316,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       game's /tmp/bardroid-vsync (22:36) moved aside (300 and 301 ms; the file put back). Not reproduced: noted, not
       changed. UI polish: the launcher's Stop stayed lit while "Closing: saving the replay" (a second Stop is not
       taken); now dimmed then as with nothing running (LauncherActivity.refresh). Dev phone: Stop over a skirmish,
-      dimmed 1.5 s after the tap, the engine's quit 5132 ms, launch-bar.sh ended after it. The APK from 306f7cae on the
+      dimmed 1.5 s after the tap, the engine's quit 5132 ms, launch-bar.sh ended after it. The APK from 778ce726 on the
       Fold7 at 22:51.
 - [x] **A closed game's infolog kept again; Stop over the loading screen** (hardening, 2026-11-18 ~22:20-22:40, dev
       phone). After the engine, launch-bar.sh still runs a moment: the app's widgets' error lines for the launcher
@@ -3330,7 +3330,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       case). Dev phone: Stop in a game, "spring exited with 0", "the engine quit in 4534 ms", "engine exited (0)",
       "launch-bar.sh ended after the engine", files/bar/logs/infolog-20261118-222814.txt made, the replay 11727 bytes;
       Stop while loading: "closing", stopped in the same second. (The phone engine's "proven" mark is written while it
-      runs, so that was never lost: the Fold7 has it from 17:41.) The APK from fce815c6 on the Fold7 at 22:40.
+      runs, so that was never lost: the Fold7 has it from 17:41.) The APK from ebf1a092 on the Fold7 at 22:40.
 - [x] **The pad's main test on the newest APK** (hardening, 2026-11-18 ~22:15-22:30, dev phone): pad-test ALL PASS
       (first person on the pad: LB + L3 rides a unit, RT targets, the right stick looks round, B ends it; LT's zoom, the
       D-pad's commander, the app's order menu with the pad's orders hidden, the pad gone ends its ways, a unit given away
@@ -3347,12 +3347,12 @@ Added 2026-11-10 ~05:00 (with screenshots):
       Kailil at the laptop.) UI polish: the layout editor (three fingers held) put each panel's name in a tab clear of
       the other panels but not of the other tabs: upright the Chat panel's tab lay under the Minimap's, its name read
       nowhere; now a tab keeps off the tabs drawn before it too (bardroid_layout.lua): "Chat" on its top edge, "Minimap"
-      in its corner (screenshots before and after). The APK from 1b369ca2 on the Fold7 at 22:13.
+      in its corner (screenshots before and after). The APK from 586c94c2 on the Fold7 at 22:13.
 - [x] **Sideways, a drag from the map onto the void loses the point under the finger** (found 2026-11-18 ~21:20 by
       touch-phone-test sideways on the dev phone, BAR test-31992, the phone engine 2026.09.03): "a drag from the map
       onto the void holds the point under the finger (target 5606,1162 -> 5447,4511; grabbed 5606,1573, now under the
       finger 5570,2610): 1037 off after 3353", the same numbers three runs running, with this run's RtsTouch change
-      taken out too (not it). Upright all of it passed at 15:35 and 18:45 (af1535eb's void plane, cs.py); the other two
+      taken out too (not it). Upright all of it passed at 15:35 and 18:45 (df6ca837's void plane, cs.py); the other two
       void cases pass sideways. Fixed the next run (~21:35-22:05): measured with a scratch widget on the dev phone
       sideways, the same drag as one pan line (the test's way) ended 71 off after 4617, as 24 lines one a frame (a
       finger's way: RtsTouch panTo) 1402 off after 2077: line by line over the void each step was taken on the plane
@@ -3366,7 +3366,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       edge went 500 off). Dev phone: both measured drags 0 off after 3424; touch-phone-test ALL PASS sideways (the drag
       onto the void 0 off after 2318) and upright (0 off after 1911, it had been 367 off), dock-phone-test ALL PASS.
       Not run: tools/touch-widget-test.ps1 on the laptop (Kailil at it). (No UI polish this run.) The APK from
-      ad40d4fd on the Fold7 at 21:56.
+      e7040dfd on the Fold7 at 21:56.
 - [x] **The app's Settings used in a game; the pointer hidden after a tap on BAR's interface** (hardening,
       2026-11-18 ~21:00-21:30, dev phone sideways: it lies on its side now, "Turn with the phone" follows it). The top
       bar's Settings opened the app's copy sideways (BAR's sidebar, the list), the Interface tab, "Playerlist country
@@ -3377,14 +3377,14 @@ Added 2026-11-10 ~05:00 (with screenshots):
       fresh answer, asked again 150 ms apart up to five times when it has not answered for the new place yet (at the
       lift it nearly always had not); on the map it shows as before, BAR's command cursor. Dev phone: no arrow over
       Settings' tabs, the arrow back after a tap on the map; dock-phone-test ALL PASS (upright, "Turn with the phone"
-      off for it and back on). The APK from acd3fff8 on the Fold7 at 21:31.
+      off for it and back on). The APK from 1626f9b5 on the Fold7 at 21:31.
 - [x] **The notification's Stop keeps the replay; the notification says the game is closing** (hardening,
       2026-11-18 ~20:50-21:00, dev phone). The third way to close a game, the notification's own Stop: "asked the
       engine to quit", again for BAR's quit dialog, "the engine quit in 5532 ms", the replay 13247 bytes. UI polish:
       for those seconds the notification still read "Skirmish running" with its Stop (setStatus leaves the notification
       alone once closing); now `closeGently` shows it as "Closing: saving the replay", and a closing notification has
       no Stop button (one is on its way). Dev phone: the shade read "Closing: saving the replay", no Stop, 1.5 s after
-      the tap; the notification gone with the service after the quit. The APK from f8c7c00f on the Fold7 at 20:58.
+      the tap; the notification gone with the service after the quit. The APK from ee8d3ef9 on the Fold7 at 20:58.
 - [x] **The lobby swiped away; the notification says "loading" while the game loads** (hardening, 2026-11-18
       ~20:35-20:50, dev phone). The offline lobby (tools\lobby-login's widget, removed after) swiped away from recent
       apps: "asked the engine to quit", the second ask 1 s later, "the engine quit in 1113 ms" (the lobby asks nothing:
@@ -3392,7 +3392,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       the launcher says "Skirmish loading" (StatusText.forPlayers with the loading flag): its title now takes the same
       words, and it is shown again as the loading ends ("loaded") or a game from the lobby starts loading
       (`GameService.refreshNotification`; the channel is low importance, the update silent). Dev phone: "Skirmish
-      loading" 20 s in, "Skirmish running" after "loaded" (screenshots of the notification shade). The APK from 320c7819
+      loading" 20 s in, "Skirmish running" after "loaded" (screenshots of the notification shade). The APK from 05939996
       on the Fold7 at 20:48.
 - [x] **The launcher's Stop keeps the replay too; it says so while the game closes** (hardening, 2026-11-18
       ~20:25-20:35, dev phone). The launcher's Stop over a running skirmish (the game in picture-in-picture): "asked the
@@ -3402,7 +3402,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       ends it at once). Now the status is "Closing: saving the replay" from the Stop (or swipe) to the end, and a Stop
       meanwhile is ignored (`GameService.closeGently`). Dev phone: the launcher read "Closing: saving the replay", a
       second Stop 2 s in did nothing, quit in 5333 ms, the replay 15545 bytes, then "Ready"; status-text-test ALL PASS
-      (its new case). The APK from 879ef763 on the Fold7 at 20:35.
+      (its new case). The APK from 65d9ac89 on the Fold7 at 20:35.
 - [x] **The Replays tab after the replay fix; the lobby's speak-to-chat arrows** (hardening, 2026-11-18 ~20:10-20:25,
       dev phone, the lobby offline, never logged in). The Replays tab upright: the two games swiped away on the new
       build listed with their length ("1 minute") and Start lit (this engine); empty replays never reach it
@@ -3410,7 +3410,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       loading, no key frame to tell their length: right as they are. UI polish: the lobby's speak-to-chat panel had the
       font's thin "<" and ">" round its target, "< SPEAK TO SERVER ROOM >"; now solid triangles either side of the words,
       as the game's note since the run before (bardroid_lobby_touch.lua; seen with a scratch lobby widget giving it a
-      made-up battle offline, removed after; lobby-phone-test ALL PASS). The APK from 8ceb1445 on the Fold7 at 20:22.
+      made-up battle offline, removed after; lobby-phone-test ALL PASS). The APK from 14800a4e on the Fold7 at 20:22.
 - [x] **A game closed by Stop or a swipe kept no replay: the engine is now asked to quit first** (hardening,
       2026-11-18 ~19:45-20:05; found on both phones: an empty .sdfz for each game a test or the player closed, among
       them Kailil's ~9-minute skirmish of 17:41 on the Fold7, swiped away at 17:51, 0 bytes). Recoil writes the replay
@@ -3424,7 +3424,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       dialog)", "the engine quit in 7692 ms", the replay 14373 bytes (it had been 0 three times before; the game's own
       shutdown, SpringApp::Kill, ~5 s). (The Fold7's empty replay of 17:41 goes at its next start: launch-bar.sh removes
       empty replays, "replays: 1 empty ones (games that were stopped) removed".) The APK from
-      789f02d4: the same swipe again 7494 ms, 13703 bytes; on the Fold7 at 20:07. (No UI polish this run.)
+      b811bb04: the same swipe again 7494 ms, 13703 bytes; on the Fold7 at 20:07. (No UI polish this run.)
 - [x] **The menu copies, the D-gun mode and 1st person on the newest APK; speak to chat's arrows** (hardening,
       2026-11-18 ~19:30-19:45, dev phone): remake-check PASS (the phone's remake of the build menu, order menu, mission
       info, team stats and Settings copies equal to the shipped ones on test-31992, every phone patch applies),
@@ -3432,7 +3432,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       chat's note, "< SPEAK TO ALLIES >", had the font's thin "<" and ">" for the channel's arrows; now solid triangles
       in the channel's colour with a dark edge, a size each with its gap, as the dock's spectator arrows (style.toast,
       bardroid_pad.lua; pad-test -Chat's chat-voice.png). The note's text stays the same for the tests; the lobby's own
-      panel keeps its Chili label. The APK from 9608ded1 on the Fold7 at 19:41.
+      panel keeps its Chili label. The APK from 5b4460ce on the Fold7 at 19:41.
 - [x] **The lobby and the pad online on the newest APK; the lobby menu's page strip backed** (hardening, 2026-11-18
       ~19:15-19:30, dev phone, the lobby offline: tools\lobby-login's widget, removed after): lobby-phone-test ALL PASS
       (38: the server details first, the warnings, the pad's Start scale, speak to chat's panel, the quick Skirmish's
@@ -3440,34 +3440,34 @@ Added 2026-11-10 ~05:00 (with screenshots):
       app's menus in BAR's game). UI polish: the lobby menu's page strip (its arrows and page dots, under the column
       sideways and the grid upright) lay bare on BAR's background picture, its red and white under the dots; now on a
       dark backing with cut corners as the lobby's buttons (bardroid_lobby_touch.lua; screenshot sideways, the login
-      dialog cancelled, never logged in). The APK from f71b1e9c: lobby-phone-test ALL PASS again; on the Fold7 at
+      dialog cancelled, never logged in). The APK from 8f36376f: lobby-phone-test ALL PASS again; on the Fold7 at
       19:27.
 - [x] **A sideways skirmish on the newest APK; the minimap framed in the sideways dock** (hardening, 2026-11-18
       ~18:55-19:10, dev phone sideways: "Turn with the phone" off for it, back on after). ~3 minutes, BUILD and ORDERS
       tapped: 30.0 fps, no warning or error from the app's widgets. UI polish: BAR's minimap in the sideways dock's
       middle sat square-cornered and bare beside the metal, energy and wind boxes; now a dark frame just outside its
       place, round at the corners as the dock's boxes (SP.holeFrame, in the dock's texture; screenshots before and
-      after). The APK from 3c29211c: dock-phone-test ALL PASS; on the Fold7 at 19:11.
+      after). The APK from ac456d34: dock-phone-test ALL PASS; on the Fold7 at 19:11.
 - [x] **The share list and the touch camera on the newest APK; the share list's storage bars** (hardening, 2026-11-18
       ~18:40-18:55, dev phone upright, the 2026.09.03 phone engine): pad-test -Share ALL PASS (20 checks: METAL and
       ENERGY given within the teammate's room, the notes, 15 teammates on the screen, a teammate out of the game) and
       touch-phone-test ALL PASS (16, the void's drags and pinch, BAR's lobby over the game) after the day's touch widget
       change. UI polish: each teammate's storage bar in the share list was two flat strips; now as the dock's resource
       bars, a dark outlined track and the fill shaded from its foot with a gloss on its top half (bardroid_pad.lua;
-      pad-test -Share again ALL PASS, its screenshots). The APK from ae2badb8 on the Fold7 at 18:52.
+      pad-test -Share again ALL PASS, its screenshots). The APK from 8ad91271 on the Fold7 at 18:52.
 - [x] **Speak to chat's sessions checked on the laptop; the launcher's map field marked as a list** (hardening,
       2026-11-18 ~18:25-18:35). (1) VoiceChat.java read over and `tools/voice-chat-test.ps1` added (19 cases, the
       entry "Speak to chat started, cancelled and started again quickly" below). (2) UI polish: the map field for Play
       vs AI drops down the maps installed at a tap, but looked like a plain text box; now Material's drop-down arrow at
       its right end in the secondary text colour (res/drawable/ic_dropdown.xml; dev phone screenshot; a tap on the
-      arrow drops the list down). The APK from ce36964f on the Fold7 at 18:34.
+      arrow drops the list down). The APK from 50926afb on the Fold7 at 18:34.
 - [x] **The phone tests' stray widget warning for BAR's manifests.json; the launcher's log box** (hardening,
       2026-11-18 ~18:10-18:20, dev phone). (1) dock-phone-test warned "widgets on the phone that are not the app's ...:
       manifests.json": BAR's lobby writes its community widgets' list (from BAR-Widgets, 25 KB) into LuaUI/Widgets at
       every start, the Fold7 too; it is no widget. toolchain.ps1 Get-StrayWidgets now reports only .lua files (dock-
       and pad-test): none on the dev phone. (2) UI polish: the launcher's log was a square block barely darker than the
       screen under the round buttons; now a round-cornered box a little darker (res/drawable/log_box.xml; screenshot).
-      The APK from 6b9707bf on the Fold7 at 18:23.
+      The APK from b9c4382d on the Fold7 at 18:23.
       (Looked at and left: the launcher's settings already fade under the buttons; the empty band at the foot of the
       app's Settings is BAR's description strip, which shows the touched option's text.)
 - [x] **The cursors loaded once again; the selection's health bar as the resource bars** (hardening, 2026-11-18
@@ -3489,11 +3489,11 @@ Added 2026-11-10 ~05:00 (with screenshots):
       Engine.FeatureSupport.smoothCameraHeightTracking) switches CamSpringTrackMapHeightMode from 1 to 2 once, and with
       the reworked smooth-mesh tracking (engine c9988311ca) the spring camera's focus height is the smoothed surface's.
       The touch widget's plane for a finger over the void took the ground's height under the camera; now the camera
-      state's py (the ground's only without it), the test's planeAt the same (af1535eb). The Fold7 runs that mode too
+      state's py (the ground's only without it), the test's planeAt the same (df6ca837). The Fold7 runs that mode too
       since its BAR update (the official 2026.09.03 has the feature). Rerun on the phone by the gate, pending. (2)
       remake-check on test-31992: phone-widget-gui_top_bar_buttons.lua.patch "finds no place" (BAR put widget:AllowQuit
       between MousePress and MouseWheel, which the block ran into); the block now ends at MousePress's own end, found
-      once in 31958 and 31992 (bc823e8b). (3) The five menu copies made again from the dev phone's test-31992
+      once in 31958 and 31992 (d3f2ce72). (3) The five menu copies made again from the dev phone's test-31992
       (make-*.py --adb, read-only while the gate held the phone): the build menu takes BAR's changes, the other four only
       their header's release; all patches applied (27, 17, 7, 7, 15). remake-check: all five copies and the phone
       patches PASS; luacheck 0 warnings. The build menu copy now has 199 of Lua's 200 top-level locals: BAR's next
@@ -3503,7 +3503,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       engine 2026.07.04): the official engine's turn fix (BAR's handler read raw, the whole reload again), the 1.5 s
       settle, the read-ahead and the build menu sized in place, the portrait's raw lookups, the login dialog's rows, the
       share list's spectating check and strip, Output's words. A push install (`--no-streaming`: this morning's streamed
-      ones broke off). latest-build released (built from 5d1788de + the settle, the code of 8e0b237d). The Fold7 has
+      ones broke off). latest-build released (built from 47c990f8 + the settle, the code of e235d38d). The Fold7 has
       not started a game since 2026-11-17 21:23: its remake of the Build menu copy from test-31992 (the new ViewResize
       patch) shows at its next start.
 - [x] **A fold or turn in the lobby: laid out again in place** (hardening, 2026-11-18 ~12:45, dev phone sideways, the
@@ -3690,12 +3690,12 @@ Added 2026-11-10 ~05:00 (with screenshots):
       byte kept; LogShare zips through it. log-redact-test (7 checks) in laptop-tests and java-checks.sh. Dev phone: a
       log with a planted fake value, Share logs: the fake value 0 times in the zip, "MyPasswd=(removed)" once, the
       script's other keys whole, 1971 KB zipped in 660 ms. The logs on the phones themselves stay as they are. The
-      Fold7 (no game running) has this commit's APK (5e099b54, phone engine 2026.07.04) since 08:01; latest-build too.
+      Fold7 (no game running) has this commit's APK (662369f4, phone engine 2026.07.04) since 08:01; latest-build too.
 - [x] **github-sync's release notes name the APK's own commit** (hardening, 2026-11-18 ~08:00, a review of the night's
       tool): latest-build's notes named this repository's HEAD at upload time, which after a Fold7 install is the
-      DELIVERY commit, not the one the APK was built from (07:30: built from ab66c2d7, the notes said 91b45544). The
-      APK carries its commit in Termux:X11's version line ("... from BAR Droid ab66c2d7", patches 0012, 0016, in
-      classes4.dex): the script reads it there and the notes say "built from `ab66c2d7` (its subject)", a build from
+      DELIVERY commit, not the one the APK was built from (07:30: built from b5cfc563, the notes said 115888d7). The
+      APK carries its commit in Termux:X11's version line ("... from BAR Droid b5cfc563", patches 0012, 0016, in
+      classes4.dex): the script reads it there and the notes say "built from `b5cfc563` (its subject)", a build from
       uncommitted changes said so, HEAD named beside it. And `gh release edit`'s failure now stops the script (only the
       upload's exit code was checked). Run with -Release on the APK the Fold7 has (the same file, its notes put right).
       The home grid's LAST PINGS / PING sizes looked at again: already matched on 11-17. No UI polish this run.
@@ -3708,7 +3708,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **The lobby tests open the Keys window** (hardening, 2026-11-18 ~07:40): the test widget opens Keys from the
       lobby's grid and upright checks the window no taller than its tabs and picture (40 to spare), on the screen; then
       its Close. Dev phone upright: ALL PASS ("window 50,530 593x431, picture to 417"), the pad's Start and D-pad after
-      it as before; with the widget from before the fit (ab66c2d7~1) put in by dev-env.sh: FAIL ("window 50,50
+      it as before; with the widget from before the fit (b5cfc563~1) put in by dev-env.sh: FAIL ("window 50,50
       593x1391"). Laptop (sideways, Chobby's own): ALL PASS. CLAUDE.md's line for the test says so. No UI polish this
       run.
 - [x] **The lobby's other screens upright; the Keys window fitted; the Fold7 on the night's build** (hardening,
@@ -3847,7 +3847,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       official engine only, as when it was planned: it says that was then, and that the APK carries the phone engine
       and starts it by default since 2026-11-13 (its own Status section).
 - [x] **BUILDING.md's checks brought up to date; the README names the test build** (hardening, 2026-11-18 ~02:50):
-      docs/BUILDING.md listed tools\lobby-game-test.ps1, gone since e5342ddc, and not the dock, pad, first-person-save
+      docs/BUILDING.md listed tools\lobby-game-test.ps1, gone since 6237a1a9, and not the dock, pad, first-person-save
       or remake checks; its Checks list now has every tool that exists (lobby-bridge-test in the gone one's place) and
       says how CI runs now (on demand, switched off between runs on the private repository). The README's developer
       part names the pre-release latest-build as the newest test build.
@@ -3964,7 +3964,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       one of the seven private terms were listed by date only (git log -S, no term printed): the last on 2026-11-11,
       none since, none tonight. The one non-noreply e-mail address in the commits is the known note. No UI change.
 - [x] **dock-phone-test checks the teammate picker's rows** (hardening, 2026-11-18 ~00:05, dev phone upright and at
-      1080x1198): the picker's fix (d9515a75, its rows sized to fill the grid) had been seen in screenshots only. Case
+      1080x1198): the picker's fix (4b5aeef0, its rows sized to fill the grid) had been seen in screenshots only. Case
       12 gives the picker stand-in teammates (WG.BarDroidPad.teammates: the AI's team and two made up; the pad's list
       put back after), taps the energy panel's SEND ENERGY (a first tap if the camera pad is up again) and checks every
       row in sight stands whole in the grid (WG.BarDroidPortrait.gridRect, new for tools); with the old fixed height
@@ -3998,7 +3998,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       three pictures read well (PRESETS lit as STRAFE in gold, "STRAFE: TAP WHERE TO SEND" over the game, the pick's
       orders spilling under its type), so no UI change.
 - [x] **dock-phone-test checks the share knob** (hardening, 2026-11-17 ~23:25, dev phone): the evening's knob fix
-      (a4fd9190: whole percents, sent only when changed) had been measured with a probe only; case 11 now taps the
+      (28320dba: whole percents, sent only when changed) had been measured with a probe only; case 11 now taps the
       energy box (its panel at the first tap), drags the share knob from near the bar's end to 40 % and checks the
       game's share is a whole percent and the conversion knob was left at 75 % (the old code stored the finger's
       fraction unrounded). The dock gives tools its resource boxes (WG.BarDroidPortrait.resBoxes). Dev phone: share
@@ -4045,7 +4045,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       3 pixels at least: the split's red line plain on the dev phone. Not a bug of the dock: at 1080x1198 turned
       sideways every upward drag is taken by the system's pip-resize gesture monitor after about 30 pixels ("stealing
       input gesture", no picture-in-picture window open), so the split's lists cannot be scrolled up by adb there; the
-      dock settles at rest since 461b299f. Upright and folded sideways upward drags scroll.
+      dock settles at rest since d689246f. Upright and folded sideways upward drags scroll.
 - [x] **The teammate picker's rows whole at rest** (hardening, 2026-11-17 ~22:35, review of the share code, dev phone
       upright): the pad's share list and the dock's giving read sound (dead, away and taxed teammates, the room by
       their share slider, reviewed 11-15). The dock's own picker (a resource panel's SEND, then a teammate) had never
@@ -4088,7 +4088,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **The Fold7's evening game read; the touch tests after the cancel fix** (hardening, 2026-11-17 ~21:50): his
       23-minute game (folded and upright, 100 units at the end) held 30.1-30.2 fps every minute (slowest frame
       50-118 ms, Lua 257-307 MB), no Lua error, no app warning; he saved from the top bar (said in BAR's message
-      line) and left the app, which was gone before 461b299f went on at 21:27. Two Chobby warnings ("Trying to remove
+      line) and left the app, which was gone before d689246f went on at 21:27. Two Chobby warnings ("Trying to remove
       row which doesn't exist, ID 514") are BAR's lobby removing a closed battle its list had filtered out, not the
       app's; launcher.log's "Failed to load: tf_*.lua" lines are BAR's own. Seen: twice (at 1 and 6 minutes) the game
       turned sideways and back within 5 s, each turn reloading the interface (about 3.5 s): his phone turned with
@@ -4317,11 +4317,11 @@ Added 2026-11-10 ~05:00 (with screenshots):
       online game runs; twice), isthmus8v8-20261117b with every switch at 0 and as shipped. isthmus8v8-20261117a is not
       counted: Android's low-memory killer took it four times with the phone engine, and BAR's official 2026.09.03 while
       loading (the dev phone's 8 GB with Google Play services, the Play Store and the rest running since its Google
-      sign-in; the gate now closes background apps before each replay). The phone tests on an APK from 16fbeb1d:
+      sign-in; the gate now closes background apps before each replay). The phone tests on an APK from 587e5f1f:
       dock-phone-test, touch-phone-test, pad-test, pad-test -Online, pace-test, lobby-phone-test, remake-check, ALL PASS
       (build\engine-gate-2026.09.03-tests.txt). On the way: touch-phone-test's two void cases failed on both engines
-      alike (BAR's new CamSpringTrackMapHeightMode 2; fixed in af1535eb), remake-check on test-31992 (bc823e8b,
-      6ccedda6). Seen once, not again in some twenty starts after it: a SIGSEGV 3 s into the first start after the update, no stack
+      alike (BAR's new CamSpringTrackMapHeightMode 2; fixed in df6ca837), remake-check on test-31992 (d3f2ce72,
+      6f3b6290). Seen once, not again in some twenty starts after it: a SIGSEGV 3 s into the first start after the update, no stack
       (after the archive checksums); the Updater's rollback covers a repeat. Next, in the hardening loop: the APK, the
       folded-turn rescale and the Settings checked on it, the Fold7 install while BAR is not running.
 - [x] **A factory picked upright** (hardening, 2026-11-17 ~16:30, dev phone; a Bot Lab given by a temporary widget,
@@ -4816,9 +4816,9 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **A test for BAR's lobby over the game** (hardening, 2026-11-17 ~04:10): touch-phone-test's widget now sends BAR's
       own "LobbyOverlayActive1" / "0" (Spring.SendLuaUIMsg, as BAR's lobby tells the widgets) and checks the night's
       fixes: the app told (bardroid_overlay.txt), the dock aside ("dock none"), a drag and a pinch leaving the camera,
-      and a drag panning again once the lobby is gone (f9228f76). Dev phone sideways and upright: all PASS. Left open
+      and a drag panning again once the lobby is gone (06b5929e). Dev phone sideways and upright: all PASS. Left open
       then: a LuaUI reload (a fold or turn) while BAR's lobby is over the game started the widgets with the lobby
-      taken as gone (BAR sends its message only as the lobby opens or closes). Closed the next run (5b7d5616): the
+      taken as gone (BAR sends its message only as the lobby opens or closes). Closed the next run (e1cd7c1b): the
       touch widget asks at its start (Spring.SendLuaMenuMsg "BarDroidOverlay?", as BAR's own widgets send "showLobby")
       and the lobby widget answers with Chobby's own "LobbyOverlayActive1" while its lobby is over a loaded game. Dev
       phone upright, a replay, the lobby over it, LuaUI reloaded by a throwaway test widget (removed): "1" and "dock
@@ -4826,18 +4826,18 @@ Added 2026-11-10 ~05:00 (with screenshots):
       calls luaMenu->RecvLuaMsg, CLuaMenu::SendLuaUIMsg calls luaUI->RecvLuaMsg; no network message).
 - [x] **The home grid's LAST PINGS | PING pair** (hardening, 2026-11-17 ~04:00, dev phone upright): LAST PINGS shrank
       to fit its half, PING stood larger beside it. PING takes LAST PINGS' size now, unless that breaks over two lines
-      (the split dock's half, where PING stays) (d979e6cd). Tried first and dropped: the whole row at the pair's size,
+      (the split dock's half, where PING stays) (9628ca40). Tried first and dropped: the whole row at the pair's size,
       which left FACTORIES smaller than the rows around it. No Lua errors. The Fold7 still off adb.
 - [x] **Pregame sideways** (hardening, 2026-11-17 ~03:50, dev phone, a skirmish with a pregame by a dev-env.sh, removed
       after): the narrow wind box "4-12" whole beside NO WATER and the swap arrow, BUILD | START tabs, START's UNDO LAST,
       CLEAR QUEUE, the factions, RANDOM and PING one size a row; no Lua errors. UI polish: PING (drawn apart) stood
-      larger than RANDOM beside it upright and CORTEX and RANDOM sideways; it takes its row's size now (b77891b2);
+      larger than RANDOM beside it upright and CORTEX and RANDOM sideways; it takes its row's size now (deedccbc);
       dock-phone-test ALL PASS. The Fold7 still off adb.
 - [x] **PING by tap and by hold, the microphone revoked** (hardening, 2026-11-17 ~03:35, dev phone upright, a skirmish):
       PING tapped: "TAP THE MAP TO PING", then a tap on the map placed BAR's marker ("Look here!"), PING back. PING held
       (a spoken label): the ping armed (TAP MAP) and the note "SPEAK TO CHAT: ALLOW THE MICROPHONE ..." though no chat
       was asked for. UI polish: the note now reads "TO SPEAK, ALLOW THE MICROPHONE IN ANDROID'S SETTINGS" in the game
-      and the lobby (4351bcd4), within the width upright for the hold and the double tap; lobby-phone-test ALL PASS.
+      and the lobby (d2b097b0), within the width upright for the hold and the double tap; lobby-phone-test ALL PASS.
 - [x] **PING's speak-to-chat with the microphone revoked** (hardening, 2026-11-17 ~03:25, dev phone upright, a
       skirmish, nothing picked): a double tap on PING showed "SPEAK TO CHAT: ALLOW THE MICROPHONE IN ANDROID'S
       SETTINGS", PING back after it, launcher.log "voice chat: the microphone was not allowed"; no Lua errors. Nothing to
@@ -4860,13 +4860,13 @@ Added 2026-11-10 ~05:00 (with screenshots):
       replay): over a game the app still sent its gestures' actions and the game behind the lobby took them (a
       two-finger swipe picked every unit, armed FIGHT or stopped them; a three-finger one moved the camera; a double tap
       picked a type). With no game the app sends none. bardroid_touch.lua leaves them while BAR's lobby is up, but the
-      input-source note (40bae4ef): "act overview_in" appended with the lobby up left the view, after Return to Battle
+      input-source note (3ebb24f9): "act overview_in" appended with the lobby up left the view, after Return to Battle
       it switched to the overview; touch-phone-test ALL PASS. The Fold7 got the build before this one at 03:03 (copied
       to its /data/local/tmp in 373 s, then pm install there); this one is copying the same way.
 - [x] **BAR's lobby over a running game: two fingers** (hardening, 2026-11-17 ~02:55, dev phone upright, a replay): a
       pinch, two-finger pan, twist or tilt on the lobby still sent the camera's lines and moved the game behind it (one
-      finger was fixed in 6346ef90). bardroid_touch.lua drops the fingers' pan, zoom, twist and tilt while BAR's lobby
-      is up, as for the layout editor (e082803e). Checked by the touch test's way, lines appended to the touch log:
+      finger was fixed in ff89b995). bardroid_touch.lua drops the fingers' pan, zoom, twist and tilt while BAR's lobby
+      is up, as for the layout editor (31f7f1a0). Checked by the touch test's way, lines appended to the touch log:
       with terrain behind the lobby three pans and a 1.8 times zoom left it still; after Return to Battle the same
       lines panned and zoomed. The Fold7's link moved ~85 KB/s this hour (its 37 MB install stalled at 180 s again);
       the APK copied to its /data/local/tmp in the background instead, to install from there (pm install, seconds)
@@ -4874,7 +4874,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **A replay sideways: the speeds under the minimap** (hardening, 2026-11-17 ~02:40, dev phone, yesterday's 1v1
       replay from the lobby's Replays sideways: BAR's own spectator screen, its top bar, player list and bar): the speed
       column's eleven buttons (BAR's height times the phone's interface scale) ran up under BAR's minimap, 20x, 15x and
-      10x out of sight. The phone patch now keeps them no taller than the room under the minimap (c9272f01): all eleven
+      10x out of sight. The phone patch now keeps them no taller than the room under the minimap (298ca1ee): all eleven
       in sight, 20x and 1x tapped and set; upright unchanged; remake-check's phone patches PASS, the patched file
       compiles. (The lobby over the game sideways not tried this run: the same dock and RtsTouch paths as upright.)
       Tried the next run (~02:55): sideways the top bar's Lobby over the replay brought Chobby's column, Return to
@@ -4885,7 +4885,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       gave RtsTouch its rects in camera pad mode ("dock ... pad" with the overlay "1"), and outside it the game's widget
       answered "map" under the lobby. Now the dock steps aside while BAR's lobby is up (bardroid_portrait.lua's
       RecvLuaMsg: "dock none") and RtsTouch takes every point for the lobby's then (hoverAt), as with no game
-      (6346ef90): the list scrolled, the game still; Return to Battle brought the dock's rects back, TEAMS by one tap;
+      (ff89b995): the list scrolled, the game still; Return to Battle brought the dock's rects back, TEAMS by one tap;
       touch-phone-test and dock-phone-test ALL PASS. The Fold7: echo 1.6 s this time, but the install stalled again
       (180 s); it keeps the 00:18 build.
 - [x] **BAR's lobby over a running game, by touch** (hardening, 2026-11-17 ~02:00, dev phone upright, a replay from
@@ -4893,7 +4893,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       Battle back to the replay with the dock. Bug: an X arrow stood where Lobby had been tapped and followed each tap
       on the lobby; the lobby hides the pointer for fingers, but over a game the game's widget still answers.
       bardroid_touch.lua now writes bardroid_overlay.txt as BAR tells its widgets ("LobbyOverlayActive1" / "0") and
-      RtsTouch hides the pointer for fingers while it says "1" (a47aab0f): no arrow on the lobby, the pointer back on
+      RtsTouch hides the pointer for fingers while it says "1" (a88723d8): no arrow on the lobby, the pointer back on
       the map after Return to Battle; touch-phone-test ALL PASS. (The Fold7 this hour: a bare adb echo took 9.6 s, so no
       install tried; it keeps the 00:18 build.)
 - [x] **A replay upright with the evening's changes** (hardening, 2026-11-17 ~01:35, dev phone, yesterday's 10-minute 1v1
@@ -4901,13 +4901,13 @@ Added 2026-11-10 ~05:00 (with screenshots):
       (its "skip" turning into pause once the replay runs, BAR's own); the spectator dock's FOLLOW UNIT by one tap from
       the camera pad followed the Armada Commander; no Lua errors. UI polish: BAR sizes that column by fractions of the
       width, upright some 35 pixels wide with words of 11; three blocks more in phone-widget-gui_replaybuttons.lua.patch
-      make it as wide and its words as large as on the same screen sideways (0022a73f): about twice as wide, 4x and 1x
+      make it as wide and its words as large as on the same screen sideways (4c6b831a): about twice as wide, 4x and 1x
       tapped and set, remake-check's phone patches PASS. (The Fold7 install of 01:15 stalled twice over its connection,
       150 s and 300 s, stopped; it keeps the 00:18 build.)
 - [x] **Pregame on the unfolded split dock** (hardening, 2026-11-17 ~01:15, dev phone at 1080x1198, a skirmish with a
       pregame by a dev-env.sh, removed after): the build grid left, UNDO LAST, CLEAR QUEUE, the factions, RANDOM and
       PING right, the wind box "4-12" between them, BAR's victory line in the game; no Lua errors. UI polish: CLEAR
-      QUEUE stood smaller than UNDO LAST beside it; the pregame grid takes the home grid's one size a row (113370c3),
+      QUEUE stood smaller than UNDO LAST beside it; the pregame grid takes the home grid's one size a row (deac8529),
       the tall dock unchanged.
 - [x] **The day's changes at the cover screen's shape, online rules and the copies** (hardening, 2026-11-17 ~01:00, dev
       phone): dock-phone-test at 1080x2520 (the Fold7 folded) ALL PASS; pad-test -Online and -Chat ALL PASS;
@@ -4934,7 +4934,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       on the dev phone): playing, the home grid's buttons act on the first tap ("live", Kailil 2026-11-12: "not need
       the ui one tap engage"); spectating, the grid (PLAYER CAM, TEAMS, FOLLOW UNIT, FREE CAM, ...) was left out
       (writeDock's `leftKind ~= "spec"`), so its first tap only woke the dock and drags on it panned the camera. Kailil,
-      2026-11-17: "Yes, first tap". Done (438daa97): the grid is live spectating too. (Its note there that a drag on it
+      2026-11-17: "Yes, first tap". Done (96ff0497): the grid is live spectating too. (Its note there that a drag on it
       would no longer pan was wrong: a live touch opens the menu and is the menu's, whose drags pan; a drag across the
       grid from the camera pad panned, dev phone, the next run.) Dev phone upright, an AI-against-AI skirmish watched as a spectator (a dev-env.sh
       for the run: Spectator=1, a second BARb on team 0): TEAMS opened by one tap with the camera pad up, a team picked,
@@ -5186,7 +5186,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       time (`lorie/version.gradle` line 2, an error in Gradle 11); the Android Gradle plugin's own
       Configuration.setVisible goes with an AGP update. When the wrapper moves: a `patches/00xx` for the two
       Termux:X11 files (`propName = value`; the version through `providers.exec`), and AGP raised with it. The app's
-      own build files have none. Android lint the same night: 0 errors (two Android 10 calls guarded, df46f52), the
+      own build files have none. Android lint the same night: 0 errors (two Android 10 calls guarded, f4d7288), the
       launcher's fields labelled for TalkBack. Done the same night: `patches/0015-gradle10-syntax.patch` (both files
       `propName = value` throughout, the git calls through `providers.exec` with the root as their folder: the version
       line still `from BAR Droid <commit>`); `--warning-mode all` now names only AGP's own setVisible. Dev phone: built,
@@ -5225,11 +5225,11 @@ Added 2026-11-10 ~05:00 (with screenshots):
       order; held, then dragged: its path, the waypoints drawn. Launcher texts, README and CHANGELOG updated.
       Found on the way (dev phone upright): a dock button tapped (BASE), then a sideways drag from it within the double
       tap time, started BAR's box selection inside the dock, its filters over the grid; the tap-then-drag selection
-      starts from the game only now (77ccdd9; the same again: no `dock_select_start`, the home grid stays).
+      starts from the game only now (a45f37b; the same again: no `dock_select_start`, the home grid stays).
       The next run: touch-phone-test and lobby-phone-test ALL PASS on that build (the dev phone without a network
       that afternoon: the lobby's manifest and skill downloads failed as they should, the bridge's "no connection";
       LuaMenu's "Missing GetInfo()" lines are Chobby's own libraries). The groups row's FIRST and LAST got a cross
-      larger than the word (a6afa1a; it was a speck at the word's size). The run after: pad-test and pad-test -Share
+      larger than the word (40501b0; it was a speck at the word's size). The run after: pad-test and pad-test -Share
       ALL PASS; their screenshots showed the pad's reticle (the ring in the screen's middle) on the share list's middle
       row, over a teammate's name: not drawn while the list is open now (bardroid_pad.lua; -Share again ALL PASS, the
       ring gone from its screenshots).
@@ -5458,7 +5458,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       team): keep it, or "BAR Droid" with BAR named in the description. Recommended: "BAR Droid" while it is
       unofficial, so it is never taken for the official app it hopes to lead to.
 - [x] **LICENSE** (GPL-3.0 text, as README already said) at the top; NOTICE.md keeps the third-party parts.
-      **Kailil:** HANDOFF had the file as the author's to add; confirm GPL-3.0-or-later (or `git revert c942753`).
+      **Kailil:** HANDOFF had the file as the author's to add; confirm GPL-3.0-or-later (or `git revert f3f2c7a`).
 - [x] **Personal data out of tracked files.** Phone address, serial and Wi-Fi notes in `CLAUDE.local.md`
       (untracked, read by Claude Code beside CLAUDE.md); `tools\phone-bench.ps1` finds the phone through
       `-Device`, `BARDROID_DEVICE`, `..\phone-device.txt` or the one device adb lists (toolchain.ps1
@@ -5473,12 +5473,12 @@ Added 2026-11-10 ~05:00 (with screenshots):
       places, private data (the terms in `..\worklog-redact.txt`, the phone, home-network addresses, profile paths,
       e-mail addresses), keys and logins, files over 50 MB, a missing LICENSE, a version without a CHANGELOG entry,
       an APK with Kailil's icon or the debug key, and reports what old commits still hold. Run before every release.
-- [ ] **History.** The icon and the personal data are in old commits. Kailil decides: publish a fresh history
-      (one commit; the effort record stays in docs/WORKLOG.md and docs/HISTORY.md) or rewrite this one
-      (`git filter-repo`) to drop them. Either way `tools/publish-check.ps1` runs over what goes out. The commits
-      also name Kailil's e-mail address (the check's NOTE): GitHub's noreply address for what goes out, or keep it.
-      Recommended for a hand-off: the fresh history (one commit by the noreply address; nothing to rewrite or keep in
-      step afterwards).
+- [x] **History.** The icon and the personal data were in old commits. 2027-01-01: both repositories were found public;
+      Kailil: "delete what is exposed in my github that you mentioned. and make sure it doesnt happene again". The history
+      rewritten (2,788 commits, every one kept with its date and message): the work log and his icon out, the private
+      terms, home and Tailscale addresses out of the files, GitHub's noreply address for his e-mail. The ten pre-releases
+      (all with his icon) deleted. From now on `tools/push-guard.py` reads every push, and github-sync.ps1 -Release
+      refuses an APK with his icon.
 
 ### For players
 - [x] README rewritten for players first: what works (lobby, online, skirmish, spectating, gamepad, keyboard and
@@ -5486,7 +5486,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       known limits, where the logs are, how to report a problem. Developers' material moved to docs/BUILDING.md.
 - [x] Screenshots for the README (the touch bar while spectating, 1st person, the lobby), from the phone or
       `tools/ui-screenshot.ps1`: Kailil picks; screenshots of the game only, no other BAR artwork. DONE 2026-11-24
-      (ec4fa42c; Kailil 2026-11-23: a full guide with screenshots, "proceed fully autonomously"): the README's Quick
+      (5b50bf86; Kailil 2026-11-23: a full guide with screenshots, "proceed fully autonomously"): the README's Quick
       start has three pictures, docs/GUIDE.md sixty-five, all from the dev phone (tools/guide-shots.ps1, the test
       suites' pictures), made by tools/guide-images.ps1 from docs/guide/pictures.txt; his to swap any. Candidates from the
       dev phone (2026-11-02, not tracked): `build/readme-candidates/` (placing a building by touch, the touch HUD, the
@@ -5886,9 +5886,9 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **`tools/spectate-test.ps1`: 4 FAILED on 2026-11-11 ~19:50** (Kailil, 2026-11-12, asked whether it may run
       again on the laptop: "no". Closed on the phone checks below; the tool stays for a run he allows.) (run on the laptop by mistake, without Kailil's
       yes; laptop BAR waits for it): double tap on the ground did not stop following, double tap on a unit did not
-      follow it, 1st person's two checks (mode 0, facing 0.42-0.43). That run had 94faec7 (the follow's shift above the
+      follow it, 1st person's two checks (mode 0, facing 0.42-0.43). That run had 9d2d2b5 (the follow's shift above the
       upright dock, which on the laptop's landscape screen has no dock and only keeps the point on the map) and
-      aa0f0e3; not known whether the failures came before them. Next laptop run with his yes: run it on 81ac048 and on
+      fa09a05; not known whether the failures came before them. Next laptop run with his yes: run it on 6b4568c and on
       the newest, and fix what fails. On the dev phone by real taps (2026-11-12, an AI-vs-AI skirmish spectated
       upright, a scratch widget reading what is followed): a double tap on the ground stopped following, a double tap
       on the unit followed before followed it again, 1st person turned the engine's first-person camera on (mode 0); so
@@ -6211,19 +6211,19 @@ Added 2026-11-10 ~05:00 (with screenshots):
         sides (unfolded) and the cover screen's upright dock (about 45 % of its height) stay as they are; neither is to
         be made smaller unasked.
       - **Hardening after it, the same afternoon** (dev phone): the details panel kept the tapped box's place after a
-        fold or turn, off the top of the screen for its 15 s: it follows its box (e38c021e); the tide's box sideways for
+        fold or turn, off the top of the screen for its 15 s: it follows its box (8789de39); the tide's box sideways for
         one thumb took no first tap with the camera pad up, as RtsTouch read only the dock file's first 320 bytes and the
         two boxes' lines made it 343: the whole file now, up to 8 KB, the place, game, pad and hover files too
-        (a42fbbf9); BAR's player list came back under AIM's stick in the D-gun mode sideways: hidden wherever the dock
-        is not, and given back when the widget stops (e08c6fdf, 2c9dbd78); the boxes and the panel opaque (the metal spot
-        rings showed through), the readings centred, NO WATER grey; the boxes' rects made once a layout (38d236f9).
+        (0d780ec7); BAR's player list came back under AIM's stick in the D-gun mode sideways: hidden wherever the dock
+        is not, and given back when the widget stops (15910d63, fa09a115); the boxes and the panel opaque (the metal spot
+        rings showed through), the readings centred, NO WATER grey; the boxes' rects made once a layout (80396d60).
         Checked with nothing to fix: the quick grid scrolls, the boxes go with the dock swapped left, reshapes mid-game,
         a 9-minute skirmish (LuaUI memory levels off near 145 MB); lobby, touch, fp-save, pace, dock and pad (-Share,
         -Chat, -Dgun, -Online) phone tests ALL PASS. Later the same evening: a replay spectated upright from the lobby
         put BAR's replay speeds' skip under the wind's box (the boxes now count as the dock for the other widgets,
-        2d60b4e7); in the lobby upright, the Replays rows' second team ran under Start, names cut ("SimpleA"): the
-        columns share the room, names shortened with ".." (dc3f3be1), their "Team 1" headers whole (219d1653); the
-        Plugins page's buttons 40 high and its page arrows 52 x 40, both ways up (7b517609 and after).
+        37f4a876); in the lobby upright, the Replays rows' second team ran under Start, names cut ("SimpleA"): the
+        columns share the room, names shortened with ".." (d62fa572), their "Team 1" headers whole (cec9d9af); the
+        Plugins page's buttons 40 high and its page arrows 52 x 40, both ways up (85489d0c and after).
 - [ ] **The upright dock on the unfolded Fold7 a third of the screen at most: built, his test pending** (Kailil,
       2026-11-15, his screenshot with a red line a third of the way up: "The bottom ui takes up FARRRRRR TOo much screen
       real-estate ... The max it shoukd come up is the red line I drew. Smaller would be better"): it was 0.54 of the
@@ -6493,27 +6493,27 @@ Added 2026-11-10 ~05:00 (with screenshots):
       so the stale hover does not show through them; the block is a guard for input that moves and presses in one frame,
       as its three siblings. Seen: upright the bar's icons (x 831-936) lie under the one-finger camera's zoom rail
       (x 880-936), which takes those touches: worth moving the rail off them if a player turns the Build Bar on.
-      On the Fold7 2026-11-20 19:25 (dd0dd231's build, BAR closed, not played since 18:04), github-sync -Release.
+      On the Fold7 2026-11-20 19:25 (b4d32dcb's build, BAR closed, not played since 18:04), github-sync -Release.
 - [x] **The lobby's Settings upright: rows for a finger** (hardening, 2026-11-16 ~22:30, dev phone, offline lobby; the
       layout editor checked first at 1080x1198: the hint above the split dock, no player list outline): Chobby's
       Settings (gui_settings_window.lua) lists its rows 36 apart, their checkboxes, sliders and lists 30 high, thirty
       rows down the screen at under 3 mm each. Upright each tab's rows stand 1.5 times as far apart now, their controls
       as tall (a checkbox's box 24: at 28 "Show Battles with Test Engine Versions" ran up to it), a row's words beside
-      its control's middle (1b333033). Dev phone: the Lobby tab's 48 rows and the Graphics tab spaced, "Show country
+      its control's middle (c707af64). Dev phone: the Lobby tab's 48 rows and the Graphics tab spaced, "Show country
       flags" on and off again by a tap each (the right row), lobby-phone-test ALL PASS. The next run (~22:50): sideways
-      the rows were the densest, about 40 pixels (2 mm) each, so the spacing applies both ways up now (5991d86f); dev
+      the rows were the densest, about 40 pixels (2 mm) each, so the spacing applies both ways up now (b4ade4a2); dev
       phone sideways the 48 rows spaced, the same tap check, lobby-phone-test ALL PASS. The run's other checks:
       touch-phone-test and pad-test ALL PASS after the evening's changes; the lobby's Skirmish and Scenarios pages
       upright fine (the offline quick skirmish's "Download Failed" note is the open "Playing with no connection" item).
       The run after (~23:05): a Settings list opens under its moved row, but its choices were Chili's 20 high, about
-      1.6 mm; with the rows spaced they are 1.6 times as tall, the drop-down too (73ea1b0f: Battle join state's three
+      1.6 mm; with the rows spaced they are 1.6 times as tall, the drop-down too (4c991ef3: Battle join state's three
       choices about 50 pixels, the current one picked again closes it unchanged; lobby-phone-test ALL PASS). README and
-      ARCHITECTURE updated for the evening's lobby, layout editor and pregame wind changes (c52b8b36).
+      ARCHITECTURE updated for the evening's lobby, layout editor and pregame wind changes (88516538).
 - [x] **The layout editor upright with today's dock** (hardening, 2026-11-16 ~22:10, dev phone, `/hud` typed): it
       outlined BAR's player list over the dock's bottom right (the list lies under the upright dock: nothing of it to
       see or size), and its hint and buttons stood at the screen's middle, upright on the wind's and tide's boxes. A
       panel the dock covers whole has no outline now (its corners a few pixels in, onDock), and the buttons go to the
-      middle of the room above a dock that runs across the whole width (9f3be124, 6295bec5; beside the sideways dock for
+      middle of the room above a dock that runs across the whole width (3346960c, 67761ca2; beside the sideways dock for
       one thumb the screen's middle as before: the room above that dock put the hint into Chat's outline). Dev phone
       upright: Chat, Minimap and the top bar outlined, the hint in the game area, Chat picked with its buttons below it,
       Done; sideways the hint in the middle, clear of Chat and the dock; no Lua errors. That is the run's UI polish too.
@@ -6531,7 +6531,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       the factions, RANDOM, PING), BAR's victory line clear of it, a tap picks the start and BAR's Ready comes up in the
       game above. The wind box read "0.0 4-12" all through the pregame (Spring has no wind before the first frame): a
       windless map at a glance while choosing where to start. BAR's top bar shows only the minimum and maximum until
-      gameFrame > 0; the box now does too (01bf9b3d): "4-12" before Ready, "10.6 4-12" after the start; no Lua errors,
+      gameFrame > 0; the box now does too (17264e2c): "4-12" before Ready, "10.6 4-12" after the start; no Lua errors,
       dock-phone-test ALL PASS. That is this run's UI polish as well.
 - [x] **The windows that keep out of the dock, after its rect took in the wind and tide boxes** (hardening, 2026-11-16
       ~21:35, dev phone upright, a skirmish): Statistics between BAR's top bar and the boxes, opaque; Settings (the app's
@@ -6549,14 +6549,14 @@ Added 2026-11-10 ~05:00 (with screenshots):
       VoiceChat.java read through (a recognizer a session, past sessions' callbacks dropped by number, the screen gone
       and the permission's answer): nothing found; its own open item needs a live microphone. UI polish: the login
       dialog's Remember password and Login automatically boxes were Chobby's 15 in rows 35 high, a speck beside the
-      words; a popup's checkboxes now take a 24 box (3f0ee478; a tap toggles as before, lobby-phone-test ALL PASS).
+      words; a popup's checkboxes now take a 24 box (928f106a; a tap toggles as before, lobby-phone-test ALL PASS).
 - [x] **The phone tests again after the dock's rect took in the wind and tide boxes** (hardening, 2026-11-16 ~21:00,
-      dev phone; 2d60b4e7 changed what WG.BarDroidPortrait.dock() gives every widget): touch-phone-test, pad-test,
+      dev phone; 37f4a876 changed what WG.BarDroidPortrait.dock() gives every widget): touch-phone-test, pad-test,
       -Dgun and -Share ALL PASS (the share list's screenshots above the boxes); the other readers read through (the
       order menu's tooltips, the build menu copy's pointer, the presets' taps): right with the boxes in. A sideways
       skirmish: BUILD | ORDERS, the wind's details over its box, no Lua errors. UI polish: the launcher's "Touch dock
       sideways" still said HOME opens the home buttons; HOME is gone (its place the boxes'), now "the home buttons with
-      nothing picked" (092d03d0).
+      nothing picked" (f92738cd).
 - [x] **The dock's giving with a real teammate** (hardening, 2026-11-16 evening, dev phone upright; a skirmish with an
       allied BARb added for the run by a dev-env.sh, removed after): the metal panel's SEND METAL, 50 %, the ally in its
       green: "GIVING 485 METAL TO INFERNO", the metal gone; energy 10 %: 96 given; TRANSFER with 3 cheated Pawns picked:
@@ -6564,16 +6564,16 @@ Added 2026-11-10 ~05:00 (with screenshots):
       player list's, Inferno). With the commander picked (the default upright) TRANSFER gives it as BAR's player list
       does; the dock's info box above the picker names what goes ("Armada Commander"), so nothing changed. No Lua errors,
       30 fps with 70 units. On the way: the dock test's "building dragged on into the dock" failed twice (no spot): since
-      the wind's and tide's boxes count as the dock (2d60b4e7) the building held a pixel above the dock's top had its
+      the wind's and tide's boxes count as the dock (37f4a876) the building held a pixel above the dock's top had its
       snapped middle a pixel or two behind it, and the build menu copy wrote no spot (PLACE dark). Fixed in
-      tools/make-buildmenu.py (dd79799d: the first free pixel above that still builds it there); dock-phone-test ALL PASS
-      upright and at 1080x1198. UI polish: the home grid's words one size a row, as the orders' (de1d8ada; the split
+      tools/make-buildmenu.py (25d26ffc: the first free pixel above that still builds it there); dock-phone-test ALL PASS
+      upright and at 1080x1198. UI polish: the home grid's words one size a row, as the orders' (7b7fca08; the split
       dock's LOCAL UNITS had stood smaller than ALL UNITS, COMMANDER than BASE).
 - [x] **The day's in-game changes on a near-square screen** (hardening, 2026-11-16, dev phone at 1080x1198 upright,
       the unfolded Fold7's shape, the split dock): Statistics between BAR's top bar and the dock, opaque, no chat line
       over its title, the Summary's tooltip whole on two lines; Settings in its upright layout, the Resolution list
       inside the window (picked back to the same value: no display change); no Lua errors. The quick Skirmish's map
-      rows needed a fix at that shape (760855bb); these did not.
+      rows needed a fix at that shape (07b34991); these did not.
 - [x] **Saved games upright, end to end** (hardening, 2026-11-16, dev phone): Save in a skirmish (the note, the
       commander picked again), the lobby's Load Game list (map, date, version, Load and Delete whole on the 936 wide
       screen), Load (the commander picked, the camera on it, the dock up) and the loaded game's Lobby button (Chobby
@@ -6583,7 +6583,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **A tooltip's dimmer note still unwrapped** (hardening, 2026-11-16, dev phone upright, Statistics' Summary): BAR
       31958's content tooltips measure their `note` apart (gui_tooltip.lua measureParts), which the block above never
       sees, so a note wider than the screen ran off it. Fixed where the app owns the caller: the Statistics copy wraps
-      its text and note to 85 % of the screen (cfb86e89). Left open in the phone tooltip patch: a second block anchored
+      its text and note to 85 % of the screen (5bd37588). Left open in the phone tooltip patch: a second block anchored
       in measureParts would find no place in releases before 31958, and the engine then runs BAR's own file whole, so
       replays of those releases would lose the block above. Worth doing if the patch format gets optional blocks, or
       once replays before 31958 no longer matter; any other widget's note wider than the screen shows it.
@@ -6595,12 +6595,12 @@ Added 2026-11-10 ~05:00 (with screenshots):
 - [x] **Pregame upright: two thirds sky** (hardening, 2026-11-14, dev phone, a lobby skirmish on Avalanche on the phone
       engine): BAR's start camera looked at the whole map from far off, the start box small by the dock. The dock now
       puts my start box in the view above it once, a second into the pregame of games where a start spot is picked
-      (`Game.startPosType` 2), as far out as the box needs (5650e767); random and fixed starts as before (the first
+      (`Game.startPosType` 2), as far out as the box needs (70d35de5); random and fixed starts as before (the first
       version zoomed out to the whole map there: dock-phone-test caught it). Launcher polish: the summary's engine line
       says "(official: the phone build could not run here)" once launch-bar.sh set a build aside, "(phone build)" else.
 - [x] **Kailil, 2026-11-13, the phone engine as the default**: "yes plan it" (docs/ENGINE-DEFAULT.md), then "1.
       You're recommendation 2. Inside the apk 3. Yes". Engine: `BarDroidSimAllowed` keeps the simulation rewrite to
-      skirmishes and replays, stock code online (869988d, 528c6a5). App (f8d22d45, 94cb6f00): the APK carries
+      skirmishes and replays, stock code online (869988d, 528c6a5). App (986c8f00, 961f7c6e): the APK carries
       `phone-2026.07.04-528c6a5`, Installer sets it up as `engine/recoil_2026.07.04-phone`, launch-bar.sh starts it
       with the app's widgets as the game's and the phone Lua, launcher "Phone engine" (off: official), a build that
       cannot run set aside. Gate: the 8v8 server replay with the rewrite and the 1v1 with every switch off, 0 desync
@@ -6732,7 +6732,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       under them; a tall phone keeps its buttons above the settings, a wide screen side by side. The same night: the choice rows' 70 % step was never tried (a float loop
       ended at 69.99999 %), fixed; the status line's "(no connection)" wrapped mid-bracket, now one piece.
 - [ ] Bugs found on the way, each with a check in `tools/spectate-test.ps1` or `tools/laptop-tests.ps1`. Night of
-      2026-10-28: two in tonight's own caching (fixed, bdaae2e); the phone's launcher logs (58,000 lines, Kailil's
+      2026-10-28: two in tonight's own caching (fixed, 48f21fb); the phone's launcher logs (58,000 lines, Kailil's
       games and tonight's runs) hold no error from the app or its widgets, only BAR's and the engine's own warnings;
       the input-source code (touch/mouse/keyboard/pad for the spectator tools) reviewed, nothing found; README's
       launcher labels match the app's. `tools/publish-check.ps1` reviewed: its home-network address check never
@@ -6883,7 +6883,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       reviewed: a tap that moves a waiting building is held back for a double tap; a second touch near it that Android
       cancelled (the notification shade, a fold) neither ran nor dropped it, so the building jumped there at some
       later touch. A cancelled touch now runs it, as a touch that was no tap does (built; the touch itself is Kailil's
-      to try on the Fold7). Then main (01ec7af) checked whole: all 13 laptop checks pass (the lobby, touch and
+      to try on the Fold7). Then main (1114ff3) checked whole: all 13 laptop checks pass (the lobby, touch and
       controller-game runs with Kailil idle, as his launch guard wants), and on the dev phone a skirmish of that build
       played its 240 s in the low-memory mode on Starwatcher with no widget error.
       The new frame cap (`tools/pace/pace.c`, patch 0008) reviewed, with its first checks in `tools/pace-test.ps1` (a
@@ -7114,7 +7114,7 @@ Added 2026-11-10 ~05:00 (with screenshots):
       spot, PLACE twice with the order queued each time, the building still picked, the X puts it away; no widget error.
 - [x] The hot benchmark on the dev phone, 2026-11-02 night: slower than on 10-31 (Sim 46 -> 51-56 ms, Draw 21 -> 27 ms, game
       speed x0.47 -> x0.42) at the same CPU clocks, GPU median 295 MHz against 401. Not the app: the same with 10-31's game
-      files (`assets/bardroid` of 6d18d0e) and with the app's build menu off. The phone's OS is unchanged (28 Sep); open.
+      files (`assets/bardroid` of f5a8f57) and with the app's build menu off. The phone's OS is unchanged (28 Sep); open.
       Settled the next morning (10:26, with the tile-copy change in `pace.c`): Sim 34.4 ms, Draw 26.4 ms, x0.64, 11.6 fps,
       the prime core at a median 1708 MHz where the night's slow runs had it at 864 under the same 1708 cap. The night's
       slowdown was that core's clock (the night's one fast run, 02:28, had Sim 33.7 too); Draw is unchanged, so the tile
@@ -7533,12 +7533,12 @@ Added 2026-11-10 ~05:00 (with screenshots):
       Metal Extractor's text was 1.5 times a Commander's, the largest on the screen; its description fits one line
       now, the Commander's (already below the cap) unchanged. And the BAR top bar's cut-off "Wasting metal" banner
       (`docs/upstream/bar-topbar-warning-banner.md`) is still in BAR's current code (test-31777). Three Python bytecode
-      files committed by mistake in fc0bb4a (`tools/__pycache__`) untracked, `__pycache__/` in .gitignore.
+      files committed by mistake in 0f56113 (`tools/__pycache__`) untracked, `__pycache__/` in .gitignore.
 - [x] The launcher's row of small buttons (dev phone, upright, 2026-11-03): each sized its own label, so "Benchmark"
       ran from edge to edge of its button (2 dp of padding kept it the size of the others). The five now share one
       size, the largest at which every label fits inside the launcher buttons' usual 6 dp padding
       (`LauncherActivity.fitRow`, again when the row's width changes). And a review of the unit info panel's
-      recordings (cfcc568: keys, the oldest dropped after 8, the bar live or recorded, the grid): nothing found.
+      recordings (b3130b5: keys, the oldest dropped after 8, the bar live or recorded, the grid): nothing found.
       lobby-phone-test: all pass.
 - [x] The launcher's settings scrollbar ran over the long settings' line ends ("... Off: Android's own", "... where
       plain"; dev phone, sideways and upright, 2026-11-03): it has a 10 dp margin of its own now, out in the screen's

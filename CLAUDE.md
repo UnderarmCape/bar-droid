@@ -1,6 +1,7 @@
 # CLAUDE.md — BAR Droid (Beyond All Reason on Android)
 
-Working folder on the laptop: `C:\Tools\BARANDROID\` (this project is `bar-droid-app/` inside it).
+Working folder on the desktop (since 2027-01-01, docs/DESKTOP-HANDOFF.md; the laptop's copy is no longer worked on):
+`C:\Tools\BARANDROID\` (this project is `bar-droid-app/` inside it).
 Owner: Kailil (GitHub UnderarmCape). Goal: a sideloadable APK that plays BAR. **It plays on Kailil's Galaxy Z Fold7**
 (~30 fps). Two phones on adb (Kailil, 2026-10-29): the **dev phone** (a Galaxy S23 Ultra, always on USB, adb over
 Wi-Fi as a backup) is the agents' own, 24/7, for dev work, tests and benchmarks: drive its game yourself; its screen is
@@ -291,9 +292,10 @@ python -I tools\lua-locals.py                                           # the ap
 powershell -ExecutionPolicy Bypass -File tools\make-loadscreen-upright.ps1 -Source <BAR's MenuLoadscreens/loadscreen.png>   # the lobby's first picture upright (loadscreen-upright.png: the word in the quarter Chobby shows, Lanczos + unsharp mask)
 python -I tools\demo-rate.py <replay.sdfz>                               # game message bytes per game-second
 python -I tools\tex-memory.py <launcher.log> [--top 25]                  # the engine's textures and GPU buffers summed (a game run with BARDROID_TEX_LOG=1 in dev-env.sh)
-python -I tools\worklog.py                                               # docs/WORKLOG.md: Kailil's messages, Claude's answers, time spent
+python -I tools\worklog.py                                               # ..\worklog-archive: Kailil's messages, Claude's answers, time spent (never in the repository)
+python -I tools\push-guard.py --selftest                                 # the check every push goes through, by real pushes to a throwaway repository, ~20 s
 powershell -ExecutionPolicy Bypass -File tools\publish-check.ps1 [-Apk <release.apk>] [-NoHistory] [-SelfTest]   # before anything goes public (docs/DELIVERY.md)
-powershell -ExecutionPolicy Bypass -File tools\github-sync.ps1 [-Release [-Apk <train.apk>] [-WhatsNew <text>] [-NoLatest]] [-NoEngine]   # after every commit (Kailil, 2026-11-18): every branch to the private UnderarmCape/bar-droid, the engine's bardroid/* to UnderarmCape/bar-droid-engine; -Release at every checkpoint (a train build that passed, on the Fold7 when he has it): the APK as a release of its own, tag build-<yyyy.MM.dd>-<commit>, with -WhatsNew for players (Kailil, 2026-11-24: "why is there only 1 release in github"), and as the rolling pre-release latest-build
+powershell -ExecutionPolicy Bypass -File tools\github-sync.ps1 [-Release [-Apk <train.apk>] [-WhatsNew <text>] [-NoLatest]] [-NoEngine]   # after every commit (Kailil, 2026-11-18): every branch to the public UnderarmCape/bar-droid (through push-guard.py), the engine's bardroid/* to UnderarmCape/bar-droid-engine; -Release at every checkpoint (a train build that passed, on the Fold7 when he has it): the APK as a release of its own, tag build-<yyyy.MM.dd>-<commit>, with -WhatsNew for players (Kailil, 2026-11-24: "why is there only 1 release in github"), and as the rolling pre-release latest-build
 "Build APK.bat" phone release                                            # the public build: own icon, release key (local.properties), versioned name
 powershell -ExecutionPolicy Bypass -File tools\phone-bench.ps1 [-Scale 100|85|70] [-Cap 0|30|60] [-Label text] [-Profile widgets|gadgets] [-Settings @{Key=1}] [-DisplayScale 150|120|100] [-WidgetsOff "Name"]
             # BAR's "Benchmark BAR" scenario on the phone, unattended (launcher "Benchmark" button, or
@@ -327,17 +329,19 @@ Logcat tags: BarDroid/app svc install x11 engine rootfs virgl proc input, plus L
 
 ## Rules of the road
 - The work log is kept from now on (Kailil, 2026-10-28: "i want the time logging from now moving forward as well for
-  statistics"): run `python -I tools\worklog.py` before the last commit of every work session and commit
-  `docs/WORKLOG.md` and `docs/worklog/` with it. Private terms it must hide go in `..\worklog-redact.txt`, never in
-  the repository. The road to a public release: `docs/DELIVERY.md`.
-- GitHub, private (Kailil, 2026-11-18: "Get this project fully on github as private and make sure that our new builds
-  and work is reflected via github as well"): after each commit `tools\github-sync.ps1` (every branch to
-  UnderarmCape/bar-droid, the phone engine's bardroid/* branches to UnderarmCape/bar-droid-engine); at every
-  checkpoint (Kailil, 2026-11-23: "after you make big changes, and get to a checkpoint each time, treat it as a
-  release"), the train build that passed with `-Release -Apk <train apk> -WhatsNew "<for players>"`: a release of its
-  own (build-<date>-<commit>, kept) and the rolling pre-release latest-build. Never force a branch; the
-  repositories stay private unless Kailil says otherwise (going public: publish-check and the fresh-history question
-  in docs/DELIVERY.md first). The work log's day pages are the conversation archive there.
+  statistics"): run `python -I tools\worklog.py` at the end of every work session. It writes
+  `..\worklog-archive` beside the checkout: never into the repository, which is public (Kailil, 2027-01-01). Private
+  terms go in `..\worklog-redact.txt`, never in the repository. The road to a public release: `docs/DELIVERY.md`.
+- GitHub: UnderarmCape/bar-droid and UnderarmCape/bar-droid-engine (the phone engine's bardroid/* branches) are PUBLIC
+  (found so 2027-01-01, with private data and his icon in them; Kailil: "delete what is exposed in my github ... and make
+  sure it doesnt happene again"; the history was rewritten that day, so commit ids in older chats and APKs are gone). After
+  each commit `tools\github-sync.ps1`. Every push goes through `tools\push-guard.py` (a hook in both repositories): private
+  terms, home and Tailscale addresses, profile paths, the work log, his icon, keys. When it refuses, take the data out of
+  the unpushed commits; never `--no-verify`, never force a branch, never push from the laptop's old copy.
+- A GitHub release carries the project's own icon only: `"Build APK.bat" phone -PbardroidPublic`, then `-Release -Apk
+  <that APK> -WhatsNew "<for players>"` (a release of its own, build-<date>-<commit>, and the rolling latest-build;
+  Kailil, 2026-11-23: "after you make big changes, and get to a checkpoint each time, treat it as a release"). The
+  trains' APKs carry his icon: for the phones here, never for GitHub; `-Release` refuses them.
 - BAR's game itself (CC-BY-NC-ND) comes from `repos-cdn.beyondallreason.dev` / `files-cdn.beyondallreason.dev` only,
   as BAR's launcher fetches it. Kailil, 2026-11-06: BAR's developers cleared him ("full authority to do whatever
   necessary to get this game android ready"; they are bringing him onboard), so content made from BAR's art for

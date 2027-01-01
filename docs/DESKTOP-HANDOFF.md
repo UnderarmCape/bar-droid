@@ -39,4 +39,11 @@ with docs/DELIVERY.md fully autonomously: no questions, I am unavailable.
    `"Build APK.bat" phone`, then a commit and `tools\github-sync.ps1`.
 7. **One computer at a time** drives the phones and pushes: the dev phone's lock file is each computer's own.
 
+## Done, 2027-01-01
+
+The desktop has the work: the code, the files git does not carry (all the same as the laptop's), the phone engine
+(phone-2026.09.03-83a8536d37), the notes, the dev phone on USB; status-text-test, input-mode-test, launcher-pictures and
+the phone build pass. **The laptop's copy is out of date for good:** the history was rewritten that day (private data out,
+CLAUDE.md "GitHub"), so never push from it or merge it in; to use the laptop again, clone afresh.
+
 Then the open work: docs/DELIVERY.md, first "Kailil's asks of 2027-01-01" (nothing of it has run on a phone yet).

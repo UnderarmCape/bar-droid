@@ -1,8 +1,7 @@
 # Changelog
 
 What changed for players, one section per version (the version is in `gradle.properties`). The full story, with
-measurements and decisions, is in [docs/HISTORY.md](docs/HISTORY.md); the effort behind it in
-[docs/WORKLOG.md](docs/WORKLOG.md).
+measurements and decisions, is in [docs/HISTORY.md](docs/HISTORY.md).
 
 ## 0.2.0 (not released yet)
 

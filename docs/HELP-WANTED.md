@@ -143,5 +143,4 @@ Not solved:
 - Reports drafted for upstream, not filed ([upstream/](upstream/)): BAR's saved games crash the engine on load
   (Windows too), Mesa's KGSL present-fence path, an arm64 AI bug in CircuitAI.
 - It is 100% vibe coded: an AI assistant (Claude Code) wrote all of the project's own code at the author's
-  direction, so it wants review by people who know the engine and BAR; [WORKLOG.md](WORKLOG.md) records every
-  request and the time spent.
+  direction, so it wants review by people who know the engine and BAR.

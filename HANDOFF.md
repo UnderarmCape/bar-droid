@@ -21,8 +21,7 @@ amd64 Debian + the official amd64 engine, OpenGL through Mesa virpipe → virgl 
 
 Where to read on: [README.md](README.md) (for players), [docs/BUILDING.md](docs/BUILDING.md) (build in three steps,
 checks, releasing), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [CONTRIBUTING.md](CONTRIBUTING.md),
-[docs/DELIVERY.md](docs/DELIVERY.md) (the road to a public GitHub release), [docs/WORKLOG.md](docs/WORKLOG.md) (Kailil's
-messages and the time spent), this file (state, risks, next steps),
+[docs/DELIVERY.md](docs/DELIVERY.md) (the road to a public GitHub release), this file (state, risks, next steps),
 [CLAUDE.md](CLAUDE.md) (architecture, every file and tool, rules), [docs/HISTORY.md](docs/HISTORY.md) (what was found,
 measured and decided, session by session), [docs/UPDATES.md](docs/UPDATES.md) (what the app changes in BAR's
 settings at every start), [docs/upstream/](docs/upstream/) (draft reports of bugs that are not ours),
@@ -45,8 +44,8 @@ settings at every start), [docs/upstream/](docs/upstream/) (draft reports of bug
 | Chat display | `assets/bardroid/bardroid_chat.lua` | BAR's chat lines in the same box, names flush left (wrapped every 10 characters), the text filling the rest, 75% of BAR's font size; BAR's typing box and ignore list stay |
 | Unit info panel | `assets/bardroid/bardroid_info.lua` | Replaces BAR's Info widget (its text ran under the picture at phone scales): BAR's numbers, the largest text that fits, a type grid with counts for several units (tap keeps a type, long press drops it), BAR's `WG.info` API |
 | Spectating by touch | `assets/bardroid/bardroid_spectate.lua`, `RtsTouch.source`, `tools/spectate-test.ps1 [-Cost]`, `tools/fp-tuner.ps1` | While spectating with fingers (the app reports touch/mouse/keyboard/pad): taps select nothing (no unit panels); a tap on another player's unit spectates that player, a double tap on a unit follows it (forgiving; the ground: stops); following sticks through pans, zooms and twists (an offset) until a far flick; a tap on the small player list brings up a bar for 7 s: < player name > (BAR's player camera, in the list's order), Free, < unit > (the player's units nearest the screen's centre), Group; while following: 1st person (free look, recenters after 4 s), Shoulder, Table, Close, Mid, and Tune (per unit type, saved on the device, given to the other factions' equivalent). Costs 0.014 ms a frame when not in use, 0.03 ms in 1st person, ~0.1 ms with the bar up (laptop, 1,560 units) |
-| Public release | [docs/DELIVERY.md](docs/DELIVERY.md), `tools/publish-check.ps1`, `Build APK.bat phone release`, `.github/` | The project's own icon in public builds (Kailil's BAR-derived icon only in his debug builds, from outside the repository), LICENSE, personal data out of tracked files, release signing with the publisher's key, CI, players' README, CHANGELOG, CONTRIBUTING; on GitHub, private, since 2026-11-18 (UnderarmCape/bar-droid, every branch; the phone engine's source in UnderarmCape/bar-droid-engine; the newest build as the pre-release latest-build; `tools/github-sync.ps1` after every commit); left for Kailil: the release key, the app's public name, a fresh or rewritten history, making it public |
-| Work log | `tools/worklog.py` → [docs/WORKLOG.md](docs/WORKLOG.md), `docs/worklog/` | Kailil's messages, Claude's answers (whole since 2026-11-18: the project's conversation archive) and both sides' hours from the Claude Code transcripts, kept in the repository; rerun after every work session |
+| Public release | [docs/DELIVERY.md](docs/DELIVERY.md), `tools/publish-check.ps1`, `Build APK.bat phone release`, `.github/` | The project's own icon in public builds (Kailil's BAR-derived icon only in his debug builds, from outside the repository), LICENSE, personal data out of tracked files, release signing with the publisher's key, CI, players' README, CHANGELOG, CONTRIBUTING; on GitHub since 2026-11-18, public (found so 2027-01-01; `tools/push-guard.py`) (UnderarmCape/bar-droid, every branch; the phone engine's source in UnderarmCape/bar-droid-engine; the newest build as the pre-release latest-build; `tools/github-sync.ps1` after every commit); left for Kailil: the release key, the app's public name |
+| Work log | `tools/worklog.py` | Kailil's messages, Claude's answers and both sides' hours from the Claude Code transcripts, in `..\worklog-archive` beside the checkout: never in the repository (2027-01-01) |
 | Catch-up | `bardroid_touch.lua`, `GameActivity`, `libbardroid_pace.so` | Joining a running game: a black screen with "Catching up 12:30 of 41:10 x2.5", the engine not drawing (a 17-minute game caught up in 164 s); a game too big to catch up draws again after a minute |
 | Gamepad | `ControllerBridge`, `PadGame`, `assets/bardroid/bardroid_pad.lua`, `bardroid_touch.lua`, `tools/pad-test.ps1` | Every game plays BAR's released game with the app's pad controls: v0.8.5's rebuilt from an X mouse and keys (`PadGame`), the rest as actions for `bardroid_pad.lua`; the pad is a mouse in the lobby. Until 2026-11-06 singleplayer played Kailil's BAR Controller Support v0.8.5 as BAR's developer game; its code left the app on 2026-11-21 ("Gamepad" below is its record) |
 | Upscaling (SGSR) | patch 0007, `assets/sgsr/`, `GameActivity` | The X screen (smaller than the display) is enlarged with Qualcomm's SGSR 1 instead of plain bilinear filtering; plain if the GPU refuses the shader; "Compare upscaling" switches it every 3 s under a label (on until Kailil has compared, then off by default) |
@@ -130,7 +129,7 @@ Kailil (2026-10-26): "Do v0.8.5 1:1 as the developer game for skirmish and the l
 and spectating"; no "controller not connected" indicator on Android; keep it cheap.
 
 **Performance (2026-10-26).** Kailil: v0.8.5 "was working perfectly ingame", but fps dropped ("i neveer figured out
-using codex how to get the usage down"); it was out of the builds (a019af7) until it was cheaper. The phone's log:
+using codex how to get the usage down"); it was out of the builds (bb6bcd8) until it was cheaper. The phone's log:
 LuaUI garbage 79-268 MB/min with v0.8.5 against 0-44 MB/min on BAR's released game. Now packaged from BARGAMEPAD
 branch **`controller/codex-v085-perf`** (sparse worktree `src\bar-codex-perf`; release branch untouched), same
 behaviour and pixels. Laptop, v0.8.5 skirmish with the companion's scripted pad (`tools/profile-gamepad-game.ps1`):
@@ -270,7 +269,7 @@ shortcuts go to the game", `Prefs.captureShortcuts`, on; off = Termux:X11's defa
 - **No app can block**: the touch gestures (Home and Recents swipes, the notification shade; full screen they take a
   second swipe), the power key and its chords (screenshot, emergency). On Android before 16.1 without the accessibility
   service, Alt+Tab, the Windows key and Ctrl+Space stay Android's.
-- The first build of this (b148e59, installed 21:01, withdrawn the same evening before any mouse was used with it)
+- The first build of this (87a6abf, installed 21:01, withdrawn the same evening before any mouse was used with it)
   also captured the mouse and sent keys as scancodes. It switched Termux:X11's `pointerCapture` and `preferScancodes`
   on; `KeyboardShortcuts.applyTermuxPrefs` sets them back to Termux:X11's defaults once.
 

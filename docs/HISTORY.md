@@ -183,7 +183,7 @@ menu (BARGAMEPAD 324ef86f44) lays its rows out for buttons about twice as wide a
 labels. The touch PLACE button and the shape strip stay BAR's own buttons.
 
 ## Kailil's Fold7 notes: touch placing, the two controller modes (2026-10-29/30, night)
-Kailil played e10df47 on the Fold7 and sent twelve notes (worktree `bar-droid-fold7`, branch `fold7/kailil-notes`; the
+Kailil played c241877 on the Fold7 and sent twelve notes (worktree `bar-droid-fold7`, branch `fold7/kailil-notes`; the
 laptop blue-screened midway: the one file being written then, the generated build menu, came back as zeros and was
 made again by `tools/make-buildmenu.py`; every other file was whole).
 - Touch: a three-finger swipe down brings the camera to the commander (dead: the constructor selected last). ONE no
@@ -355,15 +355,15 @@ phone tonight"): laptop checks only, the APKs built and not installed. Found and
 - The widgets' files for the app (the pointer's answer, the game, the building picked, the pad's menu) were rewritten
   in place; `io.open "w"` empties a file first, and the app reads them many times a second: an empty read could
   place a building without PLACE, drop the pad's menu, or (the game file, read once per time stamp) name the wrong
-  game for a match. All are written to a `.tmp` and renamed now (3eb6c84).
+  game for a match. All are written to a `.tmp` and renamed now (0f72cfa).
 - The pad's LB orders aimed at the mouse pointer, not the reticle (wrong while it glides back; patrol or fight on a
-  unit only picked the order); they aim at the middle (3eb6c84). The order menu kept an order lit that the menu had
-  moved from under a resting pointer (e2f7477). The build menu copy's D-pad stuck on the last page's last option
-  (06e016d).
+  unit only picked the order); they aim at the middle (0f72cfa). The order menu kept an order lit that the menu had
+  moved from under a resting pointer (ba83b7a). The build menu copy's D-pad stuck on the last page's last option
+  (49f8070).
 - The laptop was throttled (4-8 fps, the screen off), which broke the touch test itself: a fixed 240 s stop, toasts
   faded before their checks, moves walked before R3 came, BARb's first raid ending the game, a patrol to where the
   commander stood (the engine ends it at once). The test stops when its log stands still, plays against NullAI and
-  holds its queues (3eb6c84, ce956be); the order menu's following and letting go now run in it with a made-up pointer.
+  holds its queues (0f72cfa, 63bac56); the order menu's following and letting go now run in it with a made-up pointer.
 - Open, for the phone: a touch tap waiting for the game's answer (up to 250 ms) can click in the middle of a newer
   gesture (`RtsTouch`, DELIVERY.md).
 
@@ -501,8 +501,8 @@ pauses. touch-widget-test: the overview toggle and the game file; the pad itself
 
 ## Building by touch again: the shape strip (2026-10-28, late evening)
 Kailil: "what happened to the touch building system we created a while back, wht the line, grid and border setup.
-revamp the whole system before you bring it in." That was the touch-only mode of 2026-10-25 (`c33d9af` a touch build
-menu with ONE / LINE / GRID, `f6a3c6a` a ghost with BUILD / ROTATE / CANCEL beside it), removed in `5b3ae63` when
+revamp the whole system before you bring it in." That was the touch-only mode of 2026-10-25 (`1f2cc11` a touch build
+menu with ONE / LINE / GRID, `f03d657` a ghost with BUILD / ROTATE / CANCEL beside it), removed in `61e2fd1` when
 Kailil found the mode "all bad" and "ugly and clunky to switch between". Asked how it should come back, he picked the
 build menu's own strip: while a building is picked, the copy's page strip (`bardroid_buildmenu.lua`, from
 `tools/make-buildmenu.py`) shows ONE · LINE · GRID · BORDER, ↻ (BAR's `buildfacing inc`) and ✕ (puts it away), the
@@ -701,7 +701,7 @@ the simulation, they should be off by default with a toggle.
   faster than real time in a busy game); Windows' C library returns real time (the laptop: x1.00 over 42 s). They were
   moved to `Spring.GetTimer` (as the other widgets), with the benchmark widget logging the ratio on the phone: **x1.00 in
   every run** (98-586 s), so the engine's `os.clock` is real time there too and nothing ran fast. The change stays (one
-  timer in all widgets); the earlier commit (5d4d54c) said otherwise.
+  timer in all widgets); the earlier commit (5916bcd) said otherwise.
 - **A higher resolution** (Kailil: "investigate if its worth running native resolution on both, or at least increasing
   to 900p folded, and unfolded 1080p"). Folded, a real 8v8 replay (Supreme Isthmus, minutes 10-13, up to 1,876 units),
   the 30 fps cap, alternating, two runs each:
@@ -739,8 +739,8 @@ the simulation, they should be off by default with a toggle.
 Kailil, going to bed: "start an endless task hardening and bug fixing and optimizign what we just buit especially so
 its not adding a large performance overhead. and overhaul this entire project so that it will make it easy to deliver
 this as a deliverable to the devs and anyone else who wants to download and play BAR on github", and the effort and
-time logged from now on. The backlog is [DELIVERY.md](DELIVERY.md); the log [WORKLOG.md](WORKLOG.md)
-(`tools/worklog.py`).
+time logged from now on. The backlog is [DELIVERY.md](DELIVERY.md); the log is
+`tools/worklog.py`'s (on his PC only since 2027-01-01).
 - **What the spectator widget costs**, measured with `tools/spectate-test.ps1 -Cost` (the widget's call-ins timed in
   a 10-minute-old 8v8 replay on the laptop, 1,560 units, the garbage collector stopped while measuring so every KB
   allocated counts). Before / after, per frame:
@@ -761,7 +761,7 @@ time logged from now on. The backlog is [DELIVERY.md](DELIVERY.md); the log [WOR
   `tools/spectate-test.ps1`: all pass; the bar draws as before (screenshot).
 - **On the phone** (Kailil at ~01:10: "if the phone tests are usefull you can conduct them tonight ... as long as i dont
   need to interact"): the hail-mary session's online-safe batch ran 00:58-02:25 (36 hot runs; branch
-  `research/hail-mary` ca05b0d, its `docs/research-hail-mary.md`): everything flat except `WorkerThreadCount` 7-8,
+  `research/hail-mary` 8db92d8, its `docs/research-hail-mary.md`): everything flat except `WorkerThreadCount` 7-8,
   about +7% game speed at equal CPU clocks in single runs. Tonight's build installed 02:27; a replay smoke run
   (5:00-7:00 of an 8v8) kept x1.00 at ~30 fps up to 905 units, the spectate widget loaded without errors.
 - **Worker threads: 4 stays.** Three alternating pairs, hot, uncapped, BAR's benchmark scenario (`phone-bench.ps1
@@ -772,7 +772,7 @@ time logged from now on. The backlog is [DELIVERY.md](DELIVERY.md); the log [WOR
 
 ## Keyboard shortcuts kept out of the game (2026-10-27 evening)
 Kailil asked for mouse and keyboard over Bluetooth or a USB-C dock "and i want android to not hijack its inputs and
-listen for shortcuts and other things". A first build (b148e59, installed 21:01) also captured the mouse and sent keys
+listen for shortcuts and other things". A first build (87a6abf, installed 21:01) also captured the mouse and sent keys
 as scancodes; then Kailil: "mouse and keyboard support works perfectly already. but i just want to make sure the
 android built in keyboard bindings and shortcuts dont listen in on the bar session". The mouse and key handling went
 back to Termux:X11's (no mouse had been used with that build: launcher.log listed no input device), and only the
@@ -1016,7 +1016,7 @@ Found in the phone's logs and code and fixed, each installed on the phone:
   minute 25, 9-21 pictures a second all along, GPU 50-86% busy, thermal status 2-3 with the CPUs capped at 1.2-2.0
   GHz (of 3.5/4.5) and ~1 GB of memory free. The engine's catch-up loop (Recoil `rts/Net/NetCommands.cpp`
   `GetNetMessageProcessingTimeLimit`) simulates for `(1 - MinSimDrawBalance) / MinSimDrawBalance` times the last
-  picture's cost (at most `1000 / MinDrawFPS` ms) between pictures, so drawing gets 15%. First try (0c3a2a7):
+  picture's cost (at most `1000 / MinDrawFPS` ms) between pictures, so drawing gets 15%. First try (647d26b):
   MinSimDrawBalance 0.02 / MinDrawFPS 1 in the config overlay while far behind. Kailil: "still slow"; its join
   (15:23, phone at thermal status 3-4, CPUs capped at 960-1017 MHz, GPU at its 160 MHz floor 99% busy) still drew
   15-26 pictures a second, x2.1-2.5. Not the network: the join's replay holds 5-6.5 KB of game messages per
@@ -1032,8 +1032,8 @@ Found in the phone's logs and code and fixed, each installed on the phone:
   `bardroid_catchup = 0` in springsettings turns it off. `tools/catchup-test.ps1` (~6 min): a headless host plays
   BARb vs BARb on 127.0.0.1, a windowed spectator joins twice (mode off, on); it checks the widget's side (the
   engine on Windows has no pace library). `tools/pace-test.ps1` checks the catch-up flag on the phone.
-  Kailil's next join (15:50, 6a1160c) started the mode only at 11:20 game time: GameProgress reaches a late joiner
-  behind the whole backlog. Since 6bb52ae the game's own pace starts it (faster than 1.5x its speed for 2 s, until
+  Kailil's next join (15:50, ec308f4) started the mode only at 11:20 game time: GameProgress reaches a late joiner
+  behind the whole backlog. Since 489ea86 the game's own pace starts it (faster than 1.5x its speed for 2 s, until
   the first GameProgress). That join's numbers, drawing off, phone at thermal status 2 (CPUs capped at ~1.4 GHz of
   3.5/4.5 the whole time, GPU down from ~55% to 3-15% busy, 2 °C cooler): x2.0 at 2,400 units, x1.6-1.9 at
   3,000-3,400, x1.2-1.5 at 4,000-4,500, x0.9-1.0 past 5,000, x0.6-0.7 at 6,000-6,800 (it stayed 9 min behind: the
@@ -1094,7 +1094,7 @@ Found in the phone's logs and code and fixed, each installed on the phone:
   and wakes on pad input. Not changed, for the record: `UseLuaMemPools = 0` comes from the lobby's own settings;
   `MaxSounds` is reset to 128 by BAR's options; BAR's GPU Profiler needs `gl.QueryCounter`, in no released engine yet.
   The laptop ran at ~6 fps the whole evening (also a 2-unit skirmish): its idle power state, not the game.
-- **Kailil back, evening of 2026-10-26** (build 09e6e74 on the phone): a 16-17 min game caught up in 164 s (x6.1 on
+- **Kailil back, evening of 2026-10-26** (build b8ab9e3 on the phone): a 16-17 min game caught up in 164 s (x6.1 on
   average, 0:21 → 17:07), then 29-30 fps with 2,500-3,900 units (dips to 16-20 for a few seconds). Asked for and
   done: the catch-up screen is black (the progress over a full-screen black view; the last picture stood still behind
   a 75% black box before); tilt is forgiving (`RtsTouch.twoFingerKind`: both fingers moving up or down together,

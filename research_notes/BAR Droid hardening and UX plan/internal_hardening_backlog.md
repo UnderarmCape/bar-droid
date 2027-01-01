@@ -34,7 +34,7 @@ but the GPL engine-source and the release-key questions still decide which APK c
   within Lua's 200 locals, HIGH), 35 (failure mark names files that ran, HIGH), 39 (fresh install's first start is not
   an update's, HIGH), 41, 42, 44, 46 (sound survives failed AudioTrack), 50, 51 (Share logs keeps battle password out),
   54 (Stop ends a stalled download) — [DELIVERY:649-1200](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md); commits
-  5688b2d9 ... 4b878e90 (`git log`, 2026-11-21 01:44-21:43)
+  f26e2b63 ... 58655c88 (`git log`, 2026-11-21 01:44-21:43)
 - OPEN, no `[x]` entry found (grep for "Item 36/37/38/40/45/47/48/49/52/53/55-60" finds none; 43 only "looked at"):
   - 36 MEDIUM-HIGH: within a lobby session nothing falls back to BAR's own build menu; a copy that errors is removed
     in every game of the session with BAR's own still off; a BAR release fetched mid-session gets no remake
@@ -113,8 +113,8 @@ but the GPL engine-source and the release-key questions still decide which APK c
 **Touch playtest findings (2026-11-21/22, new source of open UX items)**
 - Fixed and tested on the dev phone (touchfix-phone-test ALL PASS): D-gun AIM from a fifth of the ring, map tap aims
   D-gun, pre-game QUEUE row, "WALLS +64", INSERT on builders, "+ QUEUE" on PLACE, commander-under-30% warning
-  (89286296); sea twins (a63ecb0a); quick Skirmish maps in name order (1114d607); D-gun sticks screen-relative
-  (e952aae4); faction buttons under PLACE, pre-game hint, D-gun tap on an enemy leads it (3104771e) — `git show` of
+  (c10d0cf7); sea twins (0c977df0); quick Skirmish maps in name order (f545ae04); D-gun sticks screen-relative
+  (2f29e62a); faction buttons under PLACE, pre-game hint, D-gun tap on an enemy leads it (18fa1219) — `git show` of
   those commits; [PLAYTEST.md:377-411](C:/Tools/BARANDROID/bar-droid-app/docs/PLAYTEST.md)
 - Not yet fixed (logged UX/QOL; no matching fix commit found): no pause control on the touch UI in singleplayer
   [L66-68]; scenario starts paused behind the Mission window with no "start" cue, a map tap unpauses [L62-65, L89-91];
@@ -231,7 +231,7 @@ is dated 2026-10-27 and partly stale.
   chat cannot spoof engine lines), 11-20/21 fixes for chat faking "Game saved", Autoquit countdown, overlay state
   — [DELIVERY:186-197, 332-383, 724-736](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
 - Kailil's online game 2026-11-21 01:04 surfaced "BAR's Notifications failed to load" (fixed by a phone patch,
-  eb319e7d) — [DELIVERY:691-707](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
+  37409f53) — [DELIVERY:691-707](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
 
 ### Inferences
 - Memory is the risk most likely to hit a release user on a 12 GB phone in a big online game (the only owner online
@@ -276,14 +276,14 @@ security/robustness overhaul; 2026-11-22 switched to a touch playtest with same-
   real-tap phone test — [DELIVERY:35-383](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md); [worklog 2026-11-20](C:/Tools/BARANDROID/bar-droid-app/docs/worklog/2026-11-20.md)
 - Security fixes found by hardening on 11-20/21: a player's chat could change app state, fake "Game saved", fake chat
   system lines and BAR's Autoquit countdown; "Another player's widget could take every phone's fingers off the game"
-  (6604ab43: overlay believed only with the phone's own lobby saying so) — [DELIVERY:186, 332, 347, 364](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
-- 2026-11-21: release overhaul items 1-54 (commits 5688b2d9 ... 4b878e90), e.g. dev hooks only in debuggable builds
-  (5688b2d9), dex compressed 39.9 -> 31.7 MB (73d3fa1d), lobby bridge hardened (513c0cd2, 36caae7d), controller game
-  removed (78b69920), fresh-install fixes (76627d70, 33f3721f, cd9139b5), stuck input (ebc5b298, 5060c244, 6390ebd4),
-  menu-copy remake limits (17bd6b47, 4aec9ab3) — `git log` 2026-11-21
-- 2026-11-22: "Playtest by touch" games 1-11 and fixes 89286296, a63ecb0a, 1114d607, e952aae4, 3104771e — `git log`
+  (13a84d3d: overlay believed only with the phone's own lobby saying so) — [DELIVERY:186, 332, 347, 364](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
+- 2026-11-21: release overhaul items 1-54 (commits f26e2b63 ... 58655c88), e.g. dev hooks only in debuggable builds
+  (f26e2b63), dex compressed 39.9 -> 31.7 MB (c745cf57), lobby bridge hardened (f6299e92, 52a276b4), controller game
+  removed (f29112f4), fresh-install fixes (b655b25d, 19022424, 390615a6), stuck input (eb4f6e93, 779f5ea8, 826bc4c8),
+  menu-copy remake limits (fbb20745, 1892b2a8) — `git log` 2026-11-21
+- 2026-11-22: "Playtest by touch" games 1-11 and fixes c10d0cf7, 0c977df0, f545ae04, 2f29e62a, 18fa1219 — `git log`
 - Older notable fixes in the window: 2026.09.03 phone engine into the APK, folded-turn freeze fixed (2026-11-18,
-  1195062c build) — [DELIVERY:2050-2065](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
+  05e3a4d6 build) — [DELIVERY:2050-2065](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
 
 ### Inferences
 - Roughly half of all file changes are bookkeeping (DELIVERY + worklog data regenerated per commit); the
@@ -329,9 +329,9 @@ no longer be run.
   remake-check); takes the dev phone via devphone-lock per item — [engine-gate.ps1:1-17](C:/Tools/BARANDROID/bar-droid-app/tools/engine-gate.ps1)
 - Measurement tools, not pass/fail: phone-bench.ps1 (BAR's "Benchmark BAR", warmed up), phone-memory.ps1 (engine GPU,
   RSS, swap, available memory, killed or not -> CSV), profile tools — [CLAUDE.md:270-279](C:/Tools/BARANDROID/bar-droid-app/CLAUDE.md); [phone-memory.ps1:1-10](C:/Tools/BARANDROID/bar-droid-app/tools/phone-memory.ps1)
-- "Rounds": sessions rerun sets of these tests after each batch ("Round A/B ... ALL PASS"), e.g. round A on 80562d9f
-  and round B on 54cba210 on 2026-11-21; no committed runner script for a round was found in tools/ — [DELIVERY:995, 1021](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
-- Hand-tapping tests call Assert-GameInFront first (no taps on the launcher) — [DELIVERY:1139](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md) (commit b6bc114c)
+- "Rounds": sessions rerun sets of these tests after each batch ("Round A/B ... ALL PASS"), e.g. round A on 84e3773e
+  and round B on 3ebd3600 on 2026-11-21; no committed runner script for a round was found in tools/ — [DELIVERY:995, 1021](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
+- Hand-tapping tests call Assert-GameInFront first (no taps on the launcher) — [DELIVERY:1139](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md) (commit a1a58362)
 
 **Laptop tests**
 - laptop-tests.ps1 bundles Java/shell tests (downloader, settings-merge, updater, padgame, status-text, map-store,
@@ -345,7 +345,7 @@ no longer be run.
 - Full game start-to-end by touch: only the 2026-11-21/22 agent playtest, whose driver (dev_playstate.lua, play.py,
   touchd.py, autopilot.py) lives in `toolchain\tmp\play`, not in the repository — [PLAYTEST.md:121-130, 370](C:/Tools/BARANDROID/bar-droid-app/docs/PLAYTEST.md)
 - Pre-game (start position, faction pick, pregame queue): "a skirmish the app starts has no pre-game"; the pre-game
-  QUEUE and faction-switch fixes were "Not on the phone" — commits 89286296, 3104771e
+  QUEUE and faction-switch fixes were "Not on the phone" — commits c10d0cf7, 18fa1219
 - Online lobby flows (login, join a battle, autohost, catch-up as a joiner): tests never log in (one session per
   account; a test login ended his phone game) — [CLAUDE.md:288-292](C:/Tools/BARANDROID/bar-droid-app/CLAUDE.md); catch-up's test is laptop-only — [catchup-test.ps1:1-2](C:/Tools/BARANDROID/bar-droid-app/tools/catchup-test.ps1)
 - Save/load: overgame-phone-test loads the newest save from Load Game; a save -> load round trip was checked by hand in
@@ -396,7 +396,7 @@ low-memory kills interrupting dev-phone runs, and test-harness faults.
 - Fold7 reachability: repeated "Not on the Fold7 yet (refusing port 44111)", "The Fold7 still unreachable (04:03,
   04:31)", new wireless-debugging ports supplied by Kailil several times a day; Fold7 offline on Tailscale for hours —
   [DELIVERY:757, 782, 1221-1286](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md); [worklog 2026-11-20:98-158](C:/Tools/BARANDROID/bar-droid-app/docs/worklog/2026-11-20.md); [worklog 2026-11-21:39-61](C:/Tools/BARANDROID/bar-droid-app/docs/worklog/2026-11-21.md)
-- Last documented Fold7 install: HEAD 54cba210's build since 2026-11-21 20:41 (items 27-35, 39, 41, 42, 44) —
+- Last documented Fold7 install: HEAD 3ebd3600's build since 2026-11-21 20:41 (items 27-35, 39, 41, 42, 44) —
   [DELIVERY:1019-1021](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)
 - Driver faults interrupting tests ("did not finish", first blamed on the virtual pad); low-memory kills of tests on
   the 8 GB dev phone — [DELIVERY:5257-5273, 4687](C:/Tools/BARANDROID/bar-droid-app/docs/DELIVERY.md)

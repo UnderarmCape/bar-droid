@@ -4,6 +4,11 @@ build/
 local.properties
 # the owner's own setup (phone address, private notes for Claude Code)
 CLAUDE.local.md
+# his work log and icon: on his PC only (tools/push-guard.py refuses a push with them)
+/docs/WORKLOG.md
+/docs/worklog/
+ic_fg.png
+ic_fg_personal.png
 .idea/
 *.iml
 # Python's bytecode (tools/make-ordermenu.py imports make-buildmenu.py)

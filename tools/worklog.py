@@ -3,9 +3,10 @@ Claude Code's session transcripts (~/.claude/projects/*/*.jsonl). Kailil (2026-1
 with you and feedback is logged so they can know the effort and time spent geting this up and running. i want the time
 logging from now moving forward as well for statistics."
 
-Writes docs/worklog/data/{sessions.json,messages.jsonl} (merged with what is there: Claude Code deletes transcripts
-after a month, the log keeps them), docs/worklog/<day>.md and docs/WORKLOG.md. Rerun it at the end of every work
-session. A BAR Droid session is one whose transcript names the project often enough (MARKERS, MIN_MARKERS).
+Writes ..\\worklog-archive, beside the checkout and never in it (Kailil, 2027-01-01, the repository being public: "delete
+what is exposed in my github"): worklog/data/{sessions.json,messages.jsonl} (merged with what is there: Claude Code
+deletes transcripts after a month, the log keeps them), worklog/<day>.md and WORKLOG.md. Rerun it at the end of every
+work session. A BAR Droid session is one whose transcript names the project often enough (MARKERS, MIN_MARKERS).
 Usage: python -I tools/worklog.py [--transcripts DIR] [--quiet]
 
 Times:
@@ -16,7 +17,7 @@ Redacted before anything is written: e-mail and IP addresses, user profile paths
 ../worklog-redact.txt (beside the checkout; private terms such as network names, never committed).
 
 Earlier attempts (Kailil, 2026-11-24: "include these old attempts at making bar gamepad and bar android ... as efforts
-towards my achievement too. Since they directly led to the finish line"): docs/worklog/data/earlier.json, his earlier
+towards my achievement too. Since they directly led to the finish line"): worklog/data/earlier.json, his earlier
 repositories and the phone engine's, read from GitHub by hand (gh api) with chats and hours estimated from their
 commit times, is rendered under the totals; this script never changes it."""
 import argparse
@@ -32,7 +33,8 @@ import time
 from collections import defaultdict
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "docs", "worklog")
+ARCHIVE = os.environ.get("BARDROID_WORKLOG", os.path.join(os.path.dirname(ROOT), "worklog-archive"))
+OUT = os.path.join(ARCHIVE, "worklog")
 DATA = os.path.join(OUT, "data")
 REDACT_FILE = os.environ.get("BARDROID_WORKLOG_REDACT", os.path.join(os.path.dirname(ROOT), "worklog-redact.txt"))
 MARKERS = ("barandroid", "bar-droid", "bardroid")
@@ -40,8 +42,7 @@ MIN_MARKERS = 100
 IDLE_GAP_S = 10 * 60
 SITTING_GAP_S = 30 * 60
 LEAD_IN_S = 5 * 60
-# (the day pages are the project's conversation archive, kept on GitHub: Kailil, 2026-11-18, "Log our conversation
-# history there ... as an archive so they can see how the project is supported long term"; answers were cut at 700)
+# (the day pages are the project's conversation archive, on this PC only since 2027-01-01; answers were cut at 700)
 MESSAGE_CHARS = 20000
 ANSWER_CHARS = 20000
 BIG_DATA = re.compile(r'"data":"[A-Za-z0-9+/=]{1000,}"')   # (an image's base64, scan)
@@ -464,7 +465,7 @@ def write_markdown(sessions, messages):
         "",
         "The effort behind BAR Droid: every message Kailil sent Claude (Claude Code) while building it, Claude's"
         " answers, and the time each side spent. Generated from Claude Code's session transcripts by"
-        " `python -I tools/worklog.py` (rerun after every work session; the data in `docs/worklog/data/` outlives"
+        " `python -I tools/worklog.py` (rerun after every work session; the data in `worklog/data/` outlives"
         " the transcripts). Local time, %s." % tz,
         "",
         "## Totals",
@@ -504,7 +505,7 @@ def write_markdown(sessions, messages):
         lines.append("| %s | %s | %s | %d | %s |" % (
             s.get("title") or sid[:8], local(s["first"]).strftime("%Y-%m-%d %H:%M"),
             local(s["last"]).strftime("%Y-%m-%d %H:%M"), s.get("messages", 0), hours(s.get("claude_s", 0))))
-    with open(os.path.join(ROOT, "docs", "WORKLOG.md"), "w", encoding="utf-8", newline="\n") as fh:
+    with open(os.path.join(ARCHIVE, "WORKLOG.md"), "w", encoding="utf-8", newline="\n") as fh:
         fh.write("\n".join(lines) + "\n")
     return len(messages), total_kailil, total_claude, len(days)
 
@@ -599,8 +600,8 @@ def main():
         print("worklog: slow, %.0f s: %s; the slowest transcript %s %.1f s" % (
             total, ", ".join("%s %.1f s" % kv for kv in TIMES.items()), slowest[1], slowest[0]), file=sys.stderr)
     if not args.quiet:
-        print("worklog: %d sessions, %d messages, %d days, Kailil %s h, Claude %s h -> docs/WORKLOG.md"
-              % (len(sessions), n, days, hours(kailil_s), hours(claude_s)))
+        print("worklog: %d sessions, %d messages, %d days, Kailil %s h, Claude %s h -> %s"
+              % (len(sessions), n, days, hours(kailil_s), hours(claude_s), os.path.join(ARCHIVE, "WORKLOG.md")))
         if not REDACT:
             print("worklog: no %s (private terms to redact)" % REDACT_FILE, file=sys.stderr)
 

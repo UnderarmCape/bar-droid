@@ -1,16 +1,17 @@
-# The project on its private GitHub repositories (Kailil, 2026-11-18: "Get this project fully on github as private and
-# make sure that our new builds and work is reflected via github as well. Log our conversation history there if
-# possible too as an archive so they can see how the project is supported long term"):
-#   UnderarmCape/bar-droid         this repository: every branch, the work log and its day pages (docs/WORKLOG.md,
-#                                  docs/worklog/: the conversation archive, tools/worklog.py) with them
+# The project on GitHub (Kailil, 2026-11-18: "make sure that our new builds and work is reflected via github as well").
+# Both repositories are PUBLIC (found so 2027-01-01): whatever goes up is published. tools/push-guard.py, installed
+# into both at every run, refuses a push with private data, the work log or his icon in it; -Release refuses an APK with
+# his icon. (Kailil, 2027-01-01: "delete what is exposed in my github ... make sure it doesnt happene again")
+#   UnderarmCape/bar-droid         this repository: every branch
 #   UnderarmCape/bar-droid-engine  the phone engine's source: the bardroid/* branches of ..\hailmary-work\recoil-src
 #                                  (Recoil, BAR's engine; the APK carries a build of bardroid/combined)
-# Run after each commit; with -Release also after a build goes on the Fold7: the phone APK as the rolling pre-release
+# Run after each commit; with -Release a public build ("Build APK.bat" phone -PbardroidPublic: the project's own icon; the
+# trains' APKs carry Kailil's) as the rolling pre-release
 # "latest-build", its tag moved to this repository's HEAD, its notes naming the commit and the phone engine.
 # Never forces a branch (a rejected push stops with its message); only latest-build's own tag moves. Git through the
 # portable GitHub CLI's credential helper, per command: no global git config, nothing stored.
 #   powershell -ExecutionPolicy Bypass -File tools\github-sync.ps1 [-Release [-Apk <file.apk>] [-WhatsNew <text>] [-NoLatest]] [-NoEngine]
-# -Apk: the APK that went on the Fold7 (a train build, tools\phone-round.ps1), else apk\bar-droid-phone-debug.apk.
+# -Apk: that public build, else apk\bar-droid-phone-debug.apk.
 # Each -Release also keeps that build as a release of its own (Kailil, 2026-11-24: "why is there only 1 release in
 # github"; the rolling latest-build had replaced every checkpoint's APK): tag build-<yyyy.MM.dd>-<commit> on the commit
 # the APK was built from, titled with its date and what changed (-WhatsNew, a line or a few for players), the APK as
@@ -47,7 +48,17 @@ function Remote([string]$dir, [string]$name, [string]$url) {
   if ($have -notcontains $name) { Git $dir @("remote", "add", $name, $url) | Out-Null }
 }
 
+# 0. the push guard, in both repositories: no push without it
+$py = Join-Path $Root "toolchain\hosttools\python\python.exe"
+if (-not (Test-Path $py)) { $py = (Get-Command python -ErrorAction Stop).Source }
+function Guard([string]$dir, [string[]]$more = @()) {
+  & $py -I (Join-Path $PSScriptRoot "push-guard.py") --install $dir --terms $Root @more
+  if ($LASTEXITCODE -ne 0) { throw "the push guard did not go into ${dir}: nothing pushed" }
+}
+$env:PATH = (Split-Path $git) + ";" + $env:PATH   # (the guard calls git by its name)
+
 # 1. this repository, every branch
+Guard $App
 Remote $App "origin" "https://github.com/$owner/bar-droid.git"
 Git $App @("push", "--porcelain", "origin", "--all") | Where-Object { $_ -match '^[!*+-=]' -or $_ -match 'rejected' } |
   ForEach-Object { "[github] bar-droid $_" }
@@ -56,6 +67,7 @@ Git $App @("push", "--porcelain", "origin", "--all") | Where-Object { $_ -match 
 # 2. the phone engine's source
 $engine = Join-Path $Root "hailmary-work\recoil-src"
 if (-not $NoEngine -and (Test-Path (Join-Path $engine ".git"))) {
+  Guard $engine @("--terms-only")
   Remote $engine "github" "https://github.com/$owner/bar-droid-engine.git"   # (origin is BAR's RecoilEngine)
   Git $engine @("push", "--porcelain", "github", "refs/heads/bardroid/*:refs/heads/bardroid/*") |
     Where-Object { $_ -match '^[!*+-=]' -or $_ -match 'rejected' } | ForEach-Object { "[github] bar-droid-engine $_" }
@@ -66,6 +78,11 @@ if (-not $NoEngine -and (Test-Path (Join-Path $engine ".git"))) {
 if ($Release) {
   $apk = if ($Apk) { $Apk } else { Join-Path $Root "apk\bar-droid-phone-debug.apk" }
   if (-not (Test-Path $apk)) { throw "no APK at ${apk}: build it first" }
+  # (every release until 2027-01-01 carried his edit of BAR's icon, which must not be published: NOTICE.md)
+  $bt = Get-ChildItem (Join-Path $Root "toolchain\android-sdk\build-tools") | Sort-Object Name | Select-Object -Last 1
+  $table = @(& (Join-Path $bt.FullName "aapt2.exe") dump resources $apk 2>$null)
+  if (-not $table.Count) { throw "could not read the icon of ${apk}: nothing released" }
+  if ($table -match "ic_fg_personal") { throw "$apk carries Kailil's own icon: build it with -PbardroidPublic. Nothing released" }
   $head = (& $git -C $App rev-parse HEAD).Trim()
   $short = $head.Substring(0, 8)
   $engineBuild = ""
@@ -105,8 +122,7 @@ The newest phone build: the APK built $when $from.
 - Phone engine: $engineBuild (source: the bardroid/* branches of $owner/bar-droid-engine)
 - A debug build, signed with the project's public dev key (app/bardroid-debug.jks): it installs over the app built
   the same way. Not a release for others: the release build is signed with the publisher's own key.
-- What changed: the commits up to ``$short``; docs/DELIVERY.md, newest first; the conversation archive in
-  docs/WORKLOG.md and docs/worklog/.
+- What changed: the commits up to ``$short``; docs/DELIVERY.md, newest first.
 "@
   if ($WhatsNew) { $notes = "**What's new:** $WhatsNew`n`n" + $notes }
   $notesFile = Join-Path $Root "toolchain\tmp\bardroid-release-notes.md"

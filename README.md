@@ -27,7 +27,7 @@ BAR Droid is a fan project, not made by the Beyond All Reason team.
 
 **Status: fully playable, handed on.** Its author does not plan to keep developing it: the hope is that BAR's developers and community take it as a stepping stone to an official
 BAR for Android. It is 100% vibe coded: an AI assistant (Claude Code) wrote all of its code at the author's
-direction ([docs/WORKLOG.md](docs/WORKLOG.md)). Help is wanted most with engine-side performance and touch controls:
+direction. Help is wanted most with engine-side performance and touch controls:
 [docs/HELP-WANTED.md](docs/HELP-WANTED.md).
 
 ## Quick start
@@ -299,12 +299,8 @@ wider than the screen with the official engine (the phone engine has the app's S
 [docs/HELP-WANTED.md](docs/HELP-WANTED.md) (what is left and the measurements behind it),
 [docs/BUILDING.md](docs/BUILDING.md) (build, checks, releasing), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) (how it
 works), [CONTRIBUTING.md](CONTRIBUTING.md) (the rules: online play stays BAR's, BAR's content is never bundled),
-[CHANGELOG.md](CHANGELOG.md), [docs/HISTORY.md](docs/HISTORY.md) (measurements and decisions) and
-[docs/WORKLOG.md](docs/WORKLOG.md) (the effort behind it). The newest test build is the pre-release **latest-build**
-on the Releases page (a debug build, replaced with each new one). That work log is also the project's conversation
-archive:
-[docs/worklog/](docs/worklog/) has a page a day with every message of the project's owner to Claude and Claude's
-answer in full, so how the port has been supported can be read from the start.
+[CHANGELOG.md](CHANGELOG.md) and [docs/HISTORY.md](docs/HISTORY.md) (measurements and decisions). The newest test build,
+when there is one, is the pre-release **latest-build** on the Releases page (a debug build, replaced with each new one).
 
 ## Licences
 

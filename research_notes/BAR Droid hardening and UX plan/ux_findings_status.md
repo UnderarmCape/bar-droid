@@ -43,7 +43,7 @@ The fixer session ("playtest-fixes") ran in parallel from 10:05 ([P:368-369][P])
 | NB1-2 | NB g1 21:46 | NOTE | "New Beginning" is 16th of 22 (list sorted by difficulty) | NOTE, not a defect | [P:58-59][P] | - | - | Lobby |
 | NB1-3 | NB g1 21:48 | UX | Scenario starts paused under the Mission window; nothing says how to start (tapping Mission on the top bar started it) | OPEN (not in the fix track) | [P:62-65][P]; by design the Mission Info copy closes and unpauses on a finger's tap ([D:1975-1979][D]) | Medium | Every scenario start | Pre-game flow; state visibility |
 | NB1-4 | NB g1 21:48, NB g2 22:20 | QOL | No pause control on the touch interface in a skirmish or scenario | OPEN | [P:66-68][P], [P:104-105][P]; a search of PL for "pause" finds only comments, no pause button ([PL][PL]) | Medium | Often (calls, reading the build menu) | Missing control |
-| NB1-5 | NB g1 21:51 | UX, to check | INSERT on, then a Bot Lab placed: not at the front of the commander's queue | FIXED-UNCHECKED (root cause found in H4-1; 89286296) | [P:72-74][P]; [F:35-38][F] | Medium | Sometimes | Modifier state (QUEUE/INSERT) |
+| NB1-5 | NB g1 21:51 | UX, to check | INSERT on, then a Bot Lab placed: not at the front of the commander's queue | FIXED-UNCHECKED (root cause found in H4-1; c10d0cf7) | [P:72-74][P]; [F:35-38][F] | Medium | Sometimes | Modifier state (QUEUE/INSERT) |
 | NB1-6 | NB g1 21:55 | UX / QOL | Build grid's page drag went a page too far, picked the floating twin; the dock never names the picked building or the tile under a finger; QOL: name on PLACE panel or long press on a tile | OPEN | [P:80-83][P] | Medium-High | Every game for a new player | Discoverability; grid navigation |
 | NB1-7 | NB g1 21:55 | UX | End screen: the Mission window (left open as pause) over BAR's Awards, texts overlapping; dock gone, lower half empty | OPEN | [P:84-85][P] | Low | Scenario end with Mission open | End flow |
 | NB2-1 | NB g2 22:05 | UX | First map tap at the paused start closed the Mission window and unpaused; it was meant to pick a spot ("the window is also the pause") | OPEN; OWNER-ish (the tap-to-close is deliberate, patch 5) | [P:89-91][P]; [D:1975-1979][D] | Medium | Every scenario start | Pre-game flow; mode |
@@ -58,38 +58,38 @@ The fixer session ("playtest-fixes") ran in parallel from 10:05 ([P:368-369][P])
 | NB3-3 | NB g3 23:12 | UX | With a building picked or an order armed, a one-finger drag moves the building / draws the line, not the camera: to place off-screen let go (X), pan, pick again; two-finger pan or the knob would need to be discoverable | OPEN (the driver works around it by turning QUEUE off before each pan, [P:410-411][P]) | [P:143-146][P] | High | Every game | Camera vs order drags |
 | NB3-4 | NB g3 23:14 | UX | Camera knob (bottom right) and the turn rail take taps meant for the map: 4 of 6 converter spots went to the camera | OPEN | [P:147-149][P] | Medium-High | Often (placing near the dock's top edge) | Touch-target conflicts |
 | NB3-5 | NB g3 23:16 | UX | Energy bar (nothing selected) lies where QUEUE is (something selected): a tap meant for QUEUE opened the energy panel; converters only work above 75 % storage and "A new player will not find that slider" | OPEN | [P:150-153][P]; the driver closed the panel twice ([T][T] "close energy panel" 23:45, 00:08) | Medium | Sometimes / every converter user | Touch-target conflict; hidden rule |
-| NB3-6 | NB g3 23:20 | UX | Android Back over the game opened BAR's lobby (Escape), also with units selected; twice it left the battle | UNCLEAR: conflicts with the shipped "Back in a game is contextual" (2026-11-20, 8acbde4f: first Back clears selection and menus, then the quit question / lobby) ([D:51-70][D]) | [P:154-155][P]; the driver sends Back as `input keyevent` ([PY:49-50][PY]) | Medium | Often (Back is habitual) | Back / mode |
+| NB3-6 | NB g3 23:20 | UX | Android Back over the game opened BAR's lobby (Escape), also with units selected; twice it left the battle | UNCLEAR: conflicts with the shipped "Back in a game is contextual" (2026-11-20, 647093c3: first Back clears selection and menus, then the quit question / lobby) ([D:51-70][D]) | [P:154-155][P]; the driver sends Back as `input keyevent` ([PY:49-50][PY]) | Medium | Often (Back is habitual) | Back / mode |
 | NB3-7 | NB g3 23:27; Easy g1 13:21 | UX | Tap on a factory's middle selects the unit in its yard (a new Archangel; a half-built Centurion that the commander then guarded); the back edge works | OPEN (engine/BAR unit picking; UNCLEAR whether app-fixable) | [P:156-157][P], [P:250-251][P] | Medium | Often | Picking precision |
 | NB3-8 | NB g3 23:28 | UX | ALL UNITS selects land units only (Falcon fighters not in it; no aircraft picture) | OPEN (UNCLEAR if by design) | [P:158-159][P] | Medium | Often for air play | Filters; discoverability |
-| NB3-9 | NB g3 23:30 | UX | FACTORIES selected the Advanced Bot Lab once, the Bot Lab another time, "no hint which one comes next" | PARTIAL / pre-existing: since a5a9e960 (2026-11-13) FACTORIES says "BOT LAB (1 OF 2)" as a note and draws a gold wait bar ([PL:2568-2582][PL], [PL:3376][PL]); the agent did not see it | [P:160-161][P]; [G][G] a5a9e960 "FACTORIES names the factory it comes to" | Low | Sometimes | Feedback visibility |
+| NB3-9 | NB g3 23:30 | UX | FACTORIES selected the Advanced Bot Lab once, the Bot Lab another time, "no hint which one comes next" | PARTIAL / pre-existing: since fbce1533 (2026-11-13) FACTORIES says "BOT LAB (1 OF 2)" as a note and draws a gold wait bar ([PL:2568-2582][PL], [PL:3376][PL]); the agent did not see it | [P:160-161][P]; [G][G] fbce1533 "FACTORIES names the factory it comes to" | Low | Sometimes | Feedback visibility |
 | NB3-10 | NB g3 23:44 | UX | Guard on a constructor made the commander follow it out of AA cover twice; no "assist this building" apart from Guard and Repair | OPEN / UPSTREAM (BAR's Guard follows a moving unit) | [P:162-163][P] | Medium | Sometimes | Order set |
 | NB3-11 | NB g3 23:55 | UX | Liche (atomic bomber) has no Move and no Attack among the dock's orders; a ground strike has no button; long press only moves; a factory out of sight cannot be targeted | OPEN | [P:164-166][P] | Medium (High for bomber play) | Rare-Sometimes | Order set; far targets |
 | NB3-12 | NB g3 23:58 | UX | Chat text sent with Enter right after typing stayed unsent (twice); a second Enter sent it | OPEN / UNCLEAR (could be the driver's key timing) | [P:167-168][P] | Low | Unknown | Silent failure |
 | NB45-1 | NB g4/5 03:10 | UX good + UX | "Tap then drag" box takes units not buildings (reliable); a double tap on a constructor among converters/turrets selected the building 3 times of 4 | KEEP / OPEN (picking) | [P:187-189][P] | Medium | Often in dense bases | Picking precision |
 | NB45-2 | NB g4/5 03:12 | UX | LOCAL UNITS and ALL UNITS take combat units only (no constructors, no aircraft), with no hint | OPEN | [P:190-191][P] | Medium | Often | Filters; discoverability |
 | NB45-3 | NB g4/5 03:20 | UX | Order buttons are redrawn for a new selection a moment after it changes; a tap in that moment lands on the previous selection's button (twice the factory's +1 took a tap meant for an order) | OPEN | [P:194-195][P] | Medium | Sometimes (fast taps) | Stale layout / timing |
-| NB6-1 | NB g6 03:50 | UX | D-gun AIM stick does not follow the stick's direction while paused (65 deg, -12 deg, then nothing) | FIXED-UNCHECKED (89286296 dead zone; e952aae4 screen-relative); game 8 still "NOT YET" paused | [P:206-207][P]; [P:377-380][P]; [F:16-26][F] | High (a wasted D-gun) | Every stick aim | D-gun mode |
+| NB6-1 | NB g6 03:50 | UX | D-gun AIM stick does not follow the stick's direction while paused (65 deg, -12 deg, then nothing) | FIXED-UNCHECKED (c10d0cf7 dead zone; 2f29e62a screen-relative); game 8 still "NOT YET" paused | [P:206-207][P]; [P:377-380][P]; [F:16-26][F] | High (a wasted D-gun) | Every stick aim | D-gun mode |
 | NB6-2 | NB g6 03:55 | UX (lobby) | Difficulty list ignores an 80 ms tap, takes a 200 ms one; the scenario list's drag keeps its fling, so the same drag stops at a different scenario (three wrong scenarios opened) | OPEN ("Not fixed, noted": not reproducible from the code, needs a phone trace; the fling part not mentioned) | [P:208-210][P]; [F:49-50][F] | Low-Medium | Sometimes | Lobby touch |
 | E1-1 | Easy g1 6:55 | UX / QOL | A Sentry placed alone gets 8 Dragon's Teeth by default (64 metal on top of 85, unasked); the WALLS switch shows only while a Sentry is picked; cost not shown | Cost: FIXED+PLAY ("WALLS +64", game 8 "FIXED", small type). Default on: OWNER (Kailil's spec "on by default", [D:1253-1258][D]) | [P:242-244][P]; [F:32-34][F]; [P:379][P] | Medium (early metal) | Every game with Sentries | Automation; cost feedback |
 | E1-2 | Easy g1 7:03 | UX | Commander + Metal Extractor: auto-mex queues in-range spots and puts the extractor away, so a tap for a farther spot lands nowhere; BAR's snap puts an extractor tapped on a covered spot onto the nearest really free one (600 elmos away, twice); ghost shows it | Auto-mex: OWNER (by design; Kailil "it may also just fire every time", [D:1946-1953][D]; [F:49-50][F]). Snap: UPSTREAM (BAR's) | [P:245-249][P] | Medium | Every game start | Automation; feedback |
-| E1-3 | Easy g1 19:06 | UX | D-Gun button opens a mode (MOVE/AIM sticks, FIRE) instead of arming a target tap; no quick "D-gun that unit" | PARTIAL: a map tap in the mode aims (89286296; FIXED+PLAY games 8 and 9); a tap on an enemy keeps aim on it, led (3104771e; FIXED-UNCHECKED). Mode vs one-tap order: OWNER | [P:252-253][P]; [P:378][P]; [P:402-405][P]; [F:16-21][F], [F:57-59][F] | Medium | Every D-gun use | D-gun mode |
+| E1-3 | Easy g1 19:06 | UX | D-Gun button opens a mode (MOVE/AIM sticks, FIRE) instead of arming a target tap; no quick "D-gun that unit" | PARTIAL: a map tap in the mode aims (c10d0cf7; FIXED+PLAY games 8 and 9); a tap on an enemy keeps aim on it, led (18fa1219; FIXED-UNCHECKED). Mode vs one-tap order: OWNER | [P:252-253][P]; [P:378][P]; [P:402-405][P]; [F:16-21][F], [F:57-59][F] | Medium | Every D-gun use | D-gun mode |
 | E1-4 | Easy g1 21:20 | UX / QOL | AUTO RETREAT sends hurt units home one at a time during an attack; walkers alone picked off; QOL: during a Fight the hurt fall back to the group | OWNER (retreat semantics) | [P:258-259][P] | Medium | Every push with retreat on | Automation semantics |
 | E1-5 | Easy g1 22:00 | UX | A tap on a constructor next to a new Sentry or wind selected the building (three times); box and COMMANDER were the reliable ways | OPEN | [P:260-261][P] | Medium | Often | Picking precision |
-| E2-1 | Easy g2 05:27 | UX bug | Before the start the dock has no QUEUE; every placement replaces BAR's pre-game queue: one building, not a build order | FIXED+PLAY (89286296; game 9 "FIXED": Bot Lab and an extractor stayed queued) | [P:277-279][P]; [P:395-396][P]; [F:27-31][F] | High (opening) | Every lobby game | Pre-game flow; QUEUE |
+| E2-1 | Easy g2 05:27 | UX bug | Before the start the dock has no QUEUE; every placement replaces BAR's pre-game queue: one building, not a build order | FIXED+PLAY (c10d0cf7; game 9 "FIXED": Bot Lab and an extractor stayed queued) | [P:277-279][P]; [P:395-396][P]; [F:27-31][F] | High (opening) | Every lobby game | Pre-game flow; QUEUE |
 | E2-2 | Easy g2 05:27 | UX | Before the start, a map tap with no building picked moves the start position (the commander's start onto a metal spot) | OPEN (not in the fix track) | [P:280-281][P] | Medium | Every lobby game with a pre-queue | Pre-game flow; mode |
 | E2-3 | Easy g2 06:14 | NOTE / QOL | Game end goes back to the lobby 12 s later (BAR's autoquit); the "Leaving the game in 4 s, tap the screen to stay longer" line is clear, "though 12 seconds is short for a phone put down" | OPEN (minor) | [P:284-286][P] | Low | Every game end | End flow |
 | M3-1 | Medium g3 | UX / QOL | Factory Repeat repeats the whole queue, constructors included; QOL: Repeat only for combat units, or a mark per entry | OWNER ("a design change, left for Kailil"); BAR's own Repeat | [P:299-301][P]; [F:46-47][F] | Medium | Every game using Repeat | Automation semantics |
-| H4-1 | Hard g4 07:20 | UX | INSERT on a builder did not put a placed building at the queue's front (twice); on a factory it works | FIXED-UNCHECKED (89286296: QUEUE+INSERT sent Shift+Alt; builders now use prepend_queue; touchfix-phone-test PASS) | [P:314-315][P]; [F:35-38][F] | Medium | Sometimes | Modifier state |
+| H4-1 | Hard g4 07:20 | UX | INSERT on a builder did not put a placed building at the queue's front (twice); on a factory it works | FIXED-UNCHECKED (c10d0cf7: QUEUE+INSERT sent Shift+Alt; builders now use prepend_queue; touchfix-phone-test PASS) | [P:314-315][P]; [F:35-38][F] | Medium | Sometimes | Modifier state |
 | H4-2 | Hard g4 07:25 | UX | A Move given to the commander drops its build queue (as a mouse click in BAR); with QUEUE as a separate switch it is easy to wipe a long queue when pulling the commander out of danger | OPEN (BAR semantics; app-side guard would be a design call) | [P:316-317][P] | High (lost queue) | Often | QUEUE state |
 | H5-1 | Hard g5 14:50 | UX bug | D-gun mode: AIM drag did not turn the aim line (paused or running); FIRE shot the old line while ten Flashes stood east; D-gun wasted | Map-tap aim: FIXED+PLAY. Stick: FIXED-UNCHECKED | [P:331-334][P]; [F:16-26][F] | High | Every stick aim | D-gun mode |
-| H5-2 | Hard g5 14:59 | UX / QOL | Commander at 23 % on the player's Fight: AUTO RETREAT did not take it out; QOL: retreat over the player's Fight, or a warning | PARTIAL: by design no second retreat ("once only"); warning "COMMANDER AT N %: PULL IT BACK" under 30 % added (89286296), "Not phone-tested (luacheck, read through)", not seen in play | [P:335-336][P]; [F:43-45][F] | High (commander loss) | Sometimes | Automation; warnings |
-| H5-3 | Hard g5 07:50 | UX (lobby) | Quick Skirmish's four map tiles changed places between visits | FIXED+PLAY (1114d607; game 9 "FIXED"; lobby-phone-test ALL PASS twice) | [P:337-338][P]; [P:394-395][P]; [F:39-42][F] | Medium | Every lobby visit | Lobby |
-| H6-1 | Hard g6 7:02 | UX bug | BAR's build menu arms a building's sea twin while the pointer last stood over water (Bot Lab -> Shipyard ghost) and the dock keeps the land picture | FIXED+PLAY on the phone engine (a63ecb0a, phone patch of cmd_context_build.lua; game 8 "FIXED"). Official engine: "BAR's own file (old behaviour)": UPSTREAM candidate | [P:348-353][P]; [P:377-378][P]; [F:7-15][F] | Medium-High | Maps with water / map edge | Pointer left behind |
+| H5-2 | Hard g5 14:59 | UX / QOL | Commander at 23 % on the player's Fight: AUTO RETREAT did not take it out; QOL: retreat over the player's Fight, or a warning | PARTIAL: by design no second retreat ("once only"); warning "COMMANDER AT N %: PULL IT BACK" under 30 % added (c10d0cf7), "Not phone-tested (luacheck, read through)", not seen in play | [P:335-336][P]; [F:43-45][F] | High (commander loss) | Sometimes | Automation; warnings |
+| H5-3 | Hard g5 07:50 | UX (lobby) | Quick Skirmish's four map tiles changed places between visits | FIXED+PLAY (f545ae04; game 9 "FIXED"; lobby-phone-test ALL PASS twice) | [P:337-338][P]; [P:394-395][P]; [F:39-42][F] | Medium | Every lobby visit | Lobby |
+| H6-1 | Hard g6 7:02 | UX bug | BAR's build menu arms a building's sea twin while the pointer last stood over water (Bot Lab -> Shipyard ghost) and the dock keeps the land picture | FIXED+PLAY on the phone engine (0c977df0, phone patch of cmd_context_build.lua; game 8 "FIXED"). Official engine: "BAR's own file (old behaviour)": UPSTREAM candidate | [P:348-353][P]; [P:377-378][P]; [F:7-15][F] | Medium-High | Maps with water / map edge | Pointer left behind |
 | H6-2 | Hard g6 0:13 | UX | QUEUE turned off by something other than the player (a LuaUI reload) makes the next placement replace the whole queue; QUEUE's state easy to miss | Visibility: FIXED+PLAY ("+ QUEUE" on PLACE, game 8 "FIXED"). The reset itself: not addressed (dev-tool trigger) | [P:354-355][P]; [F:43-46][F]; [P:379][P] | Medium | Sometimes | QUEUE state |
 | H7-1 | Hard g7 0:06 | UX / QOL | AIM stick turns ~30 deg/s while held ("a rate, not a direction"), a quick flick does nothing; QOL: absolute aim or a map tap as target | Map tap: FIXED+PLAY. Stick: FIXED-UNCHECKED. Diagnosis disputed (see below) | [P:359-362][P]; [F:16-21][F] | High | Every stick aim | D-gun mode |
 | H8-1 | Hard g8 21:34 | UX / QOL | An order's target far off the screen cannot be given without panning there; the minimap (top left) is too small to tap upright; the driver could not pan a far point on-screen; QOL: larger minimap, or PING/LAST PINGS places as order targets | OPEN | [P:384-390][P] | High (late game) | Every late push | Far targets / minimap |
-| H9-1 | Hard g9 12:02 | UX / QOL | Pre-game: PLACE stands where ARMADA/CORTEX stand once the panel closes; a late PLACE tap switched to Cortex (queue became Cortex's); the wind/tide box covers the QUEUE row's hint | FIXED-UNCHECKED (3104771e: faction taps dropped 0.8 s after the panel changes, a second tap within 3 s when a queue exists; hint under the nook); "CHECK IN PLAY" | [P:397-400][P]; [F:53-56][F]; [B:5][B] | Medium-High (wrong faction) | Every lobby game with a pre-queue | Pre-game; touch-target conflict |
-| H9-2 | Hard g9 12:20 | UX / QOL | In D-gun mode the camera follows the commander, so a unit tapped a moment before has moved; QOL: a tap on an enemy aims at and leads it | FIXED-UNCHECKED (3104771e dgunTrack; "The test's given enemy spawned out of sight, so the tap itself is NOT phone-tested") | [P:408-409][P]; [F:57-59][F] | Medium | Every D-gun at a mover | D-gun mode |
+| H9-1 | Hard g9 12:02 | UX / QOL | Pre-game: PLACE stands where ARMADA/CORTEX stand once the panel closes; a late PLACE tap switched to Cortex (queue became Cortex's); the wind/tide box covers the QUEUE row's hint | FIXED-UNCHECKED (18fa1219: faction taps dropped 0.8 s after the panel changes, a second tap within 3 s when a queue exists; hint under the nook); "CHECK IN PLAY" | [P:397-400][P]; [F:53-56][F]; [B:5][B] | Medium-High (wrong faction) | Every lobby game with a pre-queue | Pre-game; touch-target conflict |
+| H9-2 | Hard g9 12:20 | UX / QOL | In D-gun mode the camera follows the commander, so a unit tapped a moment before has moved; QOL: a tap on an enemy aims at and leads it | FIXED-UNCHECKED (18fa1219 dgunTrack; "The test's given enemy spawned out of sight, so the tap itself is NOT phone-tested") | [P:408-409][P]; [F:57-59][F] | Medium | Every D-gun at a mover | D-gun mode |
 
 Duplicates folded into the rows above: Easy g1 13:21 (Guard on a factory hits the yard unit) = NB3-7
 ([P:250-251][P]); the driver's note in game 9 (QUEUE on + order armed: a drag draws the order's line, not a pan) =
@@ -102,17 +102,17 @@ the Overwatch at the north-east way in "failed to place several times in a row" 
 ([P:417-420][P]).
 
 #### Fix commits (git)
-- 89286296 (11:12:21) "Touch playtest fixes: D-gun aim, pre-game QUEUE, WALLS' cost, INSERT on builders, QUEUE on
+- c10d0cf7 (11:12:21) "Touch playtest fixes: D-gun aim, pre-game QUEUE, WALLS' cost, INSERT on builders, QUEUE on
   PLACE, the commander's warning": bardroid_pad.lua, bardroid_portrait.lua, bardroid_retreat.lua, bardroid_walls.lua,
   bardroid_buildmenu.lua/.patches, make-buildmenu.py, new tools/touchfix-phone-test.ps1 + test widget (10 files, +850/-34) ([G][G]).
-- a63ecb0a (11:12:26) sea twins: phone-widget-cmd_context_build.lua.patch (+76) ([G][G]).
-- 1114d607 (11:12:27) quick Skirmish maps in name order: bardroid_lobby_touch.lua (+70) ([G][G]).
-- e952aae4 (11:58:17) "the dock's D-gun sticks aim along the screen from the commander": bardroid_pad.lua
+- 0c977df0 (11:12:26) sea twins: phone-widget-cmd_context_build.lua.patch (+76) ([G][G]).
+- f545ae04 (11:12:27) quick Skirmish maps in name order: bardroid_lobby_touch.lua (+70) ([G][G]).
+- 2f29e62a (11:58:17) "the dock's D-gun sticks aim along the screen from the commander": bardroid_pad.lua
   screenHeading, the test turns the camera ~130 deg ([G][G]).
-- 3104771e (13:27:50) game 9's three: faction buttons under PLACE, pre-game hint under the nook, D-gun tap on an
+- 18fa1219 (13:27:50) game 9's three: faction buttons under PLACE, pre-game hint under the nook, D-gun tap on an
   enemy: bardroid_pad.lua dgunTrack, bardroid_portrait.lua ([G][G]).
-- Playtest-log commits: bdaea14d, 135a2381, be0f3177, 4572f452, 2ff24814, 60f28b7e, 55590c1b, ebbfa088, 3c9d0608,
-  c8047722, 86274817, 4641ba84 (last, 13:51 "Hard games 10 and 11") ([G][G]). Working tree: only untracked reports/
+- Playtest-log commits: a35cf86f, 65b78099, 5968c331, b0646e79, eedfc8a5, 0f81e896, 86dc029d, 9aea8b2b, 4750f1cd,
+  2a893163, 3bccd80f, 99153b65 (last, 13:51 "Hard games 10 and 11") ([G][G]). Working tree: only untracked reports/
   and research_notes/ ([G][G] `git status`).
 
 ### Inferences
@@ -139,22 +139,22 @@ the Overwatch at the north-east way in "failed to place several times in a row" 
 ## Q2. Which findings were fixed, and which fixes were confirmed in play?
 
 ### Takeaway
-Twelve fix items in five commits on 11-22 (89286296, a63ecb0a, 1114d607, e952aae4, 3104771e) cover 14 logged
+Twelve fix items in five commits on 11-22 (c10d0cf7, 0c977df0, f545ae04, 2f29e62a, 18fa1219) cover 14 logged
 findings (NB1-5, NB6-1, E1-1, E1-3, E2-1, H4-1, H5-1, H5-2, H5-3, H6-1, H6-2, H7-1, H9-1, H9-2) (several were logged more than once). Six fixes were confirmed in play in games 8 and 9. Six are still
 unconfirmed in play: the D-gun AIM stick, INSERT on builders, the commander warning and all three game-9 fixes.
 
 ### Cited Findings
-- Confirmed FIXED in play, game 8 (on the fixer's uncommitted 10:52 build, the same code as 89286296 + a63ecb0a +
-  1114d607 [B:1-2][B]): sea twins ("Solar and Converter picked with the camera over the map's edge armed
+- Confirmed FIXED in play, game 8 (on the fixer's uncommitted 10:52 build, the same code as c10d0cf7 + 0c977df0 +
+  f545ae04 [B:1-2][B]): sea twins ("Solar and Converter picked with the camera over the map's edge armed
   armsolar/armmakr"), "the D-gun mode's map tap aims the shot (paused too)", "+ QUEUE" on PLACE, "WALLS +64" (small
   type) ([P:377-379][P]).
 - NOT YET in game 8: "the AIM stick paused (a quick flick moved nothing) and with a turned camera (a flick right aimed
   screen down-right: world axes, not the view's); sent back" ([P:379-380][P]).
-- Confirmed FIXED in play, game 9 (build e952aae4): quick Skirmish maps in name order at every visit; pre-game QUEUE
+- Confirmed FIXED in play, game 9 (build 2f29e62a): quick Skirmish maps in name order at every visit; pre-game QUEUE
   row, with it on "the Bot Lab and an extractor stayed queued before the start" ([P:394-396][P]). The D-gun map tap
   also aimed two D-guns at BARb's commander in game 9 ("the aim line went onto it, FIRE fired") ([P:402-405][P]).
 - Fixed but not checked in play:
-  - D-gun AIM stick: touch AIM from a fifth of the ring (89286296), sticks screen-relative (e952aae4); scripted test
+  - D-gun AIM stick: touch AIM from a fifth of the ring (c10d0cf7), sticks screen-relative (2f29e62a); scripted test
     "1-2 degrees off" for 80/300 ms flicks, running and paused, camera turned ~130 deg ([F:16-26][F]).
   - INSERT on a builder under QUEUE: prepend_queue; "Tested: INSERT alone, QUEUE+INSERT twice: the winds ahead of the
     queued Solars" ([F:35-38][F]). Not mentioned in any later PLAYTEST check.
@@ -163,20 +163,20 @@ unconfirmed in play: the D-gun AIM stick, INSERT on builders, the commander warn
   - D-gun tap on an enemy unit (lock + lead, "D-GUN: TARGET LOST"): "NOT phone-tested: CHECK IN PLAY"; a ground tap
     clearing it was tested ([F:57-59][F]).
 - The fixer's suite: touchfix-phone-test ALL PASS (14 cases, 11:10), later ALL PASS again 13:27 ([F:3-5][F], [F:60][F]).
-- Deployment: Fold7 got e952aae4 at 12:05 and 3104771e at 14:28 (installed by the playtest session); fixer halted
+- Deployment: Fold7 got 2f29e62a at 12:05 and 18fa1219 at 14:28 (installed by the playtest session); fixer halted
   14:30, "Open for in-play checks: the D-gun enemy tap, the pre-game faction guard and hint" ([B:4-8][B]; [F:63][F]).
 - Noted, not fixed: the lobby's Difficulty list 80 ms tap ("could not reproduce from the code; needs a phone trace");
   auto-mex putting the extractor away ("by design, Kailil's 'sent at once'") ([F:49-50][F]).
-- Games 10 and 11 (after 3104771e reached the dev phone at 13:28) log no checks of the game-9 fixes ([P:413-424][P]).
+- Games 10 and 11 (after 18fa1219 reached the dev phone at 13:28) log no checks of the game-9 fixes ([P:413-424][P]).
 
 ### Inferences
 - The pre-game fixes (faction guard, hint) can only be checked from a lobby-started game: "a skirmish the app starts
   begins at once" ([F:28-31][F]); games 10-11 left no pre-game screenshots in toolchain\tmp\play (only g9-pre0..2 exist),
   which fits them being unchecked.
-- Because the Fold7 now carries 3104771e, Kailil's own play is effectively the first in-play check of those fixes.
+- Because the Fold7 now carries 18fa1219, Kailil's own play is effectively the first in-play check of those fixes.
 
 ### Gaps
-- No record shows whether e952aae4's screen-relative stick was ever flicked in play.
+- No record shows whether 2f29e62a's screen-relative stick was ever flicked in play.
 - The commander warning has not been seen on any screen (no screenshot or log line found).
 
 ## Q3. Which remain open, which are the owner's design calls, and which are BAR upstream?
@@ -208,11 +208,11 @@ Chobby's own behaviour.
   - Guard follows a moving unit ("BAR's guard follows a moving unit") ([P:162-163][P]).
   - Factory Repeat = BAR's ([F:46-47][F]).
   - Register-account window = "BAR's own first-start login window" ([P:55-57][P]).
-  - Chobby shuffles quick-skirmish maps (`table.shuffle`): fixed app-side in 1114d607 ([F:39-42][F]).
+  - Chobby shuffles quick-skirmish maps (`table.shuffle`): fixed app-side in f545ae04 ([F:39-42][F]).
 - OPEN, no fix attempted (IDs from Q1): NB1-3, NB1-4, NB1-6, NB1-7, NB2-1, NB2-2, NB2-3, NB2-5, NB2-6, NB2-7, NB3-1,
   NB3-2, NB3-3, NB3-4, NB3-5, NB3-7, NB3-8, NB3-10, NB3-11, NB3-12, NB45-1, NB45-2, NB45-3, NB6-2, E1-5, E2-2, E2-3,
   H4-2, H8-1 (sources in the Q1 table).
-- UNCLEAR: NB3-6 Back (conflicts with [D:51-70][D]); NB3-9 FACTORIES (pre-existing name note, a5a9e960); NB3-12 chat;
+- UNCLEAR: NB3-6 Back (conflicts with [D:51-70][D]); NB3-9 FACTORIES (pre-existing name note, fbce1533); NB3-12 chat;
   the game-11 Overwatch placement failure ([P:417-420][P]).
 
 ### Inferences

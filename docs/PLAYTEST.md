@@ -50,7 +50,7 @@ units are limited (no Bertha, Vulcan, nukes, T3 gantry; 2 Advanced Fusions, 6 Me
 Each entry: when (laptop clock), the game, what happened, and what it means (BUG, UX, QOL, or a note), with the
 screenshot (toolchain\tmp\play\...) or log line behind it.
 
-### 2026-11-21, New Beginning (Normal), game 1: HEAD 4b878e90, dev phone upright
+### 2026-11-21, New Beginning (Normal), game 1: HEAD 58655c88, dev phone upright
 
 - 21:45 NOTE (BAR's lobby): the app's icon opened the lobby with BAR's "Register your account" window over it
   (username, password, email twice): the first thing a player without an account sees, before the home page. Cancel
@@ -391,7 +391,7 @@ UX, bugs and QOL from game 2:
 
 ### 2026-11-22, skirmish 1v1 against BARb Hard, game 9 (Ravaged Remake, BARb Armada): lost at 6:02
 
-- 12:00 On the fixer's build e952aae4: the quick Skirmish's maps now stand in name order (Avalanche, Onyx Cauldron,
+- 12:00 On the fixer's build 2f29e62a: the quick Skirmish's maps now stand in name order (Avalanche, Onyx Cauldron,
   Ravaged Remake, Shallow Straits) at every visit: FIXED. The pre-game dock has a QUEUE row ("START SPOT: tap the map
   for yours" ... QUEUE): with it on, the Bot Lab and an extractor stayed queued before the start: FIXED.
 - 12:02 UX: in the pre-game dock PLACE stands where ARMADA / CORTEX stand once the place panel closes; a tap meant
@@ -442,12 +442,12 @@ UX, bugs and QOL from game 2:
 ### 2026-11-22, in-play tours of the fixes (RC 0.2.0 item 8; the Hard ladder stopped)
 
 Short tours, not matches: the lobby's quick Skirmish (1v1, Beginner, Armada, Ravaged Remake) on the train builds
-cb78d317 and 86012f7f, dev phone upright, by the driver's touches (tools/playtest); enemies given with BAR's /cheat and
+c452f82e and 025ca028, dev phone upright, by the driver's touches (tools/playtest); enemies given with BAR's /cheat and
 /give where a fix needs one in sight.
 
 | Fix | Result | How |
 | --- | --- | --- |
-| Pre-game faction buttons (3104771e: late taps dropped, a switch with buildings queued tapped twice) | REOPENED, then FIXED+PLAY (86012f7f) | On cb78d317 every faction tap erred ("bardroid_portrait.lua:2691: Incorrect arguments to DiffTimers()"): ARMADA, CORTEX and RANDOM did nothing in any pre-game. Fixed; on 86012f7f: one tap with an empty queue switches, the grid Cortex's; with a Solar queued one tap says "TAP CORTEX AGAIN TO SWITCH: THE QUEUE CHANGES WITH IT", the second within 3 s switches and the Solar becomes Cortex's; X then a tap 0.25 s later on CORTEX's place: dropped ("a tap just after the dock changed"), still Armada |
+| Pre-game faction buttons (18fa1219: late taps dropped, a switch with buildings queued tapped twice) | REOPENED, then FIXED+PLAY (025ca028) | On c452f82e every faction tap erred ("bardroid_portrait.lua:2691: Incorrect arguments to DiffTimers()"): ARMADA, CORTEX and RANDOM did nothing in any pre-game. Fixed; on 025ca028: one tap with an empty queue switches, the grid Cortex's; with a Solar queued one tap says "TAP CORTEX AGAIN TO SWITCH: THE QUEUE CHANGES WITH IT", the second within 3 s switches and the Solar becomes Cortex's; X then a tap 0.25 s later on CORTEX's place: dropped ("a tap just after the dock changed"), still Armada |
 | Pre-game hint under the wind/tide box | FIXED+PLAY | "START SPOT: tap the map for yours", then "Start spot picked: queue buildings, then Ready", clear of the box |
 | Pre-game QUEUE row | FIXED+PLAY | QUEUE in the selection row, gold when on; two Solars placed with it on: both queued ("2" on the tile, two ghosts) |
 | "+ QUEUE" on PLACE | FIXED+PLAY | In the pre-game and in the game |
@@ -456,14 +456,14 @@ cb78d317 and 86012f7f, dev phone upright, by the driver's touches (tools/playtes
 | PAUSE (item 4b) | FIXED+PLAY | Home grid: "PAUSED" gold while the dev widget held the game; tapped: running, "PAUSE"; tapped: paused |
 | D-gun tap on an enemy | FIXED+PLAY | D-gun mode, an enemy Pawn tapped: the aim line through it (the Pawn lit green), the ring at the D-gun's reach beyond it; FIRE and 3 s: the Pawn dead, ~460 energy spent |
 | D-gun AIM on a turned camera | FIXED+PLAY | Camera turned ~60 degrees by the turn rail: a flick up put the ring straight above the commander on the screen; a 300 ms flick right, right (7.6 degrees down: the finger ended 16 px below the stick's centre) |
-| Commander warning under 30 % | FIXED+PLAY (2026-11-23, b5cba4f7) | retreat-phone-test -Commander on the dev phone, upright, the dock as players see it: the commander retreated at half, the player's Fight sent it back at 42 %, fresh Bulldogs met it, and at the first hit under 30 % the dock said "COMMANDER AT 28 %: PULL IT BACK"; two runs, 06:02-06:06 |
-| AUTO RETREAT (not a fix of the playtest) | FIXED+PLAY (861a505f; 2026-11-23) | The tour's case was the pauses, not the D-gun mode: the catch-up estimate counted paused time, so after 5 s paused the game read as catching up and every hit was dropped. retreat-phone-test -Commander replays it (the D-gun mode in and out, 12 s paused, two Bulldogs in 1 s steps between 6 s pauses): the retreat 0-11 frames after half in 8 of 9 runs, 60 frames once (its cause now logged per hit) |
+| Commander warning under 30 % | FIXED+PLAY (2026-11-23, fb82fc60) | retreat-phone-test -Commander on the dev phone, upright, the dock as players see it: the commander retreated at half, the player's Fight sent it back at 42 %, fresh Bulldogs met it, and at the first hit under 30 % the dock said "COMMANDER AT 28 %: PULL IT BACK"; two runs, 06:02-06:06 |
+| AUTO RETREAT (not a fix of the playtest) | FIXED+PLAY (22145b50; 2026-11-23) | The tour's case was the pauses, not the D-gun mode: the catch-up estimate counted paused time, so after 5 s paused the game read as catching up and every hit was dropped. retreat-phone-test -Commander replays it (the D-gun mode in and out, 12 s paused, two Bulldogs in 1 s steps between 6 s pauses): the retreat 0-11 frames after half in 8 of 9 runs, 60 frames once (its cause now logged per hit) |
 
 Small findings (not blockers): the "TAP CORTEX AGAIN" note stays its 3 s after the switch went through; PLACE shows
 "+ QUEUE" but nothing for INSERT; the D-gun ring stands at its reach on the line through a tapped enemy, not on it; a
 map tap with the dock's home grid open did not pick the commander under it (COMMANDER did).
-The first three fixed (62ed4996, a5b70023). The fourth is not the dock's: dock-phone-test now taps the commander's
-body with the home grid open and it is picked (a87c97ad, dev phone 12:40); the tour's own tap, 16 display pixels left
+The first three fixed (400e6253, f8da7996). The fourth is not the dock's: dock-phone-test now taps the commander's
+body with the home grid open and it is picked (4fdc8ab9, dev phone 12:40); the tour's own tap, 16 display pixels left
 of and 31 below the feet (the driver aims at the feet, with noise), picks nothing there either: the driver's aim.
 
 
