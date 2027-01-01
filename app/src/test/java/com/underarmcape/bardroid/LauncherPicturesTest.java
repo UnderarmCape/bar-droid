@@ -308,8 +308,6 @@ public class LauncherPicturesTest {
         open(SCREENS[0][1]);
         assertEquals("Return to game", text(R.id.btnLobby));
         picture("running-upright");
-        tap(R.id.btnPlay);
-        assertNull("no second game", started());
         tap(R.id.btnLobby);
         Intent i = Shadows.shadowOf(a).getNextStartedActivity();
         while (i != null && i.getComponent() == null) i = Shadows.shadowOf(a).getNextStartedActivity();   // (the permission's)

@@ -26,10 +26,11 @@ import java.io.File;
 /**
  * The launcher, as BAR's main menu (Kailil, 2027-01-01: "fully rebuild the launcher menu to look like BAR's main menu ...
  * heavily simplify the options and make a simple and advanced toggle ... first time installer's should boot straight into
- * the sleeky launcher that just installs automoatically the game ... then launches the game"): Play, Play vs AI, and the
- * pages Controls, Guide and Settings in BAR's framed panel. The app icon opens StartActivity (straight into the lobby);
- * this screen is the first start, where BAR downloads by itself and then starts, long-press the icon → "Launcher", or
- * what is left when something failed.
+ * the sleeky launcher that just installs automoatically the game ... then launches the game"): Play, and the pages
+ * Controls, Guide and Settings in BAR's framed panel ("Remove the play vs Ai button ... Just use play", the same day:
+ * a game against the AI is BAR's lobby, Skirmish). The app icon opens StartActivity (straight into the lobby); this
+ * screen is the first start, where BAR downloads by itself and then starts, long-press the icon → "Launcher", or what
+ * is left when something failed.
  */
 public class LauncherActivity extends AppCompatActivity {
     private TextView titleView, statusView, percentView, deviceView, logView;
@@ -100,7 +101,6 @@ public class LauncherActivity extends AppCompatActivity {
         playButton.setOnClickListener(v -> {
             if (running()) returnToGame(); else start(GameService.ACTION_PLAY, "lobby");
         });
-        findViewById(R.id.btnPlay).setOnClickListener(v -> start(GameService.ACTION_PLAY, "skirmish"));
         findViewById(R.id.btnControls).setOnClickListener(v -> show(page == R.id.pageControls ? R.id.pageHome : R.id.pageControls));
         findViewById(R.id.btnGuide).setOnClickListener(v -> show(page == R.id.pageGuide ? R.id.pageHome : R.id.pageGuide));
         findViewById(R.id.btnSettings).setOnClickListener(v -> show(page == R.id.pageSettings ? R.id.pageHome : R.id.pageSettings));
@@ -227,8 +227,8 @@ public class LauncherActivity extends AppCompatActivity {
 
     /**
      * Wide (600 dp or more: sideways, unfolded): the menu at the left, the panel beside it. Upright: the logo, the panel,
-     * the menu under it; a page opened takes the whole screen. The menu's second to fifth button two to a row where the
-     * screen is short.
+     * the menu under it; a page opened takes the whole screen. Upright on a short screen Controls, Guide and Settings
+     * stand side by side under Play.
      */
     private void fitLayout() {
         android.content.res.Configuration cfg = getResources().getConfiguration();
@@ -248,15 +248,15 @@ public class LauncherActivity extends AppCompatActivity {
         p.topMargin = p.bottomMargin = wide || !home ? 0 : dp(10);
         panel.setLayoutParams(p);
 
-        boolean pairs = wide ? h < 340 : h < 680;
-        int buttons = pairs ? 3 : 5;
+        boolean abreast = !wide && h < 680, logoFits = wide ? h >= 290 : home && h >= 560;
+        int buttons = abreast ? 2 : 4;
         float logo = wide ? Math.min(columnDp * 0.4f, h * 0.2f) : Math.min(150, h * 0.17f);
         // (wide: the buttons share the height under the logo; upright they leave the panel half the screen)
-        float room = wide ? h - 30 - logo - 12 : h * 0.42f;
+        float room = wide ? h - 30 - (logoFits ? logo + 12 : 0) : h * 0.42f;
         float button = Math.max(38, Math.min(54, room / (buttons + 0.3f) - 6));
         View logoView = findViewById(R.id.logo), menu = findViewById(R.id.menu);
-        // (a small window, split screen: the panel needs the room more than the logo)
-        logoView.setVisibility(wide || home && h >= 560 ? View.VISIBLE : View.GONE);
+        // (a small window, split screen: the panel and the buttons need the room more than the logo)
+        logoView.setVisibility(logoFits ? View.VISIBLE : View.GONE);
         menu.setVisibility(wide || home ? View.VISIBLE : View.GONE);
         LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(fill, dp(logo));
         l.bottomMargin = wide ? dp(12) : 0;
@@ -264,15 +264,13 @@ public class LauncherActivity extends AppCompatActivity {
         LinearLayout.LayoutParams play = new LinearLayout.LayoutParams(fill, dp(button * 1.25f));
         play.bottomMargin = dp(6);
         playButton.setLayoutParams(play);
-        for (int id : new int[]{R.id.menuRow1, R.id.menuRow2}) {
-            LinearLayout row = findViewById(id);
-            row.setOrientation(pairs ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-            for (int i = 0; i < row.getChildCount(); i++) {
-                LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(pairs ? 0 : fill, dp(button), pairs ? 1 : 0);
-                b.bottomMargin = id == R.id.menuRow2 && (pairs || i == 1) ? 0 : dp(6);
-                b.leftMargin = pairs && i == 1 ? dp(6) : 0;
-                row.getChildAt(i).setLayoutParams(b);
-            }
+        LinearLayout row = findViewById(R.id.menuRow);
+        row.setOrientation(abreast ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+        for (int i = 0; i < row.getChildCount(); i++) {
+            LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(abreast ? 0 : fill, dp(button), abreast ? 1 : 0);
+            b.topMargin = !abreast && i > 0 ? dp(6) : 0;
+            b.leftMargin = abreast && i > 0 ? dp(6) : 0;
+            row.getChildAt(i).setLayoutParams(b);
         }
         menu.setLayoutParams(new LinearLayout.LayoutParams(fill, wrap));
     }
@@ -340,7 +338,7 @@ public class LauncherActivity extends AppCompatActivity {
     static volatile boolean shown;
 
     /** A start takes what the screen shows: a setting changed and left unsaved was ignored without a word. */
-    private static final int[] START_BUTTONS = { R.id.btnInstall, R.id.btnPlay, R.id.btnGlCheck, R.id.btnBench };
+    private static final int[] START_BUTTONS = { R.id.btnInstall, R.id.btnGlCheck, R.id.btnBench };
 
     private static boolean running() { return GameService.busy() && GameService.status().startsWith("running"); }
 
@@ -367,16 +365,13 @@ public class LauncherActivity extends AppCompatActivity {
     @Override
     protected void onPause() {
         saveSettings();
-        // (and a text field left focused, the map's above all, let go: back in the launcher after a game its list of maps
-        // and Android's keyboard came up over the settings at once; dev phone 2026-11-19. The activity's root layout takes
-        // the focus, before its children, so none of the fields gets it on the way back: the settings' scroll view handed
-        // it on to its first field, the map's, whose focus opens the list)
+        // (and a text field left focused let go: back in the launcher after a game Android's keyboard came up over the
+        // settings at once; dev phone 2026-11-19. The activity's root layout takes the focus, before its children, so none
+        // of the fields gets it on the way back)
         View focused = getCurrentFocus();
         android.view.ViewGroup content = findViewById(android.R.id.content);
         View root = content != null && content.getChildCount() > 0 ? content.getChildAt(0) : null;
         if (focused instanceof EditText && root instanceof android.view.ViewGroup) {
-            if (focused instanceof android.widget.AutoCompleteTextView)
-                ((android.widget.AutoCompleteTextView) focused).dismissDropDown();
             android.view.inputmethod.InputMethodManager imm = getSystemService(android.view.inputmethod.InputMethodManager.class);
             if (imm != null) imm.hideSoftInputFromWindow(focused.getWindowToken(), 0);
             ((android.view.ViewGroup) root).setDescendantFocusability(android.view.ViewGroup.FOCUS_BEFORE_DESCENDANTS);
@@ -388,8 +383,8 @@ public class LauncherActivity extends AppCompatActivity {
 
     /**
      * "start bench" in the intent starts BAR's benchmark scenario unattended (tools/phone-bench.ps1:
-     * adb shell am start -n com.underarmcape.bardroid/.LauncherActivity --es start bench); "start skirmish" the
-     * Play vs AI game (tools/phone-memory.ps1).
+     * adb shell am start -n com.underarmcape.bardroid/.LauncherActivity --es start bench); "start skirmish" a
+     * game against the AI on Prefs.mapName (the phone tests; players set theirs up in BAR's lobby).
      */
     private void startFromIntent(Intent intent) {
         String start = intent == null ? null : intent.getStringExtra("start");
@@ -427,97 +422,8 @@ public class LauncherActivity extends AppCompatActivity {
         // (and the device lines: a phone build set aside by the game since, or a BAR update, changed the engine line;
         // it said "(phone build)" until the launcher was made again; review 2026-11-16)
         deviceView.setText(deviceSummary());
-        refreshMapList();
     }
 
-    private MapAdapter mapsAdapter;
-    private long mapsStamp;
-
-    /**
-     * Play vs AI's drop-down of maps: all of them while the field holds one of their names exactly (a tap on the field:
-     * the keyboard coming up re-filtered the list by the field's own text, and it showed that one map, dev phone
-     * 2026-11-19), else those whose name has the typed text anywhere in it.
-     */
-    static final class MapAdapter extends android.widget.ArrayAdapter<String> {
-        private final java.util.List<String> source = new java.util.ArrayList<>();
-
-        MapAdapter(android.content.Context c, java.util.List<String> maps) {
-            super(c, android.R.layout.simple_dropdown_item_1line, new java.util.ArrayList<>(maps));
-            source.addAll(maps);
-        }
-
-        void setMaps(java.util.List<String> maps) {
-            synchronized (source) { source.clear(); source.addAll(maps); }
-            setNotifyOnChange(false);
-            clear();
-            addAll(maps);
-            notifyDataSetChanged();
-        }
-
-        private final android.widget.Filter filter = new android.widget.Filter() {
-            @Override protected FilterResults performFiltering(CharSequence c) {
-                String q = c == null ? "" : c.toString().trim().toLowerCase(java.util.Locale.ROOT);
-                java.util.List<String> maps;
-                synchronized (source) { maps = new java.util.ArrayList<>(source); }
-                boolean exact = false;
-                for (String m : maps) if (m.toLowerCase(java.util.Locale.ROOT).equals(q)) { exact = true; break; }
-                java.util.List<String> out = new java.util.ArrayList<>();
-                for (String m : maps) if (q.isEmpty() || exact || m.toLowerCase(java.util.Locale.ROOT).contains(q)) out.add(m);
-                FilterResults r = new FilterResults();
-                r.values = out;
-                r.count = out.size();
-                return r;
-            }
-
-            @SuppressWarnings("unchecked")
-            @Override protected void publishResults(CharSequence c, FilterResults r) {
-                setNotifyOnChange(false);
-                clear();
-                if (r.values != null) addAll((java.util.List<String>) r.values);
-                notifyDataSetChanged();
-            }
-        };
-
-        @Override public android.widget.Filter getFilter() { return filter; }
-    }
-
-    /** The newest engine archive cache's time (0: none): it changes when an engine run scanned the maps again. */
-    static long archiveCacheStamp(File bar) {
-        File[] caches = new File(bar, "cache").listFiles((d, n) -> n.startsWith("ArchiveCache") && n.endsWith(".lua"));
-        long newest = 0;
-        for (File f : caches == null ? new File[0] : caches) newest = Math.max(newest, f.lastModified());
-        return newest;
-    }
-
-    /**
-     * Play vs AI's map list made again when the engine's archive cache changed: it was made once, when the launcher was
-     * created, and kept the maps of then after a game downloaded others or the map storage limit removed some. The
-     * cache is ~4.6 MB, read only when it changed (dev phone, 2026-11-12).
-     */
-    private void refreshMapList() {
-        File bar = new Paths(this).bar;
-        long stamp = archiveCacheStamp(bar);
-        if (mapsAdapter == null || stamp == mapsStamp) return;
-        mapsStamp = stamp;
-        loadMapsInBackground(mapsAdapter, bar);
-    }
-
-    /**
-     * The map list read from the archive cache off the main thread: 4.4 MB read and parsed (~40 ms on the laptop, a
-     * phone's first run several times that) each time the launcher came back after a game that rewrote the cache, and
-     * at its start; the list follows when it is read (review 2026-11-20).
-     */
-    private void loadMapsInBackground(MapAdapter adapter, File bar) {
-        new Thread(() -> {
-            long t0 = android.os.SystemClock.elapsedRealtime();
-            java.util.List<String> now = installedMaps(bar);
-            long ms = android.os.SystemClock.elapsedRealtime() - t0;
-            handler.post(() -> {
-                adapter.setMaps(now);
-                Log.i("app", "map list made again: " + now.size() + " maps (" + ms + " ms, off the main thread)");   // (tools)
-            });
-        }, "map list").start();
-    }
     @Override protected void onStop() { shown = false; Log.removeListener(logListener); handler.removeCallbacks(ticker); super.onStop(); }
 
     private void refresh() {
@@ -747,12 +653,9 @@ public class LauncherActivity extends AppCompatActivity {
             sb.append("RAM: ").append(gb(mi.totalMem));
             // (the mode's name on the RAM line, what it does under it a step smaller: run on after an em dash, the
             // sentence wrapped over three lines and read as one more fact, dev phone 2026-11-08)
-            // (the smaller map only while it is the app's choice, Prefs.mapName: a map the player picked is theirs)
             // (a capital first, as each setting's explanation beside it: in lower case it read as a cut-off line)
             if (lowRam(this)) sb.append(", low-memory mode\n").append(NOTE_START)
-                    .append("Plainer unit shading and map detail")
-                    .append(!Prefs.mapChosen && Installer.BENCH_MAP.equals(Prefs.mapName) ? ", skirmish on a smaller map" : "")
-                    .append("; close other apps before a game")
+                    .append("Plainer unit shading and map detail; close other apps before a game")
                     .append(NOTE_END).append('\n');
             else sb.append('\n').append(NOTE_START).append("A match uses about 5-6 GB, part of it in swap").append(NOTE_END).append('\n');
         }
@@ -873,27 +776,6 @@ public class LauncherActivity extends AppCompatActivity {
 
     private void loadSettingsIntoUi() {
         ((EditText) findViewById(R.id.edWorkers)).setText(String.valueOf(Prefs.workerThreads));
-        android.widget.AutoCompleteTextView mapField = findViewById(R.id.edMap);
-        mapField.setText(Prefs.mapName);
-        // (a tap drops down every map installed, typing narrows them; any other name still goes, and is downloaded)
-        mapsStamp = archiveCacheStamp(new Paths(this).bar);
-        MapAdapter maps = new MapAdapter(this, new java.util.ArrayList<>());
-        loadMapsInBackground(maps, new Paths(this).bar);
-        mapsAdapter = maps;   // (made again in onStart when the engine's archive cache changes: refreshMapList)
-        mapField.setAdapter(maps);
-        // (a few rows to scroll, a third of the screen at most: with the keyboard up the list stood over the field itself,
-        // the name being typed hidden under it, dev phone upright 2026-11-19; now above or below the field)
-        Runnable rows = () -> {
-            android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-            mapField.setDropDownHeight(Math.min(Math.round(240 * dm.density), dm.heightPixels / 3));
-        };
-        rows.run();
-        Runnable all = () -> {
-            rows.run();   // (a turn changes the screen's height)
-            maps.getFilter().filter(null, n -> { if (n > 0 && mapField.isShown()) mapField.showDropDown(); });
-        };
-        mapField.setOnClickListener(v -> all.run());
-        mapField.setOnFocusChangeListener((v, focused) -> { if (focused) all.run(); });
         ((EditText) findViewById(R.id.edMesaUrl)).setText(Prefs.mesaUrl);
         CheckBox alt = findViewById(R.id.cbZink);
         alt.setChecked("zink".equals(Prefs.mesaDriver) || "llvmpipe".equals(Prefs.mesaDriver));
@@ -949,12 +831,6 @@ public class LauncherActivity extends AppCompatActivity {
         } catch (NumberFormatException e) {   // (only this one: giving up here lost the screen's other changes too)
             workers.setText(String.valueOf(Prefs.workerThreads));
             Toast.makeText(this, "Worker threads: a number from 1, kept " + Prefs.workerThreads, Toast.LENGTH_SHORT).show();
-        }
-        String map = ((EditText) findViewById(R.id.edMap)).getText().toString().trim();
-        if (map.isEmpty()) ((EditText) findViewById(R.id.edMap)).setText(Prefs.mapName);   // (no game starts on no map)
-        else {
-            if (!map.equals(Prefs.mapName)) Prefs.mapChosen = true;   // (the player's from now on, also on an 8 GB phone)
-            Prefs.mapName = map;
         }
         // (the field wraps: an Enter typed in it is no part of the address, nor is any space)
         EditText mesaField = findViewById(R.id.edMesaUrl);

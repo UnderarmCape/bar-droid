@@ -40,12 +40,13 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
 - [x] "fully rebuild the launcher menu to look like BAR's main menu ... simple and advanced toggle ... first time
   installer's ... installs automoatically the game ... ask the input method ... simple scrfeenshot guides".
   Laptop: launcher-pictures (every page on seven screen shapes, looked at), status-text-test.
+- [x] "Remove the play vs Ai button on the launcher. Just use play": the button gone, and the map setting that was only
+  its own; BAR's lobby has Skirmish. `--es start skirmish` stays for the phone tests, on `Prefs.mapName`.
 - [ ] NONE OF IT HAS RUN ON A PHONE: both were out of reach that day. First thing when the dev phone is back, before any
   release: a smoke train; a fresh-install run through the new launcher (the download starts by itself, the bar, BAR
-  opens at the end, also with another app in front); a mouse and a keyboard through Android's uinput (a
-  `mouse-phone-test.ps1`, as tools/pad-test makes its pad): a start with the mouse, the change to it in a touch game and
-  back by three taps, 2 minutes of keys and movement with no app widget back, "only" from the launcher and from
-  BAR's Settings; no finger gesture lost after it.
+  opens at the end, also with another app in front); `tools/mouse-phone-test.ps1` (written, in the smoke set, not run
+  yet: its first run checks the test too) and its pictures looked at against BAR on a PC; "only" switched by a tap in
+  the launcher and in BAR's Settings, Control tab.
 
 - [ ] publish-check FAILs on pictures since the user guide (2026-11-24: `docs/guide/img`, screenshots of BAR) and now
   the launcher's (`res/drawable*/launcher_*`, `guide_*`: BAR's menu art, NOTICE.md). Kailil's to say before anything goes

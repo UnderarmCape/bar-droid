@@ -48,11 +48,8 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
                 <Button style="@style/LauncherButton.Play" android:id="@+id/btnLobby" android:text="@string/btn_lobby" />
-                <LinearLayout style="@style/LauncherMenuRow" android:id="@+id/menuRow1">
-                    <Button style="@style/LauncherButton.Menu" android:id="@+id/btnPlay" android:text="@string/btn_play" />
+                <LinearLayout style="@style/LauncherMenuRow" android:id="@+id/menuRow">
                     <Button style="@style/LauncherButton.Menu" android:id="@+id/btnControls" android:text="@string/page_controls" />
-                </LinearLayout>
-                <LinearLayout style="@style/LauncherMenuRow" android:id="@+id/menuRow2">
                     <Button style="@style/LauncherButton.Menu" android:id="@+id/btnGuide" android:text="@string/page_guide" />
                     <Button style="@style/LauncherButton.Menu" android:id="@+id/btnSettings" android:text="@string/page_settings" />
                 </LinearLayout>
@@ -205,10 +202,6 @@
                         <TextView style="@style/LauncherSection" android:text="@string/settings_game" />
                         <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAudio" android:text="@string/cb_audio" />
                         <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAutoLobby" android:text="@string/cb_auto_lobby" />
-                        <TextView style="@style/LauncherFieldLabel" android:labelFor="@+id/edMap" android:text="@string/lbl_map" />
-                        <!-- (a text field that drops down the maps installed: LauncherActivity.installedMaps; Done on the keyboard: its Next took
-                             the focus to a setting below, the keyboard up) -->
-                        <AutoCompleteTextView style="@style/LauncherField" android:id="@+id/edMap" android:inputType="text" android:imeOptions="actionDone" android:completionThreshold="1" android:drawableEnd="@drawable/ic_dropdown" />
                         <LinearLayout android:id="@+id/advGame" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
                             <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAutoUpdate" android:text="@string/cb_auto_update" />
                             <CheckBox style="@style/LauncherCheck" android:id="@+id/cbPhoneEngine" android:text="@string/cb_phone_engine" />

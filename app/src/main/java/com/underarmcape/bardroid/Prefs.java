@@ -39,10 +39,10 @@ public final class Prefs {
     public static String gameTag = "byar:test";
     public static String lobbyTag = "byar-chobby:test";
     /**
-     * The skirmish map. An 8 GB phone (LauncherActivity.lowRam) gets the benchmark's smaller map until the player picks
-     * one: in the low-memory mode 3 of 3 skirmishes on Starwatcher (75 MB) played through against 2 of 3 on Supreme
+     * The map a first install brings, and the one "start skirmish" (the phone tests) plays; players pick theirs in BAR's
+     * lobby. An 8 GB phone (LauncherActivity.lowRam) gets the benchmark's smaller map: in the low-memory mode 3 of 3 skirmishes on Starwatcher (75 MB) played through against 2 of 3 on Supreme
      * Isthmus (144 MB), the engine ~0.6 GB smaller (2026-10-30, docs/HISTORY.md "Fitting BAR into an 8 GB phone").
-     * mapChosen: the player changed it in the launcher (the saved name is then theirs, whatever it is).
+     * mapChosen: picked by hand (the launcher's map field, until 2027-01-01; a test's), the saved name holds.
      */
     public static final String DEFAULT_MAP = "Supreme Isthmus v2.1";
     public static String mapName = DEFAULT_MAP;

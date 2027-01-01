@@ -96,7 +96,7 @@ Windows install (`BAR_DATA`, default the BAR launcher's folder in Local AppData)
 Kailil's phone: Galaxy Z Fold7 (Snapdragon 8 Elite / Adreno 830, so the Freedreno/Turnip path). adb: USB, or Wi-Fi
 `adb connect <phone address>:5555` after `adb tcpip 5555` (until the phone reboots; the phone must be on the laptop's
 Wi-Fi network). Samsung's Auto Blocker can block adb installs.
-In the app: **Install / Update** (Debian + engine + BAR content, ~4 GB, ~10 min) → the lobby or **Play vs AI**.
+The app installs by itself (Debian + engine + BAR content, ~4 GB, ~10 min), then opens BAR's lobby (**Skirmish**: against the AI).
 Native helper binaries: `tools/fetch-prebuilts.py <abi>` (proot, busybox, ANGLE), `tools/build-proot.py <abi>`,
 `tools/build-virgl.py <abi>` (virgl server) and `tools/build-pace.py` (the pace library); they run with the
 toolchain's Python inside `scripts\env.bat`. Their output is committed under `app/src/main/jniLibs/<abi>/` and

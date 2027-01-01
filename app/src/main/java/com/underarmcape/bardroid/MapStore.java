@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
  * <p>/data is mounted noatime, so a map's last use is the app's own record ({@link #USED}): the engine names each map
  * archive it checks as a game loads ("[CAS::GASCB] Archive file="...sd7""), GameService passes those lines here; a map
  * never seen in one counts from its download (its file's time). Pruned before an engine starts (GameService), never
- * under a running one; a pruned map downloads again when a game needs it (BAR's lobby, the launcher's Play vs AI).
+ * under a running one; a pruned map downloads again when a game needs it (BAR's lobby).
  */
 final class MapStore {
     /** The record of last uses: map archive file name = epoch milliseconds (in the write dir). */
@@ -64,7 +64,7 @@ final class MapStore {
 
     /**
      * Deletes maps, the one played longest ago first, until they take at most capBytes (0: no limit). Never the one
-     * played last, nor the archive keepName names (the launcher's Play vs AI map, by BAR's file naming: lower case,
+     * played last, nor the archive keepName names (Prefs.mapName, a first install's map, by BAR's file naming: lower case,
      * spaces as underscores). Each map's ".md5.gz" beside it goes with it. Returns a line for each map removed.
      */
     static synchronized List<String> prune(File bar, long capBytes, String keepName) {

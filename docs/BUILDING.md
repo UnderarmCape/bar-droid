@@ -14,8 +14,8 @@ Everything goes into one folder: no global installs, nothing in the registry, Ap
 2. `Build APK.bat phone` builds the phone app (arm64) into `apk\bar-droid-phone-debug.apk`; `Build APK.bat` alone
    builds the x86_64 app for the Android emulator.
 3. `Install on Phone.bat` installs it on the phone connected over adb (USB debugging, or `Pair Phone.bat` for
-   wireless debugging), then open the app: it downloads BAR by itself (about 4 GB from BAR's servers), then the lobby or
-   **Play vs AI**.
+   wireless debugging), then open the app: it downloads BAR by itself (about 4 GB from BAR's servers), then BAR's
+   lobby opens (**Skirmish**: against the AI).
 
 The toolchain folder is `toolchain\` inside the checkout, a `toolchain` folder beside it if one is installed there,
 or wherever `BARDROID_TOOLCHAIN` points (`scripts\env.bat`). APKs land in `apk\` beside it (`BARDROID_OUT`

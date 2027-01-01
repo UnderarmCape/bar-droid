@@ -49,7 +49,7 @@ echo  Installing BAR Droid...
 adb install -r -g "%APK%" || goto :end
 adb shell am start -n com.underarmcape.bardroid/.LauncherActivity >nul
 echo.
-echo  BAR Droid is open in the emulator window. First time: tap INSTALL / UPDATE (downloads ~4 GB), then PLAY VS AI.
+echo  BAR Droid is open in the emulator window. First time: BAR downloads by itself (~4 GB), then opens.
 echo  Logs: "Get Logs.bat". Closing the emulator window shuts it down.
 :end
 if not defined BARDROID_NOPAUSE pause

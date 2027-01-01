@@ -35,7 +35,7 @@ direction ([docs/WORKLOG.md](docs/WORKLOG.md)). Help is wanted most with engine-
 1. Check the phone: Snapdragon 8 Gen 2 or newer (Adreno 7xx/8xx), 12 GB of RAM (8 GB in a low-memory mode), about 6 GB free.
 2. Download `bar-droid-phone-<version>.apk` from [Releases](../../releases) and open it (allow installing when Android asks).
 3. Open **Beyond All Reason**: it downloads BAR by itself (about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi) and starts it.
-4. Tap **Play vs AI** for a skirmish, or **Lobby** to log in and play online.
+4. In BAR's lobby tap **Skirmish** to play against the AI, or log in to play online.
 5. Drag to pan, pinch to zoom, tap to select, long press to send units. Upright, the touch dock at the bottom has the build grid, the orders and your resources.
 6. Hold three fingers on the screen to move and size panels (the layout editor).
 
@@ -63,7 +63,7 @@ Xclipse or Tensor GPUs cannot run it (no driver path); the app's device check sa
 1. Download `bar-droid-phone-<version>.apk` from the [Releases](../../releases) page and open it on the phone (allow
    installing from your browser or file manager when Android asks).
 2. Open **Beyond All Reason**: BAR downloads by itself, about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi (about 2.7 GB on the phone after), and starts. Meanwhile pick touch, gamepad, or mouse and keyboard.
-3. Then the lobby (log in with your BAR account), or **Play vs AI**. The app updates BAR at every start, like the PC
+3. Then BAR's lobby: **Skirmish** against the AI, or log in with your BAR account to play online. The app updates BAR at every start, like the PC
    launcher; the launcher screen shows the game version the last start played.
 
 ## Touch controls
@@ -269,7 +269,7 @@ seconds to redraw at the new shape). With auto-rotate off, "Play upright" decide
   a game starts, the maps played longest ago are deleted, and they download again when a game needs them. BAR itself
   stays about 2.3 GB across its updates.
 - Joining a running game catches up first (the screen shows how long it has left).
-- With no connection the app starts what is installed: Play vs AI and the lobby's Skirmish work offline, but only on
+- With no connection the app starts what is installed: the lobby's Skirmish works offline, but only on
   maps already on the phone (pick one in the lobby's map list; a map it would download cannot start). A weak signal
   can hold a start for up to ~45 s while BAR's update check waits; the launcher's "Update BAR at every start" off
   skips it. A game in the background keeps its connection, so an online match survives a look at another app.

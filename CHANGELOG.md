@@ -49,7 +49,8 @@ The first version meant for other people's phones: everything since the first bu
   opens in Settings sideways, in its own window upright.
 
 **The launcher**
-- New, as BAR's main menu: its picture, logo, frame and buttons. Play, Play vs AI, Controls, Guide and Settings.
+- New, as BAR's main menu: its picture, logo, frame and buttons. Play (BAR's lobby, where a
+  skirmish against the AI is one tap on Skirmish), Controls, Guide and Settings.
 - A first start installs by itself: BAR downloads under one bar that says how far it is, and starts when it is done (if
   you are in another app then, a notification says it is ready). On mobile data, with too little space or without a
   Snapdragon's GPU it asks first; a download that stopped carries on with Try again.

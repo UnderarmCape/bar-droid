@@ -68,7 +68,6 @@
     <string name="lorie_pref_zoomFollowsCursor_summary">With BAR touch controls off, a display zoomed in by a pinch moves along with the pointer</string>
     <string name="lorie_pref_hideCutout_summary">The game also fills the screen around the camera\'s hole; off, it stops short of that edge (a black strip there)</string>
     <string name="btn_install">Install / Update</string>
-    <string name="btn_play">Play vs AI</string>
     <string name="btn_lobby">Play</string>
     <string name="btn_glcheck">GL check</string>
     <string name="btn_display_prefs">Display</string>
@@ -79,7 +78,6 @@
     <string name="lbl_workers">Worker threads\nThe engine\'s helper threads for the simulation and drawing (BAR\'s WorkerThreadCount)</string>
     <string name="channel_game">Game running</string>
     <string name="channel_game_desc">Shown while a game, the lobby or an update runs: tap to return, Stop ends it</string>
-    <string name="lbl_map">Map for Play vs AI\nTap for the maps on the phone, or type another: it is downloaded</string>
     <string name="lbl_mesa_url">GPU driver download (Mesa for Android)\nThe address of the debian_trixie_arm64 build the container installs</string>
     <string name="cb_zink">Turnip + Zink graphics driver\nOpenGL through Mesa\'s Vulkan driver instead of Freedreno; for comparison</string>
     <string name="cb_llvmpipe">Render on the CPU (llvmpipe) instead of the GPU (virgl)\nSlow, for comparison</string>

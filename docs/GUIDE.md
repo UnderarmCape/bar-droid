@@ -125,7 +125,7 @@ The app was tested on a Galaxy Z Fold7 (Android 17) and a Galaxy S23 Ultra (8 GB
 
 A match uses about 5 to 6 GB of memory. Close other big apps before you play.
 
-**8 GB phones.** The app switches to a low-memory mode by itself. It uses plainer unit shading, leaves out shore foam and ground scorch marks, and sets Play vs AI to a smaller map (Starwatcher) until you pick another one. On a Galaxy S23 Ultra (8 GB), BAR's own benchmark battle runs through every time, at about 12 fps, and so do skirmishes on that map. On a big map about 1 game in 3 is closed by Android for lack of memory. Replays of online 8v8 games play at about 15-20 fps there. Joining online games on an 8 GB phone has not been tested.
+**8 GB phones.** The app switches to a low-memory mode by itself. It uses plainer unit shading and leaves out shore foam and ground scorch marks. Pick a smaller map, such as Starwatcher. On a Galaxy S23 Ultra (8 GB), BAR's own benchmark battle runs through every time, at about 12 fps, and so do skirmishes on that map. On a big map about 1 game in 3 is closed by Android for lack of memory. Replays of online 8v8 games play at about 15-20 fps there. Joining online games on an 8 GB phone has not been tested.
 
 > **Tip:** The launcher's device lines (Settings, Advanced) tell you what the app found: your phone, the GPU and whether it is supported, free storage, RAM and whether the low-memory mode is on.
 
@@ -150,7 +150,7 @@ After the first install, the app icon opens the lobby straight away (the setting
 
 **While a game runs** the app shows one notification with a Stop button. Tap the notification to go back to the game. If you leave the game, it shows in a floating window.
 
-> **Tip:** With no internet connection, the app starts what is already installed. Play vs AI and the lobby's Skirmish work offline, but only on maps already on the phone.
+> **Tip:** With no internet connection, the app starts what is already installed. The lobby's Skirmish works offline, but only on maps already on the phone.
 
 > **Note:** On a weak connection, a start can wait up to about 45 seconds while BAR's update check waits for an answer. Turn off "Update BAR at every start" to skip it. Then only **Install / Update** updates BAR (Settings, Advanced).
 
@@ -167,7 +167,6 @@ The launcher looks like BAR's main menu. Sideways and unfolded, the menu is at t
 | Button | What it does |
 |---|---|
 | Play | Opens BAR's lobby: log in, play online, set up skirmishes, scenarios, replays. While a game runs it is **Return to game** |
-| Play vs AI | Starts a skirmish against the AI at once, on the map set under "Map for Play vs AI" |
 | Controls | How you want to play, and the switch "Mouse and keyboard only" |
 | Guide | The controls in pictures, for touch, the gamepad, and the mouse and keyboard, with links to BAR's own guides |
 | Settings | Simple or Advanced, as in BAR's own settings |
@@ -234,10 +233,7 @@ The lobby's Settings rows stand further apart, with taller sliders, lists and ch
 
 ### Skirmish against the AI
 
-You can start a skirmish two ways:
-
-- On the launcher, tap **Play vs AI**. It starts at once on the map set under "Map for Play vs AI".
-- In the lobby, tap **Skirmish**. BAR's quick skirmish asks a few things, one page each: the game type, the difficulty, your faction and the map (four maps to pick from). Tap **Next** to go on. **Back** and **Advanced** sit at the foot of each page.
+In the lobby, tap **Skirmish**. BAR's quick skirmish asks a few things, one page each: the game type, the difficulty, your faction and the map (four maps to pick from). Tap **Next** to go on. **Back** and **Advanced** sit at the foot of each page.
 
 In BAR's skirmish room you can add AI players with **Add AI**, pick another map with **Change Map** and start with **Start**.
 
@@ -276,7 +272,7 @@ This walk-through uses the upright dock. The other screen shapes have the same b
 
 **Before you start:** to play upright, hold the phone upright. With the phone's auto-rotate on, the game turns with the phone. With auto-rotate off, turn on **Play upright** in the launcher.
 
-1. **Start a game.** On the launcher, tap **Play vs AI**. On Galaxy phones a **Free memory** button shows while BAR loads. It opens Device care, where Memory, Clean now closes other apps. Press Back to return to the loading game.
+1. **Start a game.** In the lobby, tap **Skirmish** and go through its pages. On Galaxy phones a **Free memory** button shows while BAR loads. It opens Device care, where Memory, Clean now closes other apps. Press Back to return to the loading game.
 2. **Find your commander.** The game starts with the camera on your start. Tap **COMMANDER** on the dock, or swipe down with three fingers. The commander is picked and the camera goes to it. The dock now shows its build grid on the left and its orders on the right (picture below).
 3. **Build metal extractors.** Hold a tile in the build grid to see its name. Tap the **Metal Extractor**. With the commander picked, the app queues every free metal spot in the commander's weapon range at once (auto mex). The commander walks to them and builds them.
 4. **Build energy.** Tap the wind half of the small pill at the top of the dock to see the map's wind. BAR's advice is shown there: Solar Collectors are better when the average wind is low. Pick a **Wind Turbine** or a **Solar Collector**. Tap the map where it should go, then tap **PLACE**.
@@ -1337,7 +1333,6 @@ The touch dock changes what the editor shows:
 |---|---|---|---|
 | Sound | Simple | On | The game's sound |
 | Open BAR right away | Simple | On | The app icon opens BAR's lobby straight away. Long-press the app icon, then Launcher, for the launcher |
-| Map for Play vs AI | Simple | Supreme Isthmus v2.1 (Starwatcher 1.0 on 8 GB phones, until you pick one) | The map Play vs AI starts on. Tap for the maps installed, or type any map's name and version as BAR lists it: a map not on the phone is downloaded |
 | Update BAR at every start | Advanced | On | Like BAR's PC launcher: engine, game and lobby update at every start, and go back to the last working version if an update fails to start. Off: only Install / Update updates BAR |
 | Phone engine | Advanced | On | BAR's engine built for phones: the touch and pad controls in every game, the phone Settings, faster skirmishes and replays. Off: BAR's official engine |
 | Map storage | Advanced | 3 GB | 3 GB, 5 GB or No limit. Downloaded maps are kept under this. Before a game starts, the maps played longest ago are deleted; they download again when a game needs them. The line shows how much is used now and in how many maps |
@@ -1458,7 +1453,7 @@ Yes. The app runs BAR's engine at the version BAR's servers run. Online, the eng
 Only for online play. Skirmishes against the AI, scenarios and replays work without one.
 
 **Does it work offline?**
-Yes, once BAR is installed. Play vs AI and the lobby's Skirmish work offline on maps already on the phone.
+Yes, once BAR is installed. The lobby's Skirmish works offline on maps already on the phone.
 
 **Which phones work, and how much space does it need?**
 Snapdragon 8 Gen 2, 8 Gen 3, 8s Gen 3 and 8 Elite phones, 12 GB of RAM (8 GB in a low-memory mode), about 6 GB free. See [What phone you need](#what-phone-you-need).
