@@ -90,6 +90,7 @@ public class LauncherPicturesTest {
         set(GameService.class, "exitNote", null);
         set(LauncherActivity.class, "autoDone", false);
         Prefs.mouseOnly = false;
+        Prefs.holdMouse = true;
         Prefs.firstInput = InputMode.TOUCH;
         Prefs.inputChosen = false;
         Prefs.advancedSettings = false;
@@ -298,6 +299,11 @@ public class LauncherPicturesTest {
         tap(R.id.cbMouseOnly);
         assertEquals("the switch off: what was picked before", InputMode.PAD, Prefs.firstInput);
         assertTrue(!Prefs.mouseOnly && cards.findViewById(R.id.inputPad).isSelected());
+        assertTrue("games hold the mouse unless switched off", ((CheckBox) a.findViewById(R.id.cbHoldMouse)).isChecked());
+        tap(R.id.cbHoldMouse);
+        assertTrue(!Prefs.holdMouse && !a.getSharedPreferences("bardroid", 0).getBoolean("holdMouse", true));
+        tap(R.id.cbHoldMouse);
+        assertTrue(Prefs.holdMouse);
         tap(R.id.btnToGuide);
         assertTrue(seen(R.id.pageGuide) && ((RadioButton) a.findViewById(R.id.rbGuidePad)).isChecked());
     }

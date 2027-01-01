@@ -35,7 +35,7 @@ $Smoke = @(
   @("camctl-phone-test", @(), 2), @("touch-phone-test", @(), 2), @("bridge-phone-test", @(), 1.5),
   @("pregame-phone-test", @(), 2), @("remake-check", @(), 1), @("container-libs-phone-test", @(), 0.2),
   @("info-phone-test", @(), 2), @("info-phone-test", @("-Unfolded"), 2), @("info-phone-test", @("-Sideways"), 2),
-  @("snap-phone-test", @(), 2), @("mouse-phone-test", @(), 8))
+  @("snap-phone-test", @(), 2), @("mouse-phone-test", @(), 8), @("mouse-feel-test", @(), 1))
 # (mouse-phone-test: the mouse and keyboard uninterrupted, Kailil's top ask of 2027-01-01)
 # (snap-phone-test: the long press's forgiving aim, every order by touch goes through it, 2026-11-24)
 # (info-phone-test, both shapes: the unit info panel in the dock's place, 2026-11-24; it sits over the map, so its

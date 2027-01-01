@@ -1,0 +1,13 @@
+diff --git a/lorie/src/main/cpp/lorie/cmdentrypoint.cpp b/lorie/src/main/cpp/lorie/cmdentrypoint.cpp
+index aaffa1c..b031bc8 100644
+--- a/lorie/src/main/cpp/lorie/cmdentrypoint.cpp
++++ b/lorie/src/main/cpp/lorie/cmdentrypoint.cpp
+@@ -353,6 +353,8 @@ void handleLorieEvents(int fd, __unused int ready, __unused void *ignored) {
+                 switch(e.mouse.detail) {
+                     case 0: // BUTTON_UNDEFINED
+                         flags = (e.mouse.relative) ? POINTER_RELATIVE | POINTER_ACCELERATE : POINTER_ABSOLUTE | POINTER_SCREEN | POINTER_NORAW;
++                        if (e.mouse.relative && e.mouse.down)   // BAR Droid: a held mouse, its speed already Android's (MouseHold)
++                            flags = POINTER_RELATIVE;
+                         if (!e.mouse.relative) {
+                             e.mouse.x = max(0, min(e.mouse.x, pScreenPtr->width));
+                             e.mouse.y = max(0, min(e.mouse.y, pScreenPtr->height));

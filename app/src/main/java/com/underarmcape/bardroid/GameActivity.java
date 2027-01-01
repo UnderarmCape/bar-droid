@@ -27,6 +27,7 @@ import com.termux.x11.input.TouchInputHandler;
 public class GameActivity extends MainActivity {
     private ControllerBridge pad;
     private RtsTouch touch;
+    private MouseHold hold;
 
     /**
      * The X screen's size (Kailil, 2026-10-28: "900p folded, and unfolded 1080p"): Termux:X11's "scaled" display at 100%
@@ -78,6 +79,7 @@ public class GameActivity extends MainActivity {
         pad = new ControllerBridge(this, touch::padLine);
         pad.setMouse(lobbyMouse);
         pad.setQuiet(InputMode.NOW.mouse());
+        hold = new MouseHold(this, touch, pad);
         touch.setOnMode(this::controlsChanged);
         pad.start();   // for as long as the screen exists
         getSystemService(android.hardware.input.InputManager.class).registerInputDeviceListener(devices, null);
@@ -96,8 +98,14 @@ public class GameActivity extends MainActivity {
                 if (tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER) touch.penUsed();
                 else touch.mouseUsed();   // a mouse or touchpad (or a finger with the finger gestures off)
             }
-            return termux.handleTouchEvent(lorieParent, lorieView, e);
+            hold.free(e);
+            boolean done = termux.handleTouchEvent(lorieParent, lorieView, e);
+            if (e.getAction() == MotionEvent.ACTION_UP) hold.check();   // (Termux:X11 lets a held mouse go at a pen's up)
+            return done;
         });
+        View.OnCapturedPointerListener held = (v, e) -> hold.event(e);   // (a held mouse's events: the focused view gets them)
+        lorieView.setOnCapturedPointerListener(held);
+        lorieParent.setOnCapturedPointerListener(held);
         // Same as Termux:X11's callback, plus: the game window follows the X screen (fold / unfold).
         lorieView.setCallback((w, h, transform) -> {
             termux.handleInputTransformChanged(w, h, transform);
@@ -273,6 +281,16 @@ public class GameActivity extends MainActivity {
     @Override public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (!hasFocus && pad != null) pad.release();
+        if (hasFocus && hold != null) hold.check();
+    }
+    @Override public void onPointerCaptureChanged(boolean hasCapture) {
+        super.onPointerCaptureChanged(hasCapture);
+        if (hold != null) hold.changed(hasCapture);
+    }
+    /** Termux:X11 lets a held mouse go at every Escape, which is a key of BAR's here: kept while the game should have it. */
+    @Override public void setCapturingEnabled(boolean enabled) {
+        if (!enabled && hold != null && hold.wanted()) return;
+        super.setCapturingEnabled(enabled);
     }
     @Override protected void onDestroy() {
         if (pad != null) {   // (null: a screen that closed itself in onCreate, no game behind it)
@@ -342,6 +360,7 @@ public class GameActivity extends MainActivity {
     private void controlsChanged() {
         boolean mouse = InputMode.NOW.mouse();
         pad.setQuiet(mouse);
+        hold.check();
         if (mouse && touch.gameWidgetRunning())
             android.widget.Toast.makeText(this, R.string.mouse_mode_on, android.widget.Toast.LENGTH_SHORT).show();
     }
@@ -480,6 +499,7 @@ public class GameActivity extends MainActivity {
             if (touch != null) {
                 touch.controlsCheck();
                 checkWide();
+                hold.check();
                 touch.updateGestureExclusion();
                 touch.gridCheck();   // (a GRID whose building went another way: let go)
             }
@@ -950,6 +970,7 @@ public class GameActivity extends MainActivity {
             int a = ev.getActionMasked();
             if (a == MotionEvent.ACTION_SCROLL || a == MotionEvent.ACTION_BUTTON_PRESS) touch.mouseUsed();
             else touch.mouseMoved(ev.getX(), ev.getY());
+            hold.free(ev);
             if (pad != null) pad.otherInput();
         }
         return super.dispatchGenericMotionEvent(ev);
@@ -966,7 +987,7 @@ public class GameActivity extends MainActivity {
         if (KeyboardShortcuts.isAndroidKey(e.getKeyCode())) return false;
         if (touch != null && e.getAction() == KeyEvent.ACTION_DOWN && fromKeyboard(e)) touch.keyUsed();
         // the system Back: Escape in dispatchKeyEvent, after the soft keyboard (if shown) has closed on it
-        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK && !e.isFromSource(InputDevice.SOURCE_MOUSE)) return false;
+        if (e.getKeyCode() == KeyEvent.KEYCODE_BACK && !fromMouse(e)) return false;
         e = uncancelled(e);
         boolean sent = super.handleKey(e);
         if (sent && e.getAction() == KeyEvent.ACTION_UP) {
@@ -994,6 +1015,11 @@ public class GameActivity extends MainActivity {
         }
     }
 
+    /** A mouse's back button, free or held (MouseHold). */
+    private static boolean fromMouse(KeyEvent e) {
+        return e.isFromSource(InputDevice.SOURCE_MOUSE) || e.isFromSource(InputDevice.SOURCE_MOUSE_RELATIVE);
+    }
+
     private boolean backClicked;   // this Back's press clicked BAR's quit button: no Escape for its release either
 
     @Override
@@ -1002,7 +1028,7 @@ public class GameActivity extends MainActivity {
         if (KeyboardShortcuts.isAndroidKey(event.getKeyCode())) return false;   // the window's and the system's handling
         // The system Back button/gesture (not a keyboard's or a mouse's back key): with the touch dock contextual (the dock
         // to its home grid, then BAR's quit button: RtsTouch.back), and Escape as before unless that clicked the button.
-        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && !event.isFromSource(InputDevice.SOURCE_MOUSE)
+        if (event.getKeyCode() == KeyEvent.KEYCODE_BACK && !fromMouse(event)
                 && getLorieView().connected()) {
             if (event.getAction() == KeyEvent.ACTION_DOWN && event.getRepeatCount() == 0) {
                 backClicked = touch != null && touch.back();

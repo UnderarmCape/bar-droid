@@ -136,6 +136,15 @@ public class LauncherActivity extends AppCompatActivity {
         ((CheckBox) findViewById(R.id.cbMouseOnly)).setOnCheckedChangeListener((v, on) -> {
             if (on != Prefs.mouseOnly) choose(on ? InputMode.MOUSE : Prefs.firstInput);
         });
+        CheckBox hold = findViewById(R.id.cbHoldMouse);
+        hold.setVisibility(MouseHold.possible() ? View.VISIBLE : View.GONE);
+        hold.setChecked(Prefs.holdMouse);
+        hold.setOnCheckedChangeListener((v, on) -> {   // (a running game follows within half a second)
+            if (on == Prefs.holdMouse) return;
+            Prefs.holdMouse = on;
+            Prefs.save(this);
+            Log.i("app", "hold the mouse in games: " + (on ? "on" : "off"));
+        });
         loadSettingsIntoUi();
         saveAsChanged(findViewById(R.id.pageSettings));
         ((android.widget.RadioGroup) findViewById(R.id.rgLevel)).setOnCheckedChangeListener((g, id) -> {

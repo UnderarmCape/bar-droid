@@ -5,6 +5,9 @@
 #   2. the mouse moved: BAR's own interface, once, the game sideways; then -Seconds of keys, modifiers, moves, clicks and
 #      the wheel, a palm's single touches between them: no change of interface in all that time;
 #   3. three quick taps: the app's interface back; the mouse again: BAR's;
+#      Before that the held mouse (MouseHold): the game takes it, keeps it after Escape, a click with the pointer pushed
+#      against the top edge stays the game's (Android's shade opened there on 2027-01-01), and it is let go under
+#      Android's shade and taken again after it; three taps let it go;
 #   4. "Mouse and keyboard only" as BAR's Settings write it: on, five taps change nothing; off;
 #   5. a skirmish started with the mouse connected: BAR's own interface from its first frame, and no Lua error.
 # Pictures: build\mouse-<n>-*.png, to look at. What it changes (the launcher's settings, BAR's widget list, the engine's
@@ -117,6 +120,12 @@ try {
   $c | ForEach-Object { "[mousetest] ($($_ -replace '^(\[[^\]]*\])+ ?', ''))" }
   Start-Sleep 3
   Shot "2-mouse"
+  Move-Mouse 1 0 16; Move-Mouse -1 0 16   # (slowly: the app learns the pointer's speed, MouseSpeed.free)
+  $ok = Wait-For { @(AppLog 'the mouse: held by the game').Count -ge 1 } 10
+  Say $ok "the game holds the mouse"
+  @(AppLog 'the mouse: held by the game') | Select-Object -Last 1 | ForEach-Object { "[mousetest] ($($_ -replace '^.*the mouse: ', ''))" }
+  Key 1; Start-Sleep 1; Key 1; Start-Sleep 1
+  Say (@(AppLog "the mouse: Android's pointer again").Count -eq 0) "Escape leaves it held"
 
   $keys = 16, 17, 18, 19, 30, 31, 32, 33, 34, 44, 45, 46, 47, 2, 3, 4   # Q W E R, A S D F G, Z X C V, 1 2 3
   $rnd = New-Object Random 7
@@ -140,26 +149,32 @@ try {
   Say ($f -match 'bardroid') "nothing of Android's over the game after it" $f
   Shot "3-after-keys"
 
-  # 2b. the top edge, where BAR scrolls and has its buttons: Android shows its status bar over a full-screen app when a
-  # mouse rests there half a second, and a click then opens the notification shade (2027-01-01, a minute into the first
-  # whole run). Said, not judged: holding the mouse (pointer capture) would end it and is Kailil's to decide, who had it
-  # taken out on 2026-10-27
+  # 2b. the top edge, where BAR scrolls and has its buttons: with a free pointer Android shows its status bar over the
+  # game once it rests there half a second, and a click then opens the notification shade (2027-01-01, before MouseHold)
   Move-Mouse 0 -60 40
   Start-Sleep -Milliseconds 1200
   Click 272
   Start-Sleep 1
   $f = Focus
-  "[mousetest] note: a click with the mouse resting at the top edge: $(if ($f -match 'bardroid') { 'the game has it' } else { "Android's: $f" })"
+  Say ($f -match 'bardroid') "a click with the mouse pushed against the top edge is the game's" $f
   Shot "3b-top-edge"
+  Move-Mouse 0 30 20
+  # Android's shade over the game and away again: the mouse let go, then held
+  $let = @(AppLog "the mouse: Android's pointer again").Count; $held = @(AppLog 'the mouse: held by the game').Count
+  & $adb shell cmd statusbar expand-notifications
+  $ok = Wait-For { @(AppLog "the mouse: Android's pointer again").Count -gt $let } 8
   & $adb shell cmd statusbar collapse
   Start-Sleep 1
-  Move-Mouse 0 30 20
+  Move-Mouse 2 0 16; Move-Mouse -2 0 16
+  Say ($ok -and (Wait-For { @(AppLog 'the mouse: held by the game').Count -gt $held } 10)) "let go under Android's shade, held again after it" "let go: $ok"
+  $let = @(AppLog "the mouse: Android's pointer again").Count
 
   # 3. back to touch, and to the mouse
   Start-Sleep 2
   Tap 3
   $ok = Wait-For { @(Changes).Count -ge 2 } 20
   Say ($ok -and @(Changes)[-1] -match "touch and gamepad, the app's interface") "three quick taps: the app's interface" "$(@(Changes)[-1])"
+  Say (Wait-For { @(AppLog "the mouse: Android's pointer again").Count -gt $let } 5) "three quick taps let the mouse go"
   Start-Sleep 3
   Shot "4-touch-again"
   Move-Mouse 12 6

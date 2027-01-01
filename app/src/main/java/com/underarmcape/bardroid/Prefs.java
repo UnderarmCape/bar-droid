@@ -65,6 +65,8 @@ public final class Prefs {
      * (bardroid_mode.lua, RtsTouch.controlsCheck).
      */
     public static boolean mouseOnly = false;
+    /** A game holds the mouse, as on a PC (MouseHold; Android 14 and newer): Android's bars stay away from it. */
+    public static boolean holdMouse = true;
     /** What the player said they play with, InputMode.TOUCH or PAD: a game starts with it when no mouse is connected (PAD: with one connected). */
     public static String firstInput = InputMode.TOUCH;
     /** The player picked it in the launcher (not picked: a gamepad connected at the first start is taken for it). */
@@ -224,6 +226,7 @@ public final class Prefs {
         verboseX = s.getBoolean("verboseX", verboseX);
         audio = s.getBoolean("audio", audio);
         mouseOnly = s.getBoolean("mouseOnly", mouseOnly);
+        holdMouse = s.getBoolean("holdMouse", holdMouse);
         firstInput = InputMode.PAD.equals(s.getString("firstInput", firstInput)) ? InputMode.PAD : InputMode.TOUCH;
         inputChosen = s.getBoolean("inputChosen", inputChosen);
         advancedSettings = s.getBoolean("advancedSettings", advancedSettings);
@@ -271,6 +274,7 @@ public final class Prefs {
                 .putBoolean("verboseX", verboseX)
                 .putBoolean("audio", audio)
                 .putBoolean("mouseOnly", mouseOnly)
+                .putBoolean("holdMouse", holdMouse)
                 .putString("firstInput", firstInput)
                 .putBoolean("inputChosen", inputChosen)
                 .putBoolean("advancedSettings", advancedSettings)

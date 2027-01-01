@@ -55,10 +55,16 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
   - [x] mouse-phone-test: its first run ended at `Move` (PowerShell's alias for Move-Item) and said ALL PASS; a run that
     stops early fails now, one log line is read as a list, and taps are refused while Android's shade lies over the game
     (Assert-GameInFront, every phone test).
-  - [ ] **The top edge, Kailil's to decide:** with a mouse resting at the very top Android shows its status bar over the
-    game, and a click there opens the notification shade (13:41:35 in the test). BAR scrolls at that edge and has its
-    buttons there. Holding the mouse (Android's pointer capture) would end it; he had that taken out on 2026-10-27,
-    content with the mouse as it is, and it can change how the mouse feels. The test says what happens.
+  - [ ] **The top edge:** with a mouse resting at the very top Android shows its status bar over the game, and a click
+    there opens the notification shade (13:41:35 in the test); BAR scrolls at that edge and has its buttons there.
+    Kailil agreed to try holding the mouse in games (2027-01-01): MouseHold (Android's pointer capture, Android 14 and
+    newer), on by default, off under the launcher's Controls. A held mouse gives an app raw counts, and Termux:X11's own
+    way puts the X server's acceleration on them; MouseSpeed works out Android's speed instead and learns from the free
+    pointer whether this Android multiplies by the display's density (x 1.406 on the dev phone; a switch no app can
+    read, in Android since late 16). tools/mouse-feel-test.ps1 on the dev phone, Android 17: within 0.5 % of Android's
+    pointer from slow to fast, a flick, 125 and 250 reports a second, the wheel; also at pointer speed 4 and -5 (the
+    shortest fast movement by its average). Not measured: the Fold7, Android 14 to 16 (from Android's source). To be seen
+    in a game: mouse-phone-test; how it feels: Kailil on the Fold7.
 
 - [ ] publish-check FAILs on pictures since the user guide (2026-11-24: `docs/guide/img`, screenshots of BAR) and now
   the launcher's (`res/drawable*/launcher_*`, `guide_*`: BAR's menu art, NOTICE.md). Kailil's to say before anything goes

@@ -167,7 +167,7 @@ The launcher looks like BAR's main menu. Sideways and unfolded, the menu is at t
 | Button | What it does |
 |---|---|
 | Play | Opens BAR's lobby: log in, play online, set up skirmishes, scenarios, replays. While a game runs it is **Return to game** |
-| Controls | How you want to play, and the switch "Mouse and keyboard only" |
+| Controls | How you want to play, and the switches "Mouse and keyboard only" and "Games hold the mouse" |
 | Guide | The controls in pictures, for touch, the gamepad, and the mouse and keyboard, with links to BAR's own guides |
 | Settings | Simple or Advanced, as in BAR's own settings |
 
@@ -1115,6 +1115,8 @@ With a Bluetooth or USB-C mouse and keyboard (or a USB-C dock), BAR looks and pl
 - The app's graphics settings for phones stay as they are, for the frame rate: no bloom, shadows or other heavy effects until you turn them on in BAR's settings.
 
 **Mouse and keyboard only** turns the touch and gamepad controls off for good. It is in the launcher under **Controls**, and in a game in BAR's **Settings**, tab **Control**. While it is on and no mouse is connected, a finger is a plain left click, so you can always reach the switch.
+
+**Games hold the mouse** (in the launcher under **Controls**, on by default, Android 14 and newer): while you play with the mouse, the pointer belongs to the game, as on a PC, and Android's status bar and notifications do not open when it reaches the top of the screen. It moves as far as Android's own pointer, at the speed set in Android. In the lobby, in a split screen or a floating window, and with a touchpad, the pointer stays Android's. To leave a game, use the phone's swipes, or quit in BAR's menu. Turn it off if the mouse feels different.
 
 - While BAR is in front, Android's, One UI's and DeX's own keyboard shortcuts go to the game instead: Alt+Tab, the Windows key, Ctrl+Space and the keyboard's language switch. The launcher setting "Keyboard shortcuts go to the game" (on by default) does this.
 - Android keeps the Home, Recents, power, volume, brightness and media keys, and the swipe gestures (in the game they take a second swipe).

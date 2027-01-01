@@ -173,6 +173,7 @@
                         <TextView style="@style/LauncherNote" android:id="@+id/controlInputNote" />
                         <!-- The hard switch (Kailil, 2027-01-01), as in BAR's settings, Control: bardroid_mode.lua, RtsTouch.controlsCheck -->
                         <CheckBox style="@style/LauncherCheck" android:id="@+id/cbMouseOnly" android:layout_marginTop="10dp" android:text="@string/cb_mouse_only" />
+                        <CheckBox style="@style/LauncherCheck" android:id="@+id/cbHoldMouse" android:layout_marginTop="6dp" android:text="@string/cb_hold_mouse" />
                         <Button style="@style/LauncherButton.Wide" android:id="@+id/btnToGuide" android:text="@string/btn_to_guide" />
                     </LinearLayout>
                 </ScrollView>
