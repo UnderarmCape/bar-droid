@@ -203,10 +203,10 @@ try {
   $ok = Wait-For { @(Changes).Count -ge 2 } 20
   Say ($ok -and @(Changes)[-1] -match "touch and gamepad, the app's interface") "three quick taps: the app's interface" "$(@(Changes)[-1])"
   Say (Wait-For { @(AppLog "the mouse: Android's pointer again").Count -gt $let } 5) "three quick taps let the mouse go"
-  $t0 = Get-Date
-  $ok = Wait-For { (Interface) -eq $sizes } 6
-  Say $ok "the interface as large as before the mouse" "now $(Interface), before $sizes"
-  if ($ok) { "[mousetest] (the same $([int]((Get-Date) - $t0).TotalSeconds) s after the change: $sizes)" }
+  # (the minimap waits open for 7 s first, as at a game's start: bardroid_minimap.lua)
+  $ok = Wait-For { ((Interface) -replace ' minimap.*') -eq ($sizes -replace ' minimap.*') } 4
+  Say $ok "the interface as large as before the mouse, at once" "now $(Interface), before $sizes"
+  Say (Wait-For { (Interface) -eq $sizes } 12) "the minimap small again" "now $(Interface), before $sizes"
   Shot "4-touch-again"
   Move-Mouse 12 6
   $ok = Wait-For { @(Changes).Count -ge 3 } 20

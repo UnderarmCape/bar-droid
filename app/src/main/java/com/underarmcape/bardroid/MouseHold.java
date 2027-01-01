@@ -50,13 +50,14 @@ final class MouseHold {
         if (!possible() || !e.isFromSource(InputDevice.SOURCE_MOUSE)) return;
         InputDevice d = e.getDevice();
         boolean real = e.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE && d != null && !d.supportsSource(InputDevice.SOURCE_TOUCHPAD);
-        if (real && !mouse) speed.read(activity.getContentResolver());
-        mouse = real;
-        if (real) {
+        if (real && !mouse) {
+            speed.read(activity.getContentResolver());
             display();
-            boolean was = speed.learned();
+        }
+        mouse = real;
+        if (real && !speed.learned()) {
             speed.free(e);
-            if (speed.learned() && !was) {
+            if (speed.learned() && !display()) {   // (the phone folded meanwhile: what was seen is the other screen's)
                 Prefs.mouseScale(activity, display, speed.scale());
                 Log.i("input", "the mouse's speed on a display of " + display + ": " + speed.learnedText());
             }
@@ -64,17 +65,18 @@ final class MouseHold {
         pressed = e.getButtonState() != 0;
     }
 
-    /** The speed is the display's: what was learned on this one, else it is learned now (a Fold folded, a monitor). */
-    private void display() {
+    /** The speed is the display's: what was learned on this one, else it is learned now (a Fold folded, a monitor); true: another one. */
+    private boolean display() {
         Display d = activity.getWindowManager().getDefaultDisplay();
         Display.Mode m = d.getMode();
         String now = Math.min(m.getPhysicalWidth(), m.getPhysicalHeight()) + "x" + Math.max(m.getPhysicalWidth(), m.getPhysicalHeight());
         if (d.getDisplayId() != Display.DEFAULT_DISPLAY) now += " " + Integer.toHexString(d.getName().hashCode());
-        if (now.equals(display)) return;
+        if (now.equals(display)) return false;
         display = now;
         speed.forget();
         float known = Prefs.mouseScale(activity, now);
         if (known >= 0) speed.know(known);
+        return true;
     }
 
     /** The game should have the mouse now. */

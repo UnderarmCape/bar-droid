@@ -67,6 +67,15 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
     shortest fast movement by its average). Not measured: the Fold7, Android 14 to 16 (from Android's source). In a game
     (mouse-phone-test, 679aaf44, 2027-01-01): held, Escape, the top edge, Android's shade, three taps: PASS. How it
     feels: Kailil on the Fold7.
+  - [x] Found in that test's pictures and log, fixed, each with its check in mouse-phone-test (2027-01-01, seen right on the
+    dev phone at 982a19c0, the middle button's drag and click too; back to touch in 2 s, not 4 and more):
+    - From the second game with the mouse on no edge scrolling, a slow double click, no camera lock: the engine drops a
+      setting that has its own default from springsettings.cfg, the app fills it with the phone's. bardroid_mode.lua
+      keeps each side's settings under the app's own names, launch-bar.sh reads only those (launch-bar-test).
+    - The app's fps line stood in BAR's messages under the resource bars once a minute: its lines carry "->" with the
+      mouse, which BAR's chat passes over.
+    - Back to touch the interface came for the sideways screen first, twice as large, its top bar over the minimap, and
+      changed again seconds later: it waits for the screen's turn now ("turn" in the touch log, 2 s at most).
 
 - [ ] publish-check FAILs on pictures since the user guide (2026-11-24: `docs/guide/img`, screenshots of BAR) and now
   the launcher's (`res/drawable*/launcher_*`, `guide_*`: BAR's menu art, NOTICE.md). Kailil's to say before anything goes
