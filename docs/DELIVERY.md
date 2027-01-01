@@ -61,10 +61,12 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
     newer), on by default, off under the launcher's Controls. A held mouse gives an app raw counts, and Termux:X11's own
     way puts the X server's acceleration on them; MouseSpeed works out Android's speed instead and learns from the free
     pointer whether this Android multiplies by the display's density (x 1.406 on the dev phone; a switch no app can
-    read, in Android since late 16). tools/mouse-feel-test.ps1 on the dev phone, Android 17: within 0.5 % of Android's
+    read, in Android since late 16). The mouse stays free until that is learned (a few slow moves, once for each display:
+    a Fold's two screens, a monitor), then it is remembered until Android is updated. tools/mouse-feel-test.ps1 on the dev phone, Android 17: within 0.5 % of Android's
     pointer from slow to fast, a flick, 125 and 250 reports a second, the wheel; also at pointer speed 4 and -5 (the
-    shortest fast movement by its average). Not measured: the Fold7, Android 14 to 16 (from Android's source). To be seen
-    in a game: mouse-phone-test; how it feels: Kailil on the Fold7.
+    shortest fast movement by its average). Not measured: the Fold7, Android 14 to 16 (from Android's source). In a game
+    (mouse-phone-test, 679aaf44, 2027-01-01): held, Escape, the top edge, Android's shade, three taps: PASS. How it
+    feels: Kailil on the Fold7.
 
 - [ ] publish-check FAILs on pictures since the user guide (2026-11-24: `docs/guide/img`, screenshots of BAR) and now
   the launcher's (`res/drawable*/launcher_*`, `guide_*`: BAR's menu art, NOTICE.md). Kailil's to say before anything goes

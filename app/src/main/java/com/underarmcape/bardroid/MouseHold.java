@@ -3,7 +3,7 @@ package com.underarmcape.bardroid;
 import android.graphics.Rect;
 import android.graphics.RectF;
 import android.os.Build;
-import android.os.SystemClock;
+import android.view.Display;
 import android.view.InputDevice;
 import android.view.MotionEvent;
 import android.view.View;
@@ -29,14 +29,12 @@ final class MouseHold {
     private static final int[][] BUTTONS = {{MotionEvent.BUTTON_PRIMARY, InputStub.BUTTON_LEFT},
             {MotionEvent.BUTTON_TERTIARY, InputStub.BUTTON_MIDDLE}, {MotionEvent.BUTTON_SECONDARY, InputStub.BUTTON_RIGHT}};
 
-    private static final long LEARN_MS = 5000;
-
     private final GameActivity activity;
     private final RtsTouch touch;
     private final ControllerBridge pad;
     private final MouseSpeed speed = new MouseSpeed();
     private boolean mouse;      // the pointer used last is a real mouse's
-    private long mouseFrom;     // ... since when: its speed is learned first, a moment at most
+    private String display = "";   // the display whose mouse speed this is (its real size)
     private boolean pressed;    // ... with a button down: taken once it is up, its release belongs to the free pointer
     private int down;           // the held mouse's buttons that are down in the game
     private float x, y;         // where the held pointer went, for InputMode's "really moved"
@@ -49,16 +47,34 @@ final class MouseHold {
 
     /** An event of Android's free pointer (not a finger's or a pen's). */
     void free(MotionEvent e) {
-        if (!e.isFromSource(InputDevice.SOURCE_MOUSE)) return;
+        if (!possible() || !e.isFromSource(InputDevice.SOURCE_MOUSE)) return;
         InputDevice d = e.getDevice();
         boolean real = e.getToolType(0) == MotionEvent.TOOL_TYPE_MOUSE && d != null && !d.supportsSource(InputDevice.SOURCE_TOUCHPAD);
-        if (real && !mouse) {
-            mouseFrom = SystemClock.uptimeMillis();
-            speed.read(activity.getContentResolver());
-        }
+        if (real && !mouse) speed.read(activity.getContentResolver());
         mouse = real;
-        if (real) speed.free(e);
+        if (real) {
+            display();
+            boolean was = speed.learned();
+            speed.free(e);
+            if (speed.learned() && !was) {
+                Prefs.mouseScale(activity, display, speed.scale());
+                Log.i("input", "the mouse's speed on a display of " + display + ": " + speed.learnedText());
+            }
+        }
         pressed = e.getButtonState() != 0;
+    }
+
+    /** The speed is the display's: what was learned on this one, else it is learned now (a Fold folded, a monitor). */
+    private void display() {
+        Display d = activity.getWindowManager().getDefaultDisplay();
+        Display.Mode m = d.getMode();
+        String now = Math.min(m.getPhysicalWidth(), m.getPhysicalHeight()) + "x" + Math.max(m.getPhysicalWidth(), m.getPhysicalHeight());
+        if (d.getDisplayId() != Display.DEFAULT_DISPLAY) now += " " + Integer.toHexString(d.getName().hashCode());
+        if (now.equals(display)) return;
+        display = now;
+        speed.forget();
+        float known = Prefs.mouseScale(activity, now);
+        if (known >= 0) speed.know(known);
     }
 
     /** The game should have the mouse now. */
@@ -73,11 +89,15 @@ final class MouseHold {
     void check() {
         LorieView v = activity.getLorieView();
         if (v == null) return;
-        boolean held = v.hasPointerCapture();
-        if (!wanted()) {
-            if (held) v.releasePointerCapture();
+        boolean held = v.hasPointerCapture(), take = wanted();
+        if (take) {
+            display();
+            take = speed.ready();   // (free for the few slow moves that say the speed, once for each display)
+        }
+        if (!take) {
+            if (held && down == 0) v.releasePointerCapture();   // (not in the middle of a drag)
         } else if (!held) {
-            if (pressed || !speed.learned() && SystemClock.uptimeMillis() - mouseFrom < LEARN_MS) return;
+            if (pressed) return;
             speed.read(activity.getContentResolver());
             v.requestFocus();   // (Android gives a held mouse's events to the view with the focus)
             v.requestPointerCapture();

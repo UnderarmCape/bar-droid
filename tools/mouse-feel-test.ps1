@@ -60,16 +60,16 @@ function Play($steps, [int]$ms) {
   }
   $script:u.StandardInput.Write($s.ToString()); $script:u.StandardInput.Flush()
 }
-$script:lines = 0
-function Rested {   # the next line the small app says after the mouse has rested: x, y, wheel
+$script:reports = 0
+function Rested([int]$sent) {   # what the small app says once the mouse rests and all reports sent are in (a line may come in the middle): x, y, wheel
   for ($i = 0; $i -lt 40; $i++) {
-    $l = @(& $adb logcat -d -s "MouseFeel:I" | Select-String '(free|held) (-?[\d.]+) (-?[\d.]+) raw (-?\d+) (-?\d+) wheel (-?[\d.]+) reports \d+, (.*)$')
-    if ($l.Count -gt $script:lines) {
-      $script:lines = $l.Count; $g = $l[-1].Matches[0].Groups
-      return [pscustomobject]@{ How = $g[1].Value; X = [double]$g[2].Value; Y = [double]$g[3].Value; Wheel = [double]$g[6].Value; Curve = $g[7].Value.Trim() } }
+    $l = @(& $adb logcat -d -s "MouseFeel:I" | Select-String '(free|held) (-?[\d.]+) (-?[\d.]+) raw (-?\d+) (-?\d+) wheel (-?[\d.]+) reports (\d+), (.*)$')
+    if ($l.Count -gt 0 -and [int]$l[-1].Matches[0].Groups[7].Value -ge $script:reports + $sent) {
+      $g = $l[-1].Matches[0].Groups; $script:reports = [int]$g[7].Value
+      return [pscustomobject]@{ How = $g[1].Value; X = [double]$g[2].Value; Y = [double]$g[3].Value; Wheel = [double]$g[6].Value; Curve = $g[8].Value.Trim() } }
     Start-Sleep -Milliseconds 80
   }
-  throw "the small app says nothing: is it in front, and the virtual mouse there?"
+  throw "the small app did not get all reports: is it in front, and the virtual mouse there?"
 }
 $was = "$(& $adb shell settings get system pointer_speed)".Trim()
 try {
@@ -88,12 +88,12 @@ try {
     & $adb shell "am start -n $pkg/com.underarmcape.bardroid.MouseFeel --es do $how >/dev/null 2>&1"
     Start-Sleep -Milliseconds 2500
     Play (@(1..12 | ForEach-Object { , @(1, 0, 0); , @(2, 0, 0) }) + @(1..12 | ForEach-Object { , @(-1, 0, 0); , @(-2, 0, 0) })) 16   # (slow: the speed is learned)
-    Start-Sleep -Milliseconds 800; $b = Rested
+    Start-Sleep -Milliseconds 800; $b = Rested 48
     if ($how -eq 'hold') { "[mousefeel] the app takes $($b.Curve)" }
     foreach ($m in $moves) {
-      # (the fast one is four to seven reports long: Android's own tries lie 10 % apart, so their averages are compared)
-      foreach ($turn in @(1, -1) * ($Times * $(if ($m[0] -like "fast*") { 5 } else { 1 }))) {   # (Android puts a new mouse's pointer in the middle; there and back keeps it about there)
-        $a = $b; Play @($m[1] | ForEach-Object { , @(($turn * $_[0]), ($turn * $_[1]), $_[2]) }) $m[2]; $b = Rested
+      # (the fast one is four to seven reports long: Android's own tries lie up to 15 % apart, so their averages are compared)
+      foreach ($turn in @(1, -1) * ($Times * $(if ($m[0] -like "fast*") { 12 } else { 1 }))) {   # (Android puts a new mouse's pointer in the middle; there and back keeps it about there)
+        $a = $b; Play @($m[1] | ForEach-Object { , @(($turn * $_[0]), ($turn * $_[1]), $_[2]) }) $m[2]; $b = Rested $m[1].Count
         if ($a.How -ne $(if ($how -eq "hold") { "held" } else { "free" })) { throw "the mouse is $($a.How), not $how" }
         $far = if ($m[1][0][2]) { $b.Wheel - $a.Wheel } else { [Math]::Sqrt([Math]::Pow($b.X - $a.X, 2) + [Math]::Pow($b.Y - $a.Y, 2)) }
         $got["$how $($m[0])"] += @($far)

@@ -26,6 +26,7 @@ $keep = "files/mouse-test-keep"
 $kept = @("shared_prefs/bardroid.xml", "files/bar/LuaUI/Config/BYAR.lua", "files/bar/springsettings.cfg",
   "files/bar/LuaUI/Config/bardroid_widgets_touch.txt", "files/bar/LuaUI/Config/bardroid_widgets_mouse.txt",
   "files/bar/LuaUI/Config/bardroid_controls.txt")
+$eye = "files/bar/LuaUI/Widgets/mousecam_test.lua"   # (says where the camera is; off the phone again at the end)
 $script:bad = 0
 $script:ended = $false   # (true at the last step: a run that stops before it is no pass)
 
@@ -76,6 +77,9 @@ function Move-Mouse([int]$dx, [int]$dy, [int]$steps = 12) { for ($i = 0; $i -lt 
 function Focus { "$(& $adb shell "dumpsys window 2>/dev/null | grep -m 1 mCurrentFocus")".Trim() -replace '^mCurrentFocus=', '' }
 function Key([int]$code, [int]$ms = 60) { Ev 2 @(1, $code, 1); Start-Sleep -Milliseconds $ms; Ev 2 @(1, $code, 0) }
 function Click([int]$button) { Ev 1 @(1, $button, 1); Start-Sleep -Milliseconds 50; Ev 1 @(1, $button, 0) }
+# where the camera is now, and how far it went while something was done (the widget's line, twice a second)
+function Camera { Start-Sleep -Milliseconds 1300; $l = @(GameLog '\[mousecam\]')[-1]; , @([regex]::Match("$l", '\[mousecam\] (-?\d+) (-?\d+) (-?\d+)').Groups[1..3] | ForEach-Object { [int]$_.Value }) }
+function Went([scriptblock]$what) { $a = Camera; & $what; $b = Camera; [int][Math]::Sqrt([Math]::Pow($b[0] - $a[0], 2) + [Math]::Pow($b[1] - $a[1], 2) + [Math]::Pow($b[2] - $a[2], 2)) }
 function Tap([int]$n) {
   Assert-GameInFront $adb
   $size = [regex]::Match(((& $adb shell wm size) -join " "), '(\d+)x(\d+)\s*$')
@@ -84,11 +88,12 @@ function Tap([int]$n) {
 }
 
 & $adb shell am force-stop $pkg
-$stray = Get-StrayWidgets $adb @()
+$stray = Get-StrayWidgets $adb @("mousecam_test.lua")
 if ($stray) { "[mousetest] warning: widgets on the phone that are not the app's (they run in the test's game): $($stray -join ', ')" }
 AppScript ("rm -rf $keep; mkdir -p $keep`n" + (($kept | ForEach-Object { "[ -f $_ ] && cp -p $_ $keep/`n" }) -join "") +
-  "sed -i -E 's/name=.mouseOnly. value=.(true|false)./name=`"mouseOnly`" value=`"false`"/; s/(name=.firstInput.>)[a-z]+/\1touch/' shared_prefs/bardroid.xml`n" +
+  "sed -i -E 's/name=.mouseOnly. value=.(true|false)./name=`"mouseOnly`" value=`"false`"/; s/(name=.firstInput.>)[a-z]+/\1touch/; /name=.mouseScale/d' shared_prefs/bardroid.xml`n" +
   "echo 'LogFlushLevel = 0' > files/bar/dev-springsettings.cfg; true`n")
+Send-AppFile $adb (Join-Path $PSScriptRoot "mouse-phone-test\mousecam_test.lua") $eye
 $script:u = $null
 try {
   Set-PhoneAwake $adb
@@ -124,6 +129,17 @@ try {
   $ok = Wait-For { @(AppLog 'the mouse: held by the game').Count -ge 1 } 10
   Say $ok "the game holds the mouse"
   @(AppLog 'the mouse: held by the game') | Select-Object -Last 1 | ForEach-Object { "[mousetest] ($($_ -replace '^.*the mouse: ', ''))" }
+  $learned = @(AppLog "the mouse's speed on a display of").Count
+  Say ($learned -eq 1 -and @(AppLog 'held by the game.*\(a guess\)').Count -eq 0) "at the speed learned from Android's pointer" "learned $learned times"
+  # the middle button as on a PC: held it drags the camera, a short click locks the mouse to the camera until the next
+  $still = Went { Start-Sleep 1 }
+  $drag = Went { Ev 1 @(1, 274, 1); Start-Sleep -Milliseconds 500; Move-Mouse 5 3 20 }
+  $back = Went { Move-Mouse -5 -3 20; Ev 1 @(1, 274, 0) }
+  Say ($still -lt 20 -and $drag -gt 100 -and $back -gt 100) "the middle button held drags the camera" "still $still, dragged $drag, back $back"
+  $lock = Went { Click 274; Start-Sleep -Milliseconds 300; Move-Mouse 5 3 20 }
+  $back = Went { Move-Mouse -5 -3 20 }
+  $after = Went { Click 274; Start-Sleep -Milliseconds 300; Move-Mouse 5 3 20; Move-Mouse -5 -3 20 }
+  Say ($lock -gt 100 -and $back -gt 100 -and $after -lt 20) "a middle click locks the mouse to the camera, the next one frees it" "locked $lock, back $back, freed $after"
   Key 1; Start-Sleep 1; Key 1; Start-Sleep 1
   Say (@(AppLog "the mouse: Android's pointer again").Count -eq 0) "Escape leaves it held"
 
@@ -204,6 +220,10 @@ try {
   Say (@(Changes).Count -eq 0) "nothing to change over after it" "$@(Changes)"
   $errors = @(GameLog 'Error in|\[bardroid-mode\] error|bardroid_[a-z]+\.lua.*[Ee]rror')
   Say ($errors.Count -eq 0) "no Lua error in that game" "$($errors | Select-Object -First 3)"
+  # (the mouse's first move: held at once, its speed known from the game before)
+  Move-Mouse 12 6
+  Say (Wait-For { @(AppLog 'the mouse: held by the game').Count -eq 1 } 6) "held from its first move, its speed remembered"
+  Say (@(AppLog "the mouse's speed on a display of").Count -eq 0 -and @(AppLog 'held by the game.*\(a guess\)').Count -eq 0) "nothing to learn again"
   Shot "5-started-with-mouse"
   $script:ended = $true
 } finally {
@@ -212,7 +232,7 @@ try {
   & $adb shell am force-stop $pkg
   # (a file there was none of before goes again)
   AppScript ((($kept | ForEach-Object { $b = $_.Split("/")[-1]; "if [ -f $keep/$b ]; then cp -p $keep/$b $_; else rm -f $_; fi`n" }) -join "") +
-    "rm -rf $keep files/bar/dev-springsettings.cfg`n")
+    "rm -rf $keep $eye files/bar/dev-springsettings.cfg`n")
   if ($script:bad) { "[mousetest] $($script:bad) FAILED" }
   elseif (-not $script:ended) { "[mousetest] FAIL the test stopped before its end" }
   else { "[mousetest] ALL PASS" }

@@ -2,6 +2,7 @@ package com.underarmcape.bardroid;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
 
 /** Launcher settings. Loaded once at startup; the settings screen writes through {@link #save}. */
 public final class Prefs {
@@ -319,5 +320,21 @@ public final class Prefs {
 
     public static void setLowMemoryExitSeen(Context ctx, long time) {
         ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putLong("lowMemoryExitSeen", time).apply();
+    }
+
+    /** What MouseSpeed learned on a display (its size), until Android is updated; -1: nothing yet. */
+    static float mouseScale(Context ctx, String display) {
+        SharedPreferences s = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        return Build.VERSION.INCREMENTAL.equals(s.getString("mouseScaleAndroid", "")) ? s.getFloat("mouseScale " + display, -1) : -1;
+    }
+
+    static void mouseScale(Context ctx, String display, float scale) {
+        SharedPreferences s = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE);
+        SharedPreferences.Editor e = s.edit();
+        if (!Build.VERSION.INCREMENTAL.equals(s.getString("mouseScaleAndroid", ""))) {
+            for (String key : s.getAll().keySet()) if (key.startsWith("mouseScale ")) e.remove(key);
+            e.putString("mouseScaleAndroid", Build.VERSION.INCREMENTAL);
+        }
+        e.putFloat("mouseScale " + display, scale).apply();
     }
 }
