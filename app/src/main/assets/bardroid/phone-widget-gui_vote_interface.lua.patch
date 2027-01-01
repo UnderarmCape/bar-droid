@@ -7,6 +7,7 @@ and NO at least 8.5 % of the screen's short side high (the panel taller, its wor
 its rect for the app's touch widget (WG.BarDroidTapPanels): a tap on it hides the pointer, a drag from it pans.
 Applied by the engine (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block finds no place, BAR's own file
 runs.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) all of it is BAR's own.
 
 @@@ find
 function widget:Initialize()
@@ -48,7 +49,7 @@ end
 		-- upright on the dev phone, 2.8 mm (2026-11-19)
 		do
 			local droidNeed = mathFloor((math.min(vsx, vsy) * 0.085 + 2 * mathFloor(width / 32)) / 0.55 / 2 + 1) * 2
-			if height < droidNeed then
+			if height < droidNeed and not WG.BarDroidVanilla then
 				height = droidNeed
 			end
 		end
@@ -67,7 +68,7 @@ end
 			ypos = mathFloor(topbarArea[2] - widgetSpaceMargin - (height / 2))
 		end
 		-- BAR Droid (phone): on the screen whole (upright it ran past the right edge, NO out of sight)
-		do
+		if not WG.BarDroidVanilla then
 			local droidM = math.max(2, widgetSpaceMargin or 2)
 			if width > vsx - 2 * droidM then
 				width = vsx - 2 * droidM

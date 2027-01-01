@@ -19,7 +19,8 @@
 --                                                                               pixels, y down)
 --                                                     grid held | grid free     (the app holds a GRID's build drag down:
 --                                                                               PLACE lit)
---                                                     src <touch|mouse|keyboard|pad>  (the input used, when it changes)
+--                                                     src <touch|mouse|pad>     (which controls have the game: when it
+--                                                                               changes, and now and then; bardroid_mode.lua)
 --                                                     snapask <n> <x> <y> <r> | snapmex <n> <0|1> | snap on|off|go
 --                                                                               (the long press's aim: SNAP below)
 --   LuaUI/Config/bardroid_snap.txt    widget:         <n> <sx> <sy> <unit|feature|mex> | <n> none   (SNAP's answer)
@@ -1099,7 +1100,7 @@ local function updateQueueDrawing()
 		return
 	end
 	local orders = 0
-	for _, unitID in ipairs(spGetSelectedUnits() or {}) do
+	for _, unitID in ipairs(not WG.BarDroidVanilla and spGetSelectedUnits() or {}) do -- (with the mouse BAR's: always)
 		local def = UnitDefs[Spring.GetUnitDefID(unitID) or -1]
 		if def and def.isBuilder then
 			orders = orders + (spGetUnitCommandCount(unitID) or 0)
@@ -1612,6 +1613,8 @@ function widget:Shutdown()
 	writeWhole(OVERLAY, "0\n")
 	WG.BarDroidLobbyOver = nil
 	WG.BarDroidOnInterface = nil
+	WG.BarDroidRescaleNames = nil
+	WG.BarDroidPhoneScale = nil
 	WG.BarDroidAskKeyboard = nil
 	if not queueDrawn then
 		Spring.LoadCmdColorsConfig("alwaysDrawQueue 1")
@@ -1712,16 +1715,17 @@ function uiRescale.readAhead()
 		end
 	end
 end
-local function rescaleWidgets(screen, want)
+-- the widgets that read the scale as they load, FlowUI first, but those in skip (bardroid_mode.lua switches them itself)
+function uiRescale.names(skip)
 	local wh = uiRescale.handler()
 	if not wh then
-		return false
+		return nil
 	end
 	local me, first, names, seen = widget:GetInfo().name, nil, {}, {}
 	for _, w in ipairs(wh.widgets) do
 		local info = w.whInfo
 		local file, name = info and info.filename, info and info.name
-		if name and file and name ~= me and not seen[name] then
+		if name and file and name ~= me and not seen[name] and not (skip and skip[name]) then
 			seen[name] = true
 			if uiRescale.readsAtLoad(file) then
 				if file:find("gui_flowui", 1, true) then
@@ -1736,6 +1740,13 @@ local function rescaleWidgets(screen, want)
 		table.insert(names, 1, first)
 	end
 	if not first or #names < 2 then -- (no FlowUI among them: not BAR's widgets as known; the whole reload instead)
+		return nil
+	end
+	return names
+end
+local function rescaleWidgets(screen, want)
+	local wh, names = uiRescale.handler(), uiRescale.names()
+	if not names then
 		return false
 	end
 	local t0 = Spring.GetTimer()
@@ -1746,6 +1757,10 @@ local function rescaleWidgets(screen, want)
 	-- (BAR's handler queues the loads and runs them after this call-in: the sizes go out at the next frame)
 	uiRescale.pending = { t0 = t0, n = #names, screen = screen, want = want, frame = Spring.GetDrawFrame() }
 	return true
+end
+function uiRescale.phone()
+	local w, h = (lastScreen or ""):match("^(%d+)x(%d+)$")
+	return w and uiRescale.want(tonumber(w), tonumber(h)) or nil
 end
 local function rescaleFinish()
 	local p = uiRescale.pending
@@ -1758,15 +1773,23 @@ local function rescaleFinish()
 	Spring.Echo(string.format("[bardroid-touch] %s screen: interface scale %.1f, %d widgets loaded again in %d ms (no reload)",
 		p.screen, p.want, p.n, Spring.DiffTimers(Spring.GetTimer(), p.t0) * 1000))
 end
-local function applyUiScale(w, h)
+-- the phone's scale for a screen: cover screen 2520x1080; held upright BAR already sizes its interface by the tall side
+-- (and 2.0 overflows the width)
+function uiRescale.want(w, h)
 	local long, short = math.max(w, h), math.min(w, h)
+	return long / short < 1.6 and UI_SCALE_INNER or w > h and UI_SCALE_COVER or UI_SCALE_COVER_UPRIGHT
+end
+local function applyUiScale(w, h)
+	local long = math.max(w, h)
+	if WG.BarDroidVanilla then -- (the mouse's side: BAR's slider, whatever the screen; bardroid_mode.lua)
+		return
+	end
 	if long < 640 then
 		-- the floating window while the app is in the background (584x530, 488x442): no reload on the way out and back.
 		-- (By the long side: at the lowest render resolution, 70%, the cover screen is 1176x504.)
 		return
 	end
-	-- cover screen 2520x1080; held upright BAR already sizes its interface by the tall side (and 2.0 overflows the width)
-	local want = long / short < 1.6 and UI_SCALE_INNER or w > h and UI_SCALE_COVER or UI_SCALE_COVER_UPRIGHT
+	local want = uiRescale.want(w, h)
 	local screen = w .. "x" .. h
 	if math.abs((Spring.GetConfigFloat("ui_scale", 1) or 1) - want) <= 0.001 then
 		Spring.SetConfigString("bardroid_ui_scale_reload", "")
@@ -2079,6 +2102,10 @@ function menuWatch.step()
 	if menuWatch.done or Spring.GetGameFrame() < 90 or Spring.IsReplay() then
 		return
 	end
+	if WG.BarDroidVanilla then -- (the mouse's side: BAR's menus on purpose; looked at afresh 2 s after it ends)
+		menuWatch.at, menuWatch.copyWas = Spring.GetTimer(), nil
+		return
+	end
 	local t = Spring.GetTimer()
 	if menuWatch.at and Spring.DiffTimers(t, menuWatch.at) < 2 then
 		return
@@ -2103,6 +2130,8 @@ end
 
 function widget:Update(dt)
 	WG.BarDroidOnInterface = pointOnInterface
+	WG.BarDroidRescaleNames = uiRescale.names -- (bardroid_mode.lua: the mouse's side has its own scale)
+	WG.BarDroidPhoneScale = uiRescale.phone
 	menuWatch.step()
 	overlayCheck.step() -- (a "LobbyOverlayActive1" waiting for this phone's lobby to say so)
 	if uiRescale.pending then -- (a new interface scale: the reloaded widgets in, every widget told the screen's size)

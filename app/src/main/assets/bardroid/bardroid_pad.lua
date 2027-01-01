@@ -3654,5 +3654,8 @@ function widget:Shutdown()
 	WG.BarDroidPad = nil
 	WG.BarDroidPadDgun = nil
 	WG.BarDroidStyle = nil
+	for _, k in ipairs(QUEUE_KEYS) do -- (the mouse's side is BAR's keys alone, bardroid_mode.lua)
+		Spring.SendCommands("unbind " .. k[1] .. " " .. k[2]:match("^%S+"))
+	end
 	writeWhole(PAD_FILE, "focus none\npregame 0\narmed none\nqueue 0\nmodal none\n")
 end

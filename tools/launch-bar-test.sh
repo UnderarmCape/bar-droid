@@ -351,7 +351,7 @@ rm -rf "$BAR/bardroid-ui"; game_widgets_only
 check "no bardroid-ui (BAR's official engine): nothing made" [ ! -e "$BAR/bardroid-ui" ]
 log() { :; }
 # The app's widgets are listed twice: launch-bar.sh's APP_WIDGETS and the Installer's copy list
-inst=$(sed -n '/new String\[\]{"bardroid_touch.lua"/,/})/p' "$here/app/src/main/java/com/underarmcape/bardroid/Installer.java" |
+inst=$(sed -n '/new String\[\]{"bardroid_mode.lua"/,/})/p' "$here/app/src/main/java/com/underarmcape/bardroid/Installer.java" |
   grep -o 'bardroid_[a-z_]*\.lua' | sed 's/\.lua$//' | sort | tr '\n' ' ')
 mine=$(for w in $APP_WIDGETS; do echo "$w"; done | sort | tr '\n' ' ')
 all_1() { [ -n "$inst" ] && [ "$inst" = "$mine" ]; }; check "the app's widgets: launch-bar.sh's list is the Installer's ($(echo $mine | wc -w))" all_1
@@ -465,6 +465,62 @@ infolog "nothing went wrong"
 : > "$LOGS/android-layer.txt"; read_faults; phone_patch_faults
 check "no errors: nothing named" quiet
 rm -rf "$BAR/bardroid-phone"
+
+# A mouse and keyboard (BARDROID_INPUT=mouse): the app's widgets out, BAR's own in, and back at a touch start; each side's
+# own choices and settings kept (mode_before, the touch side's block, mode_after; bardroid_mode.lua does it in a game)
+for fn in mode_names orders_now orders_set side_orders mode_before mode_after cfg_get; do
+  part=$(body "$fn"); [ -n "$part" ] || { echo "[launchbartest] FAIL launch-bar.sh: $fn not found"; exit 1; }
+  eval "$part"   # (cfg_get, one line, brings cfg_set with it)
+done
+eval "$(grep '^MODE_KEYS=' "$src")"
+eval "$(grep '^SIDE_TOUCH=' "$src")"
+cp "$here/app/src/main/assets/bardroid/bardroid_mode.lua" "$BAR/LuaUI/Widgets/"
+cp "$copy" "$ocopy" "$mcopy" "$tcopy" "$BAR/LuaUI/Widgets/"
+rm -f "$BAR/infolog.txt"
+cfg="$BAR/springsettings.cfg"
+byar="$BAR/LuaUI/Config/BYAR.lua"
+printf -- '-- Widget Custom data and order, order = 0 disabled widget\nreturn {\n\tdata = {\n\t\tEcostats = {\n\t\t\torder = 7,\n\t\t},\n\t},\n\torder = {\n\t\tEcostats = 0,\n\t\t["Grid menu"] = 0,\n\t\t["BAR Droid walls"] = 0,\n\t\t["BAR Droid chat"] = 12,\n\t\t["Chat"] = 13,\n\t},\n\treplaced = {\n\t\tOptions = "BAR Droid settings",\n\t},\n}\n' > "$byar"
+printf 'ui_scale = 2.0\nWindowedEdgeMove = 0\nFullscreenEdgeMove = 0\nDoubleClickTime = 350\nCamSpringLockCardinalDirections = 0\n' > "$cfg"
+mode_start() {   # mode_start <touch|mouse|pad>: what a start does to the widgets and settings (the scale: a wide phone's)
+  MODE=skirmish BARDROID_INPUT=$1 UI_MODE=touch; [ "$1" = mouse ] && UI_MODE=mouse
+  mode_before; start "$made"; widget_order "Info" 0; widget_order "Ecostats" 0; cfg_set ui_scale 2.0; mode_after
+}
+val() { [ "$(cfg_get "$1")" = "$2" ]; }
+has() { [ "$(printf '%s\n' "$1" | orders_now)" = "$2 $1" ]; }   # has <name> <order>: once, with that order, either spelling
+none() { [ -z "$(printf '%s\n' "$1" | orders_now)" ]; }
+MODE=skirmish
+mode_start touch; cp "$byar" "$work/touch1.lua"
+check "touch: the app's widgets as they were" has "BAR Droid chat" 12
+all_m0() { has "Info" 0 && val WindowedEdgeMove 0 && val ui_scale 2.0 && val BarDroidUiMode touch; }; check "... BAR's info panel off, no edge scrolling, the phone's scale" all_m0
+mode_start mouse; cp "$byar" "$work/mouse1.lua"
+off_apps() { for n in "BAR Droid chat" "BAR Droid portrait" "BAR Droid build menu" "BAR Droid order menu" "BAR Droid settings" "BAR Droid gamepad" "BAR Droid walls"; do has "$n" 0 || { echo "   not off: $n"; return 1; }; done; }
+check "mouse: every app widget off" off_apps
+every_app_off() { [ "$(mode_names app | wc -l)" -ge 24 ] && [ "$(mode_names app | orders_now | grep -c '^0 ')" = "$(mode_names app | wc -l)" ]; }
+check "... all in bardroid_mode.lua's list, none left out" every_app_off
+bars_own() { for n in "Grid menu" "Build menu" "Order menu" "Info" "Ecostats" "Options" "TeamStats" "Mission Info"; do none "$n" || { echo "   not BAR's default: $n"; return 1; }; done; }
+check "... BAR's own panels at BAR's defaults" bars_own
+all_m1() { has "Chat" 13 && grep -q "^${tab}${tab}${tab}order = 7,$" "$byar" && grep -q '^	replaced = {$' "$byar"; }; check "... BAR's other widgets and every widget's data untouched" all_m1
+all_m2() { val ui_scale 1 && val WindowedEdgeMove 1 && val FullscreenEdgeMove 1 && val DoubleClickTime 200 && val CamSpringLockCardinalDirections 1 && val BarDroidUiMode mouse; }; check "... BAR's scale, edge scrolling, double click and camera lock" all_m2
+mode_start mouse
+sort "$work/mouse1.lua" > "$work/a"; sort "$byar" > "$work/b"   # (a table: its lines' order says nothing)
+check "mouse again: the same" cmp -s "$work/a" "$work/b"
+# the player's choices with the mouse, as BAR saves them: Build menu instead of Grid menu, no Ecostats, the scale 0.9
+widget_order "Grid menu" 0; widget_order "Build menu" 88; widget_order "Ecostats" 0; cfg_set ui_scale 0.9; cfg_set DoubleClickTime 260
+mode_start touch
+all_m3() { has "BAR Droid build menu" 165 && has "BAR Droid order menu" 189 && has "Build menu" 0 && has "Grid menu" 0 && has "BAR Droid walls" 0 && none "BAR Droid portrait" && ! has "BAR Droid chat" 0; }
+check "touch after the mouse: the app's back, one the player had off still off" all_m3
+all_m4() { val ui_scale 2.0 && val WindowedEdgeMove 0 && val DoubleClickTime 350 && val CamSpringLockCardinalDirections 0; }; check "... the phone's settings back" all_m4
+mode_start mouse
+all_m5() { has "Grid menu" 0 && has "Build menu" 88 && has "Ecostats" 0 && none "Info" && off_apps; }; check "the mouse again: the player's own choices there" all_m5
+all_m6() { val ui_scale 0.9 && val DoubleClickTime 260 && val WindowedEdgeMove 1; }; check "... and settings" all_m6
+mode_start pad
+all_m7() { val BarDroidUiMode touch && has "BAR Droid build menu" 165; }; check "the gamepad: the app's side" all_m7
+names_known() {   # every app widget in the list is one the app ships, and every one it ships is in the list but the silent few
+  for w in $APP_WIDGETS; do sed -n 's/^\t\tname = "\(BAR Droid [^"]*\)".*/\1/p' "$here/app/src/main/assets/bardroid/$w.lua" | head -n 1; done | sort > "$work/ships"
+  { mode_names app; printf '%s\n' "BAR Droid input mode" "BAR Droid touch camera" "BAR Droid benchmark" "BAR Droid nano spray"; } | sort > "$work/lists"
+  cmp "$work/ships" "$work/lists"
+}
+check "bardroid_mode.lua lists every app widget by its name" names_known
 
 echo "[launchbartest] done: $([ "$fails" = 0 ] && echo "ALL PASS" || echo "$fails FAILED")"
 [ "$fails" = 0 ]

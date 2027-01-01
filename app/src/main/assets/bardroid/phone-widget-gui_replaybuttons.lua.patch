@@ -16,6 +16,7 @@ under the mouse (its active_button is never set), so on a phone nothing showed w
 BAR's test-32409 (2026-12-30) hides the column while the build or order menu covers it, places it by the interface's
 scale and lays its buttons out itself (layoutButtons): that kept, but with the app's dock up the old rule (nothing
 picked): the column stands above the dock then, clear of the menus, which the dock takes the place of.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) all of it is BAR's own.
 
 @@@ find
 	if buttonsList then
@@ -27,7 +28,7 @@ picked): the column stands above the dock then, clear of the menus, which the do
 	end
 	-- BAR Droid (phone): the speed the replay runs at lit, gold (BAR lights the button under the mouse only)
 	local droidSpeed = Spring.GetGameSpeed()
-	for i = 1, #speeds do
+	for i = 1, WG.BarDroidVanilla and 0 or #speeds do
 		local b = buttons[i]
 		if b and math.abs(speeds[i] - (droidSpeed or 0)) < 0.01 then
 			glBlending(GL_SRC_ALPHA, GL_ONE)
@@ -72,7 +73,7 @@ function widget:Update(dt)
 	-- up under the minimap sideways, 20x, 15x and 10x out of sight (dev phone, a replay, 2026-11-17)
 	local h = buttonHeight * ui_scale
 	local mx, my, msx, msy, minimized = Spring.GetMiniMapGeometry()
-	if mx and msx and msx > 0 and msy and msy > 0 and not minimized and mx < bWidth * vsx then
+	if not WG.BarDroidVanilla and mx and msx and msx > 0 and msy and msy > 0 and not minimized and mx < bWidth * vsx then
 		local bottom = Spring.IsAboveMiniMap(mx + msx / 2, my + msy / 2) and my or vsy - my - msy -- (its y from the top)
 		local room = bottom / vsy - base - 0.004
 		if room > 0 then
@@ -116,7 +117,7 @@ function widget:Shutdown()
 	bWidth = buttonWidth * ui_scale
 	-- BAR Droid (phone): upright the column as wide as on the same screen sideways (a fraction of the width made the
 	-- buttons some 35 pixels wide on a phone upright, their words 11 pixels)
-	if vsy > vsx then
+	if vsy > vsx and not WG.BarDroidVanilla then
 		bWidth = bWidth * vsy / vsx
 	end
 @@@ end

@@ -6,6 +6,7 @@ bardroid_portrait.lua SP.WINDOWS), nearly opaque (the chat's lines read through 
 off on phones), and a close button at its header's right end (a phone has no Escape at hand, and no room around the
 window to tap), red with a white cross as the app's Settings and Statistics have. Applied by the engine
 (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block finds no place, BAR's own file runs.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) all of it is BAR's own.
 
 @@@ find
 local widgetScale = (vsy / 1080)
@@ -22,7 +23,13 @@ local widgetScale = math.min(vsy / 1080, vsx / (screenWidthOrg + 50)) -- BAR Dro
 	screenY = mathFloor((vsy * 0.5) + (screenHeight / 2))
 @@@ with
 	-- BAR Droid (phone): as large as fits below BAR's top bar and no wider than the screen, the dock aside meanwhile
-	do
+	if WG.BarDroidVanilla then -- (a mouse and keyboard: BAR's own)
+		widgetScale = (vsy / 1080)
+		screenHeight = mathFloor(screenHeightOrg * widgetScale)
+		screenWidth = mathFloor(screenWidthOrg * widgetScale)
+		screenX = mathFloor((vsx * 0.5) - (screenWidth / 2))
+		screenY = mathFloor((vsy * 0.5) + (screenHeight / 2))
+	else
 		local droidM = math.max(4, mathFloor(math.min(vsx, vsy) * 0.012))
 		local droidTop = vsy - mathFloor(96 * (vsy / 1080)) -- (BAR's top bar)
 		widgetScale = math.min((vsx - 2 * droidM) / screenWidthOrg, (droidTop - 2 * droidM) / screenHeightOrg)
@@ -36,16 +43,17 @@ local widgetScale = math.min(vsy / 1080, vsx / (screenWidthOrg + 50)) -- BAR Dro
 @@@ find
 		WG.FlowUI.clampedOpacity
 @@@ with
-		math.max(0.94, WG.FlowUI.clampedOpacity or 0) -- BAR Droid (phone): nearly opaque, the GUI shader's blur is off
+		math.max(WG.BarDroidVanilla and 0 or 0.94, WG.FlowUI.clampedOpacity or 0) -- BAR Droid (phone): nearly opaque, the GUI shader's blur is off
 @@@ end
 
 @@@ find
 	local togX2 = area.x2 - metrics.edgeInset
 @@@ with
 	-- BAR Droid (phone): the close button at the header's right end (metrics.droidClose), the toggle and the search left of it
-	local droidCloseW = mathFloor(metrics.headerH * 1.5)
-	metrics.droidClose = { area.x2 - metrics.edgeInset - droidCloseW, rowBottom, area.x2 - metrics.edgeInset, rowTop }
-	local togX2 = area.x2 - metrics.edgeInset - droidCloseW - mathFloor(12 * s)
+	local droidCloseW = WG.BarDroidVanilla and 0 or mathFloor(metrics.headerH * 1.5)
+	metrics.droidClose = droidCloseW > 0
+		and { area.x2 - metrics.edgeInset - droidCloseW, rowBottom, area.x2 - metrics.edgeInset, rowTop } or nil
+	local togX2 = area.x2 - metrics.edgeInset - droidCloseW - (droidCloseW > 0 and mathFloor(12 * s) or 0)
 @@@ end
 
 @@@ find

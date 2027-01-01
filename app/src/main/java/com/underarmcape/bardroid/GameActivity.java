@@ -77,7 +77,11 @@ public class GameActivity extends MainActivity {
         touch.setVoiceListening(voiceChat::listening);
         pad = new ControllerBridge(this, touch::padLine);
         pad.setMouse(lobbyMouse);
+        pad.setQuiet(InputMode.NOW.mouse());
+        touch.setOnMode(this::controlsChanged);
         pad.start();   // for as long as the screen exists
+        getSystemService(android.hardware.input.InputManager.class).registerInputDeviceListener(devices, null);
+        lookAtDevices();
         LorieView lorieView = getLorieView();
         View lorieParent = (View) lorieView.getParent();
         TouchInputHandler termux = BarDroidAccess.inputHandler(this);
@@ -87,7 +91,11 @@ public class GameActivity extends MainActivity {
                 pad.otherInput();   // (the pointer moves: the pad centres it again when next used)
             }
             if (touch.handles(e)) return touch.onTouch(e);
-            if (e.getAction() == MotionEvent.ACTION_DOWN) touch.source("mouse");   // a mouse, stylus or touchpad
+            if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                int tool = e.getToolType(0);
+                if (tool == MotionEvent.TOOL_TYPE_STYLUS || tool == MotionEvent.TOOL_TYPE_ERASER) touch.penUsed();
+                else touch.mouseUsed();   // a mouse or touchpad (or a finger with the finger gestures off)
+            }
             return termux.handleTouchEvent(lorieParent, lorieView, e);
         });
         // Same as Termux:X11's callback, plus: the game window follows the X screen (fold / unfold).
@@ -238,7 +246,8 @@ public class GameActivity extends MainActivity {
         boolean fixed = requested == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE
                 || requested == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
         asked = fixed ? requested : ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED;
-        if (fixed && Prefs.turnWithPhone && Prefs.autoRotate(this)) requested = ActivityInfo.SCREEN_ORIENTATION_USER;
+        if (fixed && wide) requested = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;   // (checkWide)
+        else if (fixed && Prefs.turnWithPhone && Prefs.autoRotate(this)) requested = ActivityInfo.SCREEN_ORIENTATION_USER;
         else if (requested == ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE)
             requested = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE;
         if (requested == getRequestedOrientation()) return;
@@ -268,6 +277,7 @@ public class GameActivity extends MainActivity {
     @Override protected void onDestroy() {
         if (pad != null) {   // (null: a screen that closed itself in onCreate, no game behind it)
             getSystemService(DisplayManager.class).unregisterDisplayListener(displayListener);
+            getSystemService(android.hardware.input.InputManager.class).unregisterInputDeviceListener(devices);
             getContentResolver().unregisterContentObserver(autoRotateWatch);
             pad.stop();
             touch.close();
@@ -313,23 +323,37 @@ public class GameActivity extends MainActivity {
         if (upscaleLabel != null) catchupHandler.post(upscaleCompare);
         // (fingers until another input shows: the lobby's pointer hidden from its start; again as the X server and the
         // lobby come up, a call before the X server's shared state is dropped)
-        if (touch != null && !externalPointerOrPad())
+        if (touch != null && !ControllerBridge.anyMouse(true) && !ControllerBridge.anyPad())
             for (long ms : new long[] {500, 2000, 6000, 15000}) catchupHandler.postDelayed(assumeFingers, ms);
     }
     private final Runnable assumeFingers = () -> { if (touch != null) touch.assumeFingers(); };
 
-    /** An external mouse or gamepad is connected (Samsung's built-in "sec_touchpad" says MOUSE too: external only). */
-    private static boolean externalPointerOrPad() {
-        for (int id : InputDevice.getDeviceIds()) {
-            InputDevice d = InputDevice.getDevice(id);
-            if (d == null || d.isVirtual()) continue;
-            // (isExternal is Android 10's: before it, Samsung's built-in touchpad left out by its name; on Android 9
-            // the call threw NoSuchMethodError, lint's NewApi)
-            if (android.os.Build.VERSION.SDK_INT >= 29 ? !d.isExternal() : "sec_touchpad".equals(d.getName())) continue;
-            if (d.supportsSource(InputDevice.SOURCE_MOUSE) || d.supportsSource(InputDevice.SOURCE_GAMEPAD)
-                    || d.supportsSource(InputDevice.SOURCE_JOYSTICK)) return true;
-        }
-        return false;
+    private final android.hardware.input.InputManager.InputDeviceListener devices =
+            new android.hardware.input.InputManager.InputDeviceListener() {
+        @Override public void onInputDeviceAdded(int id) { lookAtDevices(); }
+        @Override public void onInputDeviceRemoved(int id) { lookAtDevices(); }
+        @Override public void onInputDeviceChanged(int id) { lookAtDevices(); }
+    };
+    private void lookAtDevices() {
+        if (touch != null) touch.devices(ControllerBridge.anyMouse(false), ControllerBridge.anyMouse(true), ControllerBridge.anyPad());
+    }
+
+    /** The controls changed over (InputMode): the pad quiet under the mouse, and a word for the mouse's side. */
+    private void controlsChanged() {
+        boolean mouse = InputMode.NOW.mouse();
+        pad.setQuiet(mouse);
+        if (mouse && touch.gameWidgetRunning())
+            android.widget.Toast.makeText(this, R.string.mouse_mode_on, android.widget.Toast.LENGTH_SHORT).show();
+    }
+
+    // BAR as on a PC is a wide screen: sideways while the mouse and keyboard have a game, whatever "Play upright" says. Not
+    // in the lobby, where fingers and mouse take turns at once: there the screen stays as the lobby began.
+    private boolean wide = InputMode.NOW.mouse();
+    private void checkWide() {
+        boolean w = Prefs.mouseOnly || (touch.gameWidgetRunning() ? InputMode.NOW.mouse() : wide);
+        if (w == wide) return;
+        wide = w;
+        if (asked != ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) setRequestedOrientation(asked);
     }
     @Override protected void onStop() {
         writeAppState(true);
@@ -454,6 +478,8 @@ public class GameActivity extends MainActivity {
             updateLowRamLine();
             updateRenderDrop();
             if (touch != null) {
+                touch.controlsCheck();
+                checkWide();
                 touch.updateGestureExclusion();
                 touch.gridCheck();   // (a GRID whose building went another way: let go)
             }
@@ -918,9 +944,12 @@ public class GameActivity extends MainActivity {
 
     @Override
     public boolean dispatchGenericMotionEvent(MotionEvent ev) {
-        if (pad != null && pad.onMotion(ev)) { if (pad.inUse()) touch.source("pad"); return true; }
-        if (touch != null && ev.isFromSource(InputDevice.SOURCE_MOUSE)) {
-            touch.source("mouse");   // (bardroid_spectate.lua)
+        if (pad != null && pad.onMotion(ev)) { if (pad.inUse()) touch.padUsed(pad.strong()); return true; }
+        if (touch != null && ev.isFromSource(InputDevice.SOURCE_MOUSE)
+                && ev.getToolType(0) != MotionEvent.TOOL_TYPE_STYLUS) {
+            int a = ev.getActionMasked();
+            if (a == MotionEvent.ACTION_SCROLL || a == MotionEvent.ACTION_BUTTON_PRESS) touch.mouseUsed();
+            else touch.mouseMoved(ev.getX(), ev.getY());
             if (pad != null) pad.otherInput();
         }
         return super.dispatchGenericMotionEvent(ev);
@@ -933,9 +962,9 @@ public class GameActivity extends MainActivity {
      */
     @Override
     public boolean handleKey(KeyEvent e) {
-        if (pad != null && pad.onKey(e)) { touch.source("pad"); return true; }
+        if (pad != null && pad.onKey(e)) { touch.padUsed(true); return true; }
         if (KeyboardShortcuts.isAndroidKey(e.getKeyCode())) return false;
-        if (touch != null && e.getAction() == KeyEvent.ACTION_DOWN && fromKeyboard(e)) touch.source("keyboard");
+        if (touch != null && e.getAction() == KeyEvent.ACTION_DOWN && fromKeyboard(e)) touch.keyUsed();
         // the system Back: Escape in dispatchKeyEvent, after the soft keyboard (if shown) has closed on it
         if (e.getKeyCode() == KeyEvent.KEYCODE_BACK && !e.isFromSource(InputDevice.SOURCE_MOUSE)) return false;
         e = uncancelled(e);
@@ -969,7 +998,7 @@ public class GameActivity extends MainActivity {
 
     @Override
     public boolean dispatchKeyEvent(KeyEvent event) {
-        if (pad != null && pad.onKey(event)) { touch.source("pad"); return true; }
+        if (pad != null && pad.onKey(event)) { touch.padUsed(true); return true; }
         if (KeyboardShortcuts.isAndroidKey(event.getKeyCode())) return false;   // the window's and the system's handling
         // The system Back button/gesture (not a keyboard's or a mouse's back key): with the touch dock contextual (the dock
         // to its home grid, then BAR's quit button: RtsTouch.back), and Escape as before unless that clicked the button.

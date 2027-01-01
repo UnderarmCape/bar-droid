@@ -308,7 +308,7 @@ team_stats() {
 # advice: they are the phone's mouse and keyboard, not unit-control widgets): they move to $GAME_WIDGETS, which that
 # engine shows LuaUI as part of the game archive, so BAR loads them as game widgets. Back in LuaUI/Widgets first, as
 # every start finds them (Installer puts new ones there: a newer one there wins), and moved again after dev-env.sh.
-APP_WIDGETS="bardroid_touch bardroid_queue bardroid_chat bardroid_info bardroid_players bardroid_bench bardroid_spectate
+APP_WIDGETS="bardroid_mode bardroid_touch bardroid_queue bardroid_chat bardroid_info bardroid_players bardroid_bench bardroid_spectate
   bardroid_minimap bardroid_layout bardroid_buildmenu bardroid_ordermenu bardroid_pad bardroid_padspeed bardroid_padfp
   bardroid_buildrange bardroid_sensors bardroid_nano bardroid_portrait bardroid_missioninfo bardroid_retreat
   bardroid_presets bardroid_automex bardroid_teamstats bardroid_topbar bardroid_options bardroid_camctl bardroid_walls"
@@ -365,7 +365,94 @@ lobby_settings_seed() {
     mv -f "$1.tmp" "$1" && log "lobby: its settings file made (none yet: a first lobby)"
 }
 
+# A mouse and keyboard (BARDROID_INPUT=mouse, InputMode.java): the game is BAR as on a PC, every one of the app's widgets
+# out and BAR's own in, BAR's interface scale and edge scrolling (Kailil, 2027-01-01; bardroid_mode.lua, which does the
+# same when the controls change in a game: its words on the files). The order of things at a start: mode_before puts the
+# touch side's widgets back if the last game ended on the mouse's side, the touch side is then set up as at every start
+# (copies, menus, scale), and mode_after, when the mouse has this game, keeps that and lays the mouse's side over it.
+UI_MODE=touch
+[ "${BARDROID_INPUT:-touch}" = mouse ] && [ "$MODE" != bench ] && UI_MODE=mouse
+SIDE_TOUCH="$BAR/LuaUI/Config/bardroid_widgets_touch.txt" SIDE_MOUSE="$BAR/LuaUI/Config/bardroid_widgets_mouse.txt"
+# key:BAR's (or the engine's) own value:the phone's (bardroid_mode.lua SETTINGS)
+MODE_KEYS="ui_scale:1:1 WindowedEdgeMove:1:0 FullscreenEdgeMove:1:0 DoubleClickTime:200:350 CamSpringLockCardinalDirections:1:0"
+cfg_get() { sed -n "s/^$1 *= *//p" "$BAR/springsettings.cfg" 2>/dev/null | tail -n 1; }
+cfg_set() {
+  if grep -q "^$1 *=" "$BAR/springsettings.cfg" 2>/dev/null; then sed -i "s/^$1 *=.*/$1 = $2/" "$BAR/springsettings.cfg"
+  else echo "$1 = $2" >> "$BAR/springsettings.cfg"; fi
+}
+mode_names() {   # mode_names app|bars: that list of bardroid_mode.lua, a name a line
+  sed -n "/-- bardroid-mode $1\$/,/-- bardroid-mode end\$/s/^[[:space:]]*\"\(.*\)\",.*/\1/p" "$BAR/LuaUI/Widgets/bardroid_mode.lua" 2>/dev/null
+}
+# One pass each over BYAR.lua's order table (widget_order takes six processes a name; ~45 names here).
+orders_now() {   # names on stdin: "<order> <name>" for each that has an entry (0: off)
+  [ -f "$BAR/LuaUI/Config/BYAR.lua" ] || return 0
+  awk 'NR == FNR { want[$0] = 1; next }
+    !on && /^\torder *= *[{]/ { on = 1; next }
+    on && /^\t[}]/ { exit }
+    on && match($0, /= *-?[0-9]+,?[ \t]*$/) {
+      n = substr($0, 1, RSTART - 1); v = substr($0, RSTART + 1) + 0
+      gsub(/^[ \t]+|[ \t]+$/, "", n); if (n ~ /^\["/) n = substr(n, 3, length(n) - 4)
+      if (n in want) print (v > 0 ? v : 0) " " n
+    }' - "$BAR/LuaUI/Config/BYAR.lua"
+}
+orders_set() {   # "<order|-> <name>" on stdin: the entries set, or dropped ("-": the widget's default)
+  f="$BAR/LuaUI/Config/BYAR.lua"
+  [ -f "$f" ] || return 0
+  awk 'NR == FNR { n = substr($0, length($1) + 2); if (n == "") next; if (!(n in set)) names[++c] = n; set[n] = $1; next }
+    !done && !on && /^\torder *= *[{]/ { print; on = 1; next }
+    on && /^\t[}]/ {
+      for (i = 1; i <= c; i++) if (set[names[i]] != "-" && !(names[i] in seen)) print "\t\t[\"" names[i] "\"] = " set[names[i]] ","
+      on = 0; done = 1; print; next
+    }
+    on && match($0, /= *-?[0-9]+,?[ \t]*$/) {
+      n = substr($0, 1, RSTART - 1); gsub(/^[ \t]+|[ \t]+$/, "", n); if (n ~ /^\["/) n = substr(n, 3, length(n) - 4)
+      if (n in set) { if (set[n] != "-" && !(n in seen)) print "\t\t[\"" n "\"] = " set[n] ","; seen[n] = 1; next }
+    }
+    { print }' - "$f" > "$f.mode" && [ -s "$f.mode" ] && mv -f "$f.mode" "$f"
+  rm -f "$f.mode"
+}
+# side_orders <file> <names...>: each name with its order in that side's file, "-" where it has none
+side_orders() {
+  awk -v side="$1" 'BEGIN { while ((getline l < side) > 0) { i = index(l, " "); if (i) v[substr(l, i + 1)] = substr(l, 1, i - 1) } }
+    { print (($0 in v) ? v[$0] : "-") " " $0 }'
+}
+mode_before() {
+  UI_WAS=$(cfg_get BarDroidUiMode)
+  [ "$UI_WAS" = mouse ] || UI_WAS=touch
+  if [ "$UI_WAS" = mouse ]; then side=Pc; else side=Phone; fi
+  for kv in $MODE_KEYS; do k=${kv%%:*}; v=$(cfg_get "$k"); [ -z "$v" ] || cfg_set "BarDroid$side$k" "$v"; done
+  [ "$UI_WAS" = mouse ] || return 0
+  mode_names bars | orders_now > "$SIDE_MOUSE"
+  # (off stays off; on: the default, which the copies' own switches below then set)
+  { mode_names app; mode_names bars; } | side_orders "$SIDE_TOUCH" | sed 's/^[1-9][0-9]* /- /' | orders_set
+}
+mode_after() {
+  if [ "$UI_MODE" = mouse ]; then
+    { mode_names app; mode_names bars; } | orders_now > "$SIDE_TOUCH"
+    { mode_names app | sed 's/^/0 /'; mode_names bars | side_orders "$SIDE_MOUSE"; } | orders_set
+    side=Pc
+  else side=Phone; fi
+  set --
+  for kv in $MODE_KEYS; do
+    k=${kv%%:*}; d=${kv#*:}
+    if [ "$UI_MODE" = mouse ]; then d=${d%%:*}; else d=${d#*:}; fi
+    v=$(cfg_get "BarDroid$side$k")
+    # (the phone's scale goes by the screen, set above; its edges never scroll: a finger leaves the pointer there)
+    case "$UI_MODE:$k" in touch:ui_scale) continue ;; touch:*EdgeMove) v=$d ;; esac
+    cfg_set "$k" "${v:-$d}"; set -- "$@" "$k ${v:-$d}"
+  done
+  cfg_set BarDroidUiMode "$UI_MODE"
+  if [ "$UI_MODE" = mouse ]; then
+    grep -q '"BAR Droid portrait"\] = 0,' "$BAR/LuaUI/Config/BYAR.lua" 2>/dev/null \
+      || layer_miss "mouse and keyboard: the app's widgets not switched off in LuaUI/Config/BYAR.lua (bardroid_mode.lua does it in the game)"
+    log "controls: mouse and keyboard, BAR's own interface ($(printf '%s, ' "$@" | sed 's/, $//'))"
+  else
+    log "controls: ${BARDROID_INPUT:-touch}, the app's interface"
+  fi
+}
+
 LOBBY_GAME=byar
+if [ "$MODE" = skirmish ] || [ "$MODE" = lobby ] || [ "$MODE" = bench ]; then mode_before; fi
 if [ "$MODE" = skirmish ] || [ "$MODE" = lobby ] || [ "$MODE" = bench ]; then
   lobby_settings_seed "$BAR/LuaMenu/Config/IGL_data.lua"
   widget_order "Grid menu" 0
@@ -750,6 +837,7 @@ options_copy() {
   fi
 }
 options_copy
+if [ "$MODE" = skirmish ] || [ "$MODE" = lobby ] || [ "$MODE" = bench ]; then mode_after; fi
 if [ "${BARDROID_GAME_WIDGETS:-0}" = 1 ]; then   # (above: the app's widgets as the game's)
   app_widgets_to "$BAR/LuaUI/Widgets" "$GAME_WIDGETS"
   printf 'BarDroidGameWidgetsDir = bardroid-ui\n' >> "$BAR/springsettings.cfg"

@@ -5,6 +5,7 @@
 #   updater-test         Updater.launchEnded (keep or roll back a BAR update)
 #   padgame-test         PadGame.java (the gamepad in BAR's game: button sequences, the mouse and keys it sends)
 #   status-text-test     StatusText.java (the game service's status in players' words: notification, launcher)
+#   input-mode-test      InputMode.java (touch, gamepad or mouse and keyboard: nothing changes over by accident)
 #   map-store-test       MapStore.java (the map storage limit: a map's last use, the pruning order)
 #   log-redact-test      LogRedact.java (Share logs: an online game's join password out of the logs it hands on)
 #   voice-chat-test      VoiceChat.java (speak to chat: a past session's late callbacks dropped, restarts, the
@@ -121,6 +122,7 @@ Run "springsettings merge" "settings-merge-test.ps1" "ALL PASS"
 Run "updater rollback" "updater-test.ps1" "ALL PASS"
 Run "gamepad in BAR's game (PadGame)" "padgame-test.ps1" "ALL PASS"
 Run "status words (StatusText)" "status-text-test.ps1" "ALL PASS"
+Run "controls change over only when meant (InputMode)" "input-mode-test.ps1" "ALL PASS"
 Run "map storage limit (MapStore)" "map-store-test.ps1" "ALL PASS"
 Run "shared logs without join passwords (LogRedact)" "log-redact-test.ps1" "ALL PASS"
 Run "speak to chat sessions (VoiceChat)" "voice-chat-test.ps1" "ALL PASS"

@@ -2864,15 +2864,19 @@ local function uprightUpdate(now)
 		upright.quickPages(screen0.height > screen0.width * UPRIGHT)
 		upright.replayTeams(upright.replayPanel)
 		upright.pluginButtons(upright.pluginsWin)
-		upright.settingsRows(true) -- (both ways up: sideways its rows were the densest, about 2 mm)
-		upright.linkRows() -- (both ways up, as far as the panel has room)
-		upright.downloadRows() -- (both ways up)
-		upright.saveRows() -- (both ways up)
-		upright.serverRows() -- (both ways up)
-		upright.loginNotes() -- (both ways up)
+		if not upright.mouse then -- (rows a finger can hit; what is spread already stays so until the lobby's next start)
+			upright.settingsRows(true) -- (both ways up: sideways its rows were the densest, about 2 mm)
+			upright.linkRows() -- (both ways up, as far as the panel has room)
+			upright.downloadRows() -- (both ways up)
+			upright.saveRows() -- (both ways up)
+			upright.serverRows() -- (both ways up)
+			upright.loginNotes() -- (both ways up)
+		end
 	end
-	-- (sideways: the column, upright.side; the upright layouts of the battle room, a scenario and Keys upright only)
-	uprightSet(shown, screen0.height <= screen0.width * UPRIGHT)
+	-- (sideways: the column, upright.side; the upright layouts of the battle room, a scenario and Keys upright only.
+	-- A mouse's lobby is BAR's own sideways; upright, where BAR's does not fit, the app's all the same)
+	local wide = screen0.height <= screen0.width * UPRIGHT
+	uprightSet(shown and not (wide and upright.mouse), wide)
 	if not upright.on then
 		return
 	end
@@ -3107,6 +3111,10 @@ local function textBoxAsk(x, y, button)
 end
 
 function widget:MousePress(x, y, button)
+	if upright.mouse then -- (the lobby as on a PC: every press Chobby's own)
+		tabWake.at = Spring.GetTimer()
+		return false
+	end
 	hush = { x = x, y = y } -- (any button: a finger's long press is a right click, and lifted there too)
 	tabWake.at = Spring.GetTimer()
 	if (button == 1 or button == 3) and screen0 and not Spring.IsGUIHidden() then
@@ -3648,9 +3656,27 @@ local function navigate(dir)
 		tostring(pick.obj.caption or pick.obj.name or ""), mx, my)) -- (tools/lobby-phone-test.ps1)
 end
 
+-- Who has the lobby, a mouse or fingers (InputMode.java: "src", and bardroid_input.txt as the lobby starts)
+function upright.input(name)
+	local mouseNow = name == "mouse"
+	if mouseNow == (upright.mouse == true) then
+		return
+	end
+	upright.mouse = mouseNow
+	upright.checkAt = nil -- (the layout at once)
+	if mouseNow then
+		press, fling, hush = nil, nil, nil
+		closePopup()
+	end
+	Spring.Echo("[bardroid-lobby] " .. (mouseNow and "a mouse: BAR's own lobby" or "fingers or a gamepad")) -- (tools)
+end
+
 local function appUpdate()
 	local lines = appLines()
 	if lines then
+		for name in lines:gmatch("src (%a+)") do
+			upright.input(name)
+		end
 		for name in lines:gmatch("act (%S+)") do
 			if name == "voice_on" then
 				voiceOn = not gameLoaded -- (in a game: the game's own note and channels)
@@ -4064,6 +4090,12 @@ function widget:Update() -- (the lobby's Update has no frame time)
 end
 
 function widget:Initialize()
+	local f = io.open("LuaUI/Config/bardroid_input.txt", "r")
+	local said = f and f:read("*l")
+	if f then
+		f:close()
+	end
+	upright.input(said and said:match("^%a+") or "touch")
 	-- (tools/lobby-touch-test.ps1: the same input as a finger, without one)
 	WG.BarDroidLobbyTouch = {
 		upright = function() return upright.on and not upright.side end, -- (tools: the lobby test, upright or sideways)

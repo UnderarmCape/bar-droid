@@ -434,6 +434,19 @@ public class GameService extends Service {
                 Prefs.mapName = exactMap;
                 Prefs.save(this);
             }
+            // (the controls this start begins with: launch-bar.sh and bardroid_mode.lua read them. On the UI thread, as all
+            // of InputMode, and waited for)
+            java.util.concurrent.CountDownLatch began = new java.util.concurrent.CountDownLatch(1);
+            new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+                // (a benchmark always the phone's way: its runs compare)
+                InputMode.NOW.begin(!bench && ControllerBridge.anyPad() ? Prefs.firstInput : InputMode.TOUCH,
+                        !bench && Prefs.mouseOnly, !bench && ControllerBridge.anyMouse(false));
+                began.countDown();
+            });
+            began.await(5, java.util.concurrent.TimeUnit.SECONDS);
+            Log.i("input", "controls at the start: " + InputMode.NOW.line().trim());
+            RtsTouch.writeInputFile(new java.io.File(paths.bar, "LuaUI/Config/bardroid_input.txt"),
+                    InputMode.NOW.line().getBytes(java.nio.charset.StandardCharsets.US_ASCII));
             inst.writeGameFiles();                          // refresh settings + start script
             if (up != null) up.applyLauncherSettings();
             // The benchmark (BAR's "Benchmark BAR" scenario, unattended) runs what is installed, no update first, so
@@ -490,6 +503,7 @@ public class GameService extends Service {
             env.put("BARDROID_PHONE_ENGINE", Prefs.phoneEngine ? "1" : "0");   // (launch-bar.sh; the launcher's Phone engine)
             env.put("BARDROID_PORTRAIT", upright ? "1" : "0");   // (launch-bar.sh: BAR's loading tips off upright)
             env.put("BARDROID_LAND_DOCK", Prefs.landDock ? "1" : "0");   // (launch-bar.sh: the touch dock sideways)
+            env.put("BARDROID_INPUT", InputMode.NOW.mode());   // (launch-bar.sh: with the mouse, BAR as on a PC)
             env.put("BARDROID_DEV", Prefs.developer(this) ? "1" : "0");   // (launch-bar.sh: dev-env.sh and dev-springsettings.cfg)
             env.put("BARDROID_FPS", Prefs.EMULATOR_BUILD ? "0" : String.valueOf(Prefs.fpsCap));   // libbardroid_pace.so; 0 = none
             // (the explicit Present fence is for the phone's lfdevs Mesa on KGSL; the emulator's virgl keeps Mesa's own path)

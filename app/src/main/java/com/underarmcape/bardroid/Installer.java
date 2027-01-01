@@ -448,8 +448,9 @@ public final class Installer {
         // while a building is picked the build ranges of the nearest builders only, not the engine's one of every turret,
         // and BAR's sonar, radar and line-of-sight circles off in big games (their GPU cost grows with the square of the units),
         // and builders' nano spray drawn by the engine with a cap (BAR's own 3D spray has a floor of 5000 particles), and
-        // upright BAR's top bar buttons answering over its hidden resource bars (bardroid_topbar.lua)
-        for (String name : new String[]{"bardroid_touch.lua", "bardroid_queue.lua", "bardroid_chat.lua", "bardroid_info.lua",
+        // upright BAR's top bar buttons answering over its hidden resource bars (bardroid_topbar.lua), and the switch between
+        // all of these and BAR's own interface, for a mouse and keyboard (bardroid_mode.lua)
+        for (String name : new String[]{"bardroid_mode.lua", "bardroid_touch.lua", "bardroid_queue.lua", "bardroid_chat.lua", "bardroid_info.lua",
                 "bardroid_players.lua", "bardroid_bench.lua", "bardroid_spectate.lua", "bardroid_minimap.lua",
                 "bardroid_layout.lua", "bardroid_buildmenu.lua", "bardroid_ordermenu.lua", "bardroid_pad.lua", "bardroid_padspeed.lua",
                 "bardroid_padfp.lua", "bardroid_buildrange.lua", "bardroid_sensors.lua", "bardroid_nano.lua",

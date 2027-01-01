@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Beyond All Reason</string>
+    <string name="mouse_mode_on">Mouse and keyboard</string>
+    <string name="touch_off_taps">The mouse has the game. Tap %1$d more times for touch</string>
+    <string name="touch_off_only">Touch is off: mouse and keyboard only. The launcher or BAR\'s settings turn it on again</string>
     <string name="display_prefs_title">Display &amp; touch preferences</string>
     <!-- Termux:X11's title for that screen's top level ("Preferences"), the launcher's name for it in its place -->
     <string name="lorie_pref_main">Display &amp; touch preferences</string>

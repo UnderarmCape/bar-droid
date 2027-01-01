@@ -9,6 +9,7 @@ the engine (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block fin
 And its quit dialog's buttons a finger can take (the block below MousePress's: about 56 pixels high upright, some 3 mm).
 The block ends at MousePress's own end: test-31992 put widget:AllowQuit between it and MouseWheel, which the block's
 place once ran into (remake-check, 2026-11-18); that end alone is found once in 31958 and 31992 alike.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) the dialog is BAR's own.
 
 @@@ find
 	if hoveringButtons then
@@ -35,7 +36,7 @@ end
 			-- BAR Droid (phone): the quit dialog's buttons a finger can take: at least 8.5 % of the screen's short side (they
 			-- were about 56 pixels, some 3 mm, on the dev phone upright, 2026-11-18); the dialog grows up by the difference
 			local droidMin = mathFloor(math.min(vsx, vsy) * 0.085)
-			if buttonHeight < droidMin then
+			if buttonHeight < droidMin and not WG.BarDroidVanilla then
 				h = h + (droidMin - buttonHeight)
 				buttonHeight = droidMin
 			end

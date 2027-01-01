@@ -59,6 +59,14 @@ public final class Prefs {
     public static boolean noSeccomp = false;
     public static boolean verboseX = false;
     public static boolean audio = true;
+    /**
+     * "Mouse and keyboard only" (Kailil, 2027-01-01: "add a HARD toggle in the controls section in game and in the
+     * launcher ... so touch and gamepad is basically toggled off"): InputMode.only, here and in BAR's settings
+     * (bardroid_mode.lua, RtsTouch.controlsCheck).
+     */
+    public static boolean mouseOnly = false;
+    /** What the player said they play with, InputMode.TOUCH or PAD: a game starts with it when no mouse is connected (PAD: with one connected). */
+    public static String firstInput = InputMode.TOUCH;
     /** Finger gestures for an RTS (RtsTouch) instead of Termux:X11's desktop touch modes. */
     public static boolean rtsTouch = true;
     /** The game upright: the portrait dock for touch (Kailil, 2026-11-09; bardroid_portrait.lua, RtsTouch's pad). */
@@ -92,6 +100,7 @@ public final class Prefs {
      * bardroid_portrait.lua's dock).
      */
     static boolean startsUpright(android.content.Context c) {
+        if (mouseOnly || InputMode.NOW.mouse()) return false;   // (BAR as on a PC: wide, GameActivity.checkWide)
         if (!(turnWithPhone && autoRotate(c))) return portrait;
         android.view.Display d = c.getSystemService(android.hardware.display.DisplayManager.class)
                 .getDisplay(android.view.Display.DEFAULT_DISPLAY);
@@ -210,6 +219,8 @@ public final class Prefs {
         noSeccomp = s.getBoolean("noSeccomp", noSeccomp);
         verboseX = s.getBoolean("verboseX", verboseX);
         audio = s.getBoolean("audio", audio);
+        mouseOnly = s.getBoolean("mouseOnly", mouseOnly);
+        firstInput = InputMode.PAD.equals(s.getString("firstInput", firstInput)) ? InputMode.PAD : InputMode.TOUCH;
         rtsTouch = s.getBoolean("rtsTouch", rtsTouch);
         portrait = s.getBoolean("portrait", portrait);
         turnWithPhone = s.getBoolean("turnWithPhone", turnWithPhone);
@@ -253,6 +264,8 @@ public final class Prefs {
                 .putBoolean("noSeccomp", noSeccomp)
                 .putBoolean("verboseX", verboseX)
                 .putBoolean("audio", audio)
+                .putBoolean("mouseOnly", mouseOnly)
+                .putString("firstInput", firstInput)
                 .putBoolean("rtsTouch", rtsTouch)
                 .putBoolean("portrait", portrait)
                 .putBoolean("turnWithPhone", turnWithPhone)

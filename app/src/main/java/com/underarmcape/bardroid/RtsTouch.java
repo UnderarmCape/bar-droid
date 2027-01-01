@@ -216,6 +216,8 @@ final class RtsTouch {
     private final File dockFile = new File(widgetDir, "bardroid_dock.txt");          // the portrait dock (above)
     private final File camFile = new File(widgetDir, "bardroid_camctl.txt");         // the camera knob and rails (above)
     private final File snapFile = new File(widgetDir, "bardroid_snap.txt");          // the long press's aim (above)
+    private final File inputFile = new File(widgetDir, "bardroid_input.txt");        // InputMode.line, for a game that starts
+    private final File controlsFile = new File(widgetDir, "bardroid_controls.txt");  // the switch in BAR's settings (controls)
     private int[] heldKeys = {};                     // modifier keys held for a building's tap or drag
     private FileOutputStream log;
     private long logBytes;
@@ -408,6 +410,9 @@ final class RtsTouch {
         ioThread.start();
         io = new Handler(ioThread.getLooper());
         io.post(this::restartLog);
+        wasPad = InputMode.PAD.equals(input.mode());
+        controlsSeen = controlsFile.lastModified();
+        writeInput();
     }
 
     /** A new, empty touch log (the widget sees it shrink and reads from the start). */
@@ -733,12 +738,12 @@ final class RtsTouch {
         int lobbyAskAction = e.getActionMasked();
         if (lobbyAskAction == MotionEvent.ACTION_DOWN || lobbyAskAction == MotionEvent.ACTION_UP)
             lobbyAskWatch(lobbyAskAction == MotionEvent.ACTION_UP);
+        if (mouseHasIt(e)) return true;
         if (holdTouch(e)) return true;
         if (velocity != null) velocity.addMovement(e);
         if (dgunTouch(e)) return true;
         switch (e.getActionMasked()) {
             case MotionEvent.ACTION_DOWN: {
-                source("touch");
                 finishPlacedClick();
                 if (pingTapLater != null && !onPing(e.getX(), e.getY())) {   // (another touch: PING's single tap goes
                     ui.removeCallbacks(pingTapLater);   // now, its click finished just below)
@@ -2412,6 +2417,7 @@ final class RtsTouch {
      * @return true: done here; false: the caller sends Escape as before (BAR's own command, its chat, its windows)
      */
     boolean back() {
+        if (input.mouse()) return false;   // (BAR as on a PC: Escape)
         dockReadAt = 0;   // (read now: a pick made in the last 100 ms is not home)
         Dock d = dock();
         if (d == null) return false;   // (no dock: a BAR window over the game, the lobby over it, a pad or a mouse)
@@ -2786,23 +2792,22 @@ final class RtsTouch {
         return n <= 0 ? null : new String(b, 0, n, StandardCharsets.US_ASCII);
     }
 
-    private static final int TAPS_OFF_PAD = 3;          // this many touches ...
-    private static final long TAPS_OFF_PAD_MS = 6000;   // ... within this long end the pad's ways
-    private String inputSource;
-    private long inputSourceAt;
-    private boolean padInUse;
-    private int tapsOffPad;
-    private long tapsOffPadFrom;
+    private final InputMode input = InputMode.NOW;
+    private boolean wasPad;          // the pad had the game (its ways in the widgets end with "act fingers")
+    private boolean anyInput;        // any since this screen came up (assumeFingers)
+    private long inputSentAt;
+    private Runnable onMode;
+    /** Run on the UI thread whenever the controls change over (GameActivity: the gamepad's pump, a note). */
+    void setOnMode(Runnable r) { onMode = r; }
+
     /**
-     * The input just used: "touch", "mouse", "keyboard" or "pad" (UI thread). bardroid_spectate.lua shows its touch
-     * tools only after fingers. Sent when it changes, and again at most every 2 s while in use: a game started since
-     * reads only lines written after its start. The pad's use starts its ways in the widgets ("src pad": menus hidden
-     * until RB, its orders off); a few taps end them ("act fingers"; Kailil, 2026-10-30: "it should detect then
-     * disable gamepad only mode"), a mouse or keyboard at once.
+     * An input used (UI thread): the lobby's pointer hidden for fingers, and the game's widgets told when the controls
+     * change over (InputMode decides; "src touch", "src pad" or "src mouse": bardroid_mode.lua, bardroid_touch.lua), and
+     * again every few seconds while in use. The pad's use starts its ways in the widgets ("src pad": menus hidden until
+     * RB, its orders off); "act fingers" ends them.
      */
-    void source(String s) {
-        long now = SystemClock.uptimeMillis();
-        boolean fingers = s.equals("touch");
+    private void used(boolean fingers, boolean changed) {
+        anyInput = true;
         boolean overlay = fingers ? lobbyOverlay() : overlayLast;
         if (fingers != fingersLast || !cursorSynced || overlay != overlayLast) {   // (the lobby's pointer: hidden for
             // fingers, back for the rest; BAR's lobby over the game the same: an arrow stood where its Lobby button had
@@ -2811,20 +2816,135 @@ final class RtsTouch {
             overlayLast = overlay;
             showCursor(cursorWanted);
         }
-        if (s.equals("pad")) {
-            padInUse = true;
-            tapsOffPad = 0;
-        } else if (padInUse) {
-            if (tapsOffPad == 0 || now - tapsOffPadFrom > TAPS_OFF_PAD_MS) { tapsOffPad = 0; tapsOffPadFrom = now; }
-            if (++tapsOffPad >= TAPS_OFF_PAD || !s.equals("touch")) {
-                padInUse = false;
-                send("act fingers");
-            }
+        long now = SystemClock.uptimeMillis();
+        if (changed) changedOver();
+        else if (now - inputSentAt < 5000) return;
+        inputSentAt = now;
+        send("src " + input.mode());
+    }
+
+    private void changedOver() {
+        String m = input.mode();
+        boolean pad = InputMode.PAD.equals(m);
+        if (wasPad && !pad) send("act fingers");
+        wasPad = pad;
+        if (input.mouse()) letGoForMouse();
+        writeInput();
+        Log.i("input", "controls: " + (input.mouse() ? "mouse and keyboard" + (input.only() ? " only" : "") : pad ? "gamepad" : "touch"));
+        if (onMode != null) onMode.run();
+    }
+
+    /** Nothing of the touch controls stays behind under the mouse: a gesture, a GRID's button, QUEUE's Shift, INSERT. */
+    private void letGoForMouse() {
+        if (state != State.IDLE) cancelGesture();
+        gliding = false;
+        ui.removeCallbacks(fling);
+        gridLetGo();
+        releaseKeys();
+        queueWanted = insertWanted = altWanted = false;
+        if (queueHeld) { queueHeld = false; view().sendKeyEvent(0, KeyEvent.KEYCODE_SHIFT_LEFT, false); }
+        if (insertHeld) { insertHeld = false; view().sendKeyEvent(0, KeyEvent.KEYCODE_NUMPAD_MULTIPLY, false); }
+        if (altHeld) { altHeld = false; view().sendKeyEvent(0, KeyEvent.KEYCODE_ALT_LEFT, false); }
+        cursorOnDock = false;
+        fingersLast = false;
+        firstPerson = false;
+        showCursor(true);
+    }
+
+    /** The mode for a game that starts later and for bardroid_mode.lua as it loads (whole: a rename). */
+    private void writeInput() {
+        byte[] line = input.line().getBytes(StandardCharsets.US_ASCII);
+        io.post(() -> writeInputFile(inputFile, line));
+    }
+
+    static void writeInputFile(File file, byte[] line) {
+        File tmp = new File(file.getPath() + ".tmp");
+        //noinspection ResultOfMethodCallIgnored
+        file.getParentFile().mkdirs();
+        try (FileOutputStream o = new FileOutputStream(tmp)) { o.write(line); } catch (IOException e) {
+            Log.e("input", "the controls' file", e);
+            return;
         }
-        if (s.equals(inputSource) && now - inputSourceAt < 2000) return;
-        inputSource = s;
-        inputSourceAt = now;
-        send("src " + s);
+        if (!tmp.renameTo(file)) Log.e("input", "the controls' file: rename " + tmp);
+    }
+
+    /** A real mouse's pointer moved (view pixels), its button or wheel used; UI thread. */
+    void mouseMoved(float x, float y) {
+        boolean changed = input.mouseMoved(x, y, SystemClock.uptimeMillis());
+        if (changed || input.mouse()) used(false, changed);
+    }
+    void mouseUsed() { used(false, input.mouseUsed()); }
+    /** A pen, or a touch that is Termux:X11's (finger gestures off): the pointer shows, the controls stay as they are. */
+    void penUsed() { used(false, false); }
+    /** A key of a real keyboard. */
+    void keyUsed() {
+        boolean changed = input.key(SystemClock.uptimeMillis());
+        used(fingersLast && !changed, changed);
+    }
+    /** The gamepad; strong: a button or a stick well pushed. */
+    void padUsed(boolean strong) {
+        boolean changed = input.pad(strong);
+        if (changed || InputMode.PAD.equals(input.mode())) used(false, changed);
+    }
+    /** Devices came or went (GameActivity). */
+    void devices(boolean mouse, boolean maybeMouse, boolean pad) {
+        input.devices(mouse, maybeMouse);
+        if (!pad && input.padGone()) used(fingersLast, true);
+    }
+
+    private long controlsSeen;
+    /** "Mouse and keyboard only" switched in BAR's settings (bardroid_mode.lua writes "only 1" or "only 0"). */
+    void controlsCheck() {
+        long at = controlsFile.lastModified();
+        if (at == 0 || at == controlsSeen) return;
+        controlsSeen = at;
+        String s = readSmall(controlsFile);
+        if (s == null || !s.startsWith("only ")) return;
+        boolean only = s.startsWith("only 1");
+        if (only == input.only()) return;
+        Prefs.mouseOnly = only;
+        Prefs.save(activity);
+        Log.i("input", "mouse and keyboard only: " + (only ? "on" : "off") + " (BAR's settings)");
+        boolean changed = input.setOnly(only);
+        writeInput();
+        if (changed) used(false, true);
+        else if (onMode != null) onMode.run();
+    }
+
+    private boolean offGesture, plainGesture;   // this touch does nothing in the game, or is a plain click
+    private long offNoteAt;
+    /**
+     * The mouse and keyboard have the game: fingers do nothing there, so a palm on the screen opens nothing, and three
+     * taps bring the touch controls back. With "Mouse and keyboard only" they never do; with no mouse connected then a
+     * finger is a plain left click, so that nobody is locked out of the game's settings.
+     */
+    private boolean mouseHasIt(MotionEvent e) {
+        int a = e.getActionMasked();
+        long now = SystemClock.uptimeMillis();
+        if (a == MotionEvent.ACTION_DOWN) {
+            boolean game = gameWidgetRunning();
+            boolean was = input.mouse();
+            boolean changed = game ? input.touched(now) : input.touchedLobby(now);
+            plainGesture = was && input.only() && !input.mouseThere();
+            offGesture = was && (input.mouse() || game);   // (the touch that takes over too: the dock is not there yet)
+            if (!offGesture || changed) used(true, changed);
+            else if (!plainGesture && now - offNoteAt > 8000) {
+                offNoteAt = now;
+                android.widget.Toast.makeText(activity, input.only() ? activity.getString(R.string.touch_off_only)
+                        : activity.getString(R.string.touch_off_taps, input.tapsLeft()), android.widget.Toast.LENGTH_SHORT).show();
+            }
+        } else {
+            input.touching(now);
+        }
+        if (!offGesture) return false;
+        boolean up = a == MotionEvent.ACTION_UP || a == MotionEvent.ACTION_CANCEL;
+        if (plainGesture) {
+            if (a == MotionEvent.ACTION_DOWN) press(e.getX(), e.getY(), InputStub.BUTTON_LEFT, true);
+            else if (up) press(e.getX(), e.getY(), InputStub.BUTTON_LEFT, false);
+            else if (a == MotionEvent.ACTION_MOVE) moveCursor(e.getX(), e.getY());
+        }
+        if (up) offGesture = plainGesture = false;
+        return true;
     }
 
     /**
@@ -2834,7 +2954,7 @@ final class RtsTouch {
      * UI thread.
      */
     void assumeFingers() {
-        if (inputSource != null) return;
+        if (anyInput || !InputMode.TOUCH.equals(input.mode())) return;
         fingersLast = true;
         cursorSynced = false;
         showCursor(cursorWanted);

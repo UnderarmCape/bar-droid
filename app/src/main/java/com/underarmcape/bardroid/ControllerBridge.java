@@ -115,6 +115,56 @@ public final class ControllerBridge {
     }
     private boolean releaseWanted;
 
+    private volatile boolean quiet;
+    /** The mouse and keyboard have the game (InputMode): the pad moves and presses nothing until it takes over. */
+    void setQuiet(boolean on) {
+        if (on && !quiet) release();
+        quiet = on;
+    }
+
+    /** A button down, or a stick or trigger past half way: meant, not a worn stick's drift. */
+    synchronized boolean strong() {
+        if (Math.max(Math.max(Math.abs(lx), Math.abs(ly)), Math.max(Math.abs(rx), Math.abs(ry))) > 16384
+                || lt > TRIGGER_HELD || rt > TRIGGER_HELD) return true;
+        for (boolean b : buttons) if (b) return true;
+        return false;
+    }
+
+    /**
+     * A keyboard that says it is a gamepad too: Android makes one device of a gaming keyboard's interfaces, and its
+     * arrow keys, the D-pad's key codes, drove the pad's menus (found by reading the code, 2027-01-01). Its arrows are
+     * a pad's only once it has sent a real pad button or stick (a pad whose own interfaces include a keyboard's).
+     */
+    private static boolean keyboardToo(InputDevice d) {
+        return d != null && d.getKeyboardType() == InputDevice.KEYBOARD_TYPE_ALPHABETIC;
+    }
+    private final java.util.Set<Integer> padsSeen = new java.util.HashSet<>();   // (UI thread)
+
+    /** A gamepad is connected, and it is not a keyboard that says so. */
+    static boolean anyPad() {
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice d = InputDevice.getDevice(id);
+            if (isGamepad(d) && !keyboardToo(d)) return true;
+        }
+        return false;
+    }
+
+    /**
+     * An external mouse is connected (Samsung's built-in "sec_touchpad" says MOUSE too: external only). maybe: also one
+     * that is a keyboard as well (a gaming keyboard's interfaces are one device, and it says MOUSE with no mouse there).
+     */
+    static boolean anyMouse(boolean maybe) {
+        for (int id : InputDevice.getDeviceIds()) {
+            InputDevice d = InputDevice.getDevice(id);
+            if (d == null || d.isVirtual() || !d.supportsSource(InputDevice.SOURCE_MOUSE)) continue;
+            // (isExternal is Android 10's: before it, Samsung's built-in touchpad left out by its name; on Android 9
+            // the call threw NoSuchMethodError, lint's NewApi)
+            if (android.os.Build.VERSION.SDK_INT >= 29 ? !d.isExternal() : "sec_touchpad".equals(d.getName())) continue;
+            if (maybe || !keyboardToo(d)) return true;
+        }
+        return false;
+    }
+
     public static boolean isGamepad(InputDevice d) {
         if (d == null || d.isVirtual()) return false;
         int s = d.getSources();
@@ -155,6 +205,7 @@ public final class ControllerBridge {
                 hat(BTN_DPAD_UP, hy < -0.5f); hat(BTN_DPAD_DOWN, hy > 0.5f);
             }
             wakeIdle();
+            if (e.getDevice() != null && strong()) padsSeen.add(e.getDeviceId());
         }
         return true;
     }
@@ -176,7 +227,10 @@ public final class ControllerBridge {
     /** @return true if the key belongs to a gamepad and has been consumed. */
     public boolean onKey(KeyEvent e) {
         int idx = map(e.getKeyCode());
-        boolean fromPad = isGamepad(e.getDevice()) || KeyEvent.isGamepadButton(e.getKeyCode());
+        boolean padButton = KeyEvent.isGamepadButton(e.getKeyCode());
+        if (padButton) padsSeen.add(e.getDeviceId());
+        boolean fromPad = padButton || isGamepad(e.getDevice())
+                && (!keyboardToo(e.getDevice()) || padsSeen.contains(e.getDeviceId()));
         if (idx == -1 || !fromPad) return false;
         if (idx == IGNORED) return true;
         synchronized (this) {
@@ -232,6 +286,7 @@ public final class ControllerBridge {
                     if (camera != null && now - lastCamera >= CAMERA_MS) cameraLine = cameraLine(mode == MODE_GAME && !game.reticle());
                 }
                 if (mouse != null) mouseTick(now);
+                if (cameraLine != null && quiet && !cameraLine.equals("pad 0 0 0 0 0 0")) cameraLine = null;
                 if (cameraLine != null && mode != MODE_LOBBY && !cameraLine.equals(cameraSent)) {
                     camera.padLine(cameraLine);
                     cameraSent = cameraLine;
@@ -286,7 +341,7 @@ public final class ControllerBridge {
             if (mode == MODE_GAME) game.cancelDrag();
             releaseAll();
         }
-        if (mode == MODE_OFF) return;
+        if (mode == MODE_OFF || quiet) return;
         if (mode == MODE_GAME) {   // v0.8.5's controls (PadGame)
             game.tick(held, tapped, x, y, ltHeld, rtHeld, active, dt);
             return;

@@ -21,7 +21,7 @@ final class SettingsMerge {
     static final String[] ALWAYS = {
             "Fullscreen", "WindowBorderless", "WindowPosX", "WindowPosY", "XResolutionWindowed", "YResolutionWindowed",
             "MinimizeOnFocusLoss", "BlockCompositing", "CompressTextures", "ForceDisableGL4", "ThreadPinPolicy",
-            "HardwareCursor", "WindowedEdgeMove", "FullscreenEdgeMove", "UseSDLAudio", "snd_device",
+            "HardwareCursor", "UseSDLAudio", "snd_device",   // (edge scrolling: launch-bar.sh, by the controls in use)
             "VFSCacheArchiveFiles", "TextureMemPoolSize", "LogFlushLevel",
     };
 

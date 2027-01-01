@@ -7,17 +7,20 @@ larger, and kept left of the screen's right edge; the spawn order's panel ("Team
 width, as wide as its names or the button) moved left until it ends on the screen, the button under it; the button's
 rect for the app's touch widget (WG.BarDroidTapPanels: a tap hides the pointer, a drag pans). Applied by the
 engine (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block finds no place, BAR's own file runs.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) all of it is BAR's own.
 
 @@@ find
 	local currentButtonW = mathFloor(orgbuttonW * uiScale / 2) * 2
 	local currentButtonH = mathFloor(orgbuttonH * uiScale / 2) * 2
 @@@ with
 	-- BAR Droid (phone): a finger's height, at least 8.5 % of the screen's short side
-	local droidF = math.max(1, math.min(vsx, vsy) * 0.085 / math.max(1, orgbuttonH * uiScale))
+	local droidF = WG.BarDroidVanilla and 1 or math.max(1, math.min(vsx, vsy) * 0.085 / math.max(1, orgbuttonH * uiScale))
 	local currentButtonW = mathFloor(orgbuttonW * uiScale * droidF / 2) * 2
 	local currentButtonH = mathFloor(orgbuttonH * uiScale * droidF / 2) * 2
 	-- (and on the screen whole: "Unlock Position" after Ready, wider, ran past the right edge upright)
-	buttonX = math.min(buttonX, vsx - mathFloor(currentButtonW / 2) - (uiPadding or 0) - 2)
+	if not WG.BarDroidVanilla then
+		buttonX = math.min(buttonX, vsx - mathFloor(currentButtonW / 2) - (uiPadding or 0) - 2)
+	end
 @@@ end
 
 @@@ find
@@ -25,7 +28,7 @@ engine (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block finds n
 			24 * uiScale,
 @@@ with
 			(buttonRect[2] + ((buttonRect[4] - buttonRect[2]) / 2)) - (buttonH * 0.16),
-			24 * uiScale * math.max(1, math.min(vsx, vsy) * 0.085 / math.max(1, orgbuttonH * uiScale)), -- BAR Droid (phone)
+			24 * uiScale * (WG.BarDroidVanilla and 1 or math.max(1, math.min(vsx, vsy) * 0.085 / math.max(1, orgbuttonH * uiScale))), -- BAR Droid (phone)
 @@@ end
 
 @@@ find
@@ -62,7 +65,11 @@ function widget:Shutdown()
 @@@ with
 		-- BAR Droid (phone): the team's placement panel on the screen whole (from 78 % of the width it ran past the right
 		-- edge upright, and the button under it with it), the button under the panel as BAR has it
-		x = math.max(0, math.min(x, vsx - max_width - 4))
-		buttonX = mathFloor(x) + max_width / 2
-		buttonX = math.min(buttonX, vsx - mathFloor(buttonW / 2) - (uiPadding or 0) - 2)
+		if WG.BarDroidVanilla then
+			buttonX = mathFloor(vsx * buttonPosX) + max_width / 2
+		else
+			x = math.max(0, math.min(x, vsx - max_width - 4))
+			buttonX = mathFloor(x) + max_width / 2
+			buttonX = math.min(buttonX, vsx - mathFloor(buttonW / 2) - (uiPadding or 0) - 2)
+		end
 @@@ end

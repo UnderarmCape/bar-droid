@@ -7,6 +7,7 @@ left if it would run past the screen's right edge. BAR's interface scale itself 
 uses it; bardroid_chat.lua keeps its lines clear of it by BAR's numbers). And its rect for the app's touch widget
 (WG.BarDroidTapPanels): a tap on it hides the pointer, a drag from it pans. Applied by the engine (BarDroidPhoneLuaDir)
 to BAR's file as LuaUI loads it; if a block finds no place, BAR's own file runs.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) all of it is BAR's own.
 
 @@@ find
 local buttonDrawn = false
@@ -22,7 +23,7 @@ local droidButtonFs -- BAR Droid (phone): the button's words, as large as the bu
 	UiElement = WG.FlowUI.Draw.Element
 @@@ with
 	-- BAR Droid (phone): a finger's height, at least 8.5 % of the screen's short side (its words with it)
-	local droidF = math.max(1, math.min(vsx, vsy) * 0.085 / math.max(1, orgbuttonH * uiScale))
+	local droidF = WG.BarDroidVanilla and 1 or math.max(1, math.min(vsx, vsy) * 0.085 / math.max(1, orgbuttonH * uiScale))
 	buttonW = mathFloor(orgbuttonW * uiScale * droidF / 2) * 2
 	buttonH = mathFloor(orgbuttonH * uiScale * droidF / 2) * 2
 	droidButtonFs = 24 * uiScale * droidF
@@ -38,7 +39,9 @@ end
 @@@ with
 	uiPadding = mathFloor(elementPadding * 4.5)
 	-- BAR Droid (phone): on the screen whole (larger, a long caption ran past the right edge upright)
-	buttonX = math.max(mathFloor(buttonW / 2) + uiPadding, math.min(buttonX, vsx - mathFloor(buttonW / 2) - uiPadding - 2))
+	if not WG.BarDroidVanilla then
+		buttonX = math.max(mathFloor(buttonW / 2) + uiPadding, math.min(buttonX, vsx - mathFloor(buttonW / 2) - uiPadding - 2))
+	end
 
 	createButton()
 end

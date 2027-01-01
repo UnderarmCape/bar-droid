@@ -14,6 +14,7 @@ BAR's test-32409 (2026-12-30) leaves the map's edge alone itself and tests again
 moved; a building just picked, the dock and a camera moving under a resting pointer are still ours.
 Applied by the engine (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block finds no place, BAR's own file
 runs.
+With a mouse and keyboard (WG.BarDroidVanilla, bardroid_mode.lua) all of it is BAR's own.
 
 @@@ find
 -- DrawWorld because update doesn't run pregame
@@ -24,6 +25,9 @@ function widget:DrawWorld()
 -- test (the building it was picked as, or the twin that test chose, kept)
 local droidDef, droidX, droidY
 local function droidPointerStale(unitDefID, x, z)
+	if WG.BarDroidVanilla then -- (a mouse and keyboard: BAR's own way)
+		return false
+	end
 	local mx, my = spGetMouseState()
 	local picked = unitDefID ~= droidDef
 	local moved = mx ~= droidX or my ~= droidY
