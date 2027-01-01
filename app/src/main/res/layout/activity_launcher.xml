@@ -1,181 +1,290 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/root"
+<!-- The launcher as BAR's main menu (Kailil, 2027-01-01): BAR's background, logo, menu buttons and framed panel
+     (tools/make-launcher-art.py). Wide: the menu at the left, the panel beside it. Upright: logo, panel, menu, and a page
+     opened fills the screen (LauncherActivity.fitLayout). -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/launcher"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:clipToPadding="false"
-    android:padding="12dp">
+    tools:ignore="ContentDescription">
 
-    <!-- Above the settings, or beside them on a wide screen: LauncherActivity.fitLayout. Beside them it scrolls (the
-         device lines and the log under the buttons) and fades at its edges as the settings do (a line cut in half at
-         the screen's bottom, dev phone sideways, 2026-11-05). -->
-    <ScrollView
-        android:id="@+id/top"
+    <ImageView
+        android:id="@+id/background"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:requiresFadingEdge="vertical"
-        android:fadingEdgeLength="24dp">
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
-            <TextView
-                android:id="@+id/title"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/app_name"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="22sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/status"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:textColor="?android:attr/textColorPrimary"
-                android:textSize="14sp"
-                android:paddingTop="6dp"
-                android:paddingBottom="6dp" />
-
-            <!-- (the rows 4 dp wider on each side: the button's background keeps a 4 dp transparent edge, and their faces
-                 stood inside the text and the divider's line, dev phone 2026-11-16) -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="-4dp"
-                android:layout_marginEnd="-4dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-                <Button style="@style/LauncherButton" android:id="@+id/btnInstall" android:text="@string/btn_install" />
-                <Button style="@style/LauncherButton.Main" android:id="@+id/btnPlay" android:text="@string/btn_play" />
-                <Button style="@style/LauncherButton.Main" android:id="@+id/btnLobby" android:text="@string/btn_lobby" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="-4dp"
-                android:layout_marginEnd="-4dp"
-                android:baselineAligned="false"
-                android:orientation="horizontal">
-                <Button style="@style/LauncherButton.Small" android:id="@+id/btnGlCheck" android:text="@string/btn_glcheck" />
-                <Button style="@style/LauncherButton.Small" android:id="@+id/btnBench" android:text="@string/btn_bench" />
-                <Button style="@style/LauncherButton.Small" android:id="@+id/btnDisplayPrefs" android:text="@string/btn_display_prefs" />
-                <Button style="@style/LauncherButton.Small" android:id="@+id/btnShareLogs" android:text="@string/btn_share_logs" />
-                <Button style="@style/LauncherButton.Small" android:id="@+id/btnStop" android:text="@string/btn_stop" />
-            </LinearLayout>
-
-        </LinearLayout>
-    </ScrollView>
-
-    <!-- Where the settings scroll under the buttons (its size: LauncherActivity.fitLayout); they fade out at its edges
-         (a line cut in half under the divider read as a glitch, dev phone 2026-11-03). -->
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/launcher_bg" />
     <View
-        android:id="@+id/divider"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:alpha="0.4"
-        android:background="?attr/colorAccent" />
+        android:layout_height="match_parent"
+        android:background="@drawable/launcher_scrim" />
 
-    <!-- (its scrollbar in a margin of its own, out in the screen's edge: over the text it covered the long settings'
-         line ends; LauncherActivity.fitLayout) -->
-    <ScrollView
-        android:id="@+id/settings"
+    <LinearLayout
+        android:id="@+id/root"
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:paddingEnd="10dp"
-        android:scrollbarStyle="outsideOverlay"
-        android:requiresFadingEdge="vertical"
-        android:fadingEdgeLength="24dp">
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
         <LinearLayout
+            android:id="@+id/column"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical">
 
-            <!-- (on a wide screen under the buttons instead: LauncherActivity.fitLayout); the launcher's own type, a
-                 step quieter than the settings (in monospace its sentences broke like a log's lines); 12sp: a phone
-                 turned sideways has room for all of it under the buttons -->
-            <TextView
-                android:id="@+id/device"
+            <ImageView
+                android:id="@+id/logo"
+                android:layout_width="match_parent"
+                android:layout_height="120dp"
+                android:contentDescription="@string/app_name"
+                android:scaleType="fitStart"
+                android:src="@drawable/launcher_logo" />
+
+            <LinearLayout
+                android:id="@+id/menu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="12sp"
-                android:textColor="?android:attr/textColorSecondary"
-                android:paddingTop="8dp" />
-
-            <TextView style="@style/LauncherSection" android:text="@string/settings_game" />
-
-            <TextView style="@style/LauncherFieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/edMap" android:text="@string/lbl_map" />
-            <!-- (14sp: the settings' size; the field's own 18sp stood out over every setting. The fields 4 dp out on each
-                 side, as the buttons: their background's transparent edge kept the text and the line inside the labels
-                 above them, dev phone 2026-11-16) -->
-            <!-- (a text field that drops down the maps installed: LauncherActivity.installedMaps) -->
-            <!-- (Done on the keyboard, as the Mesa field: its Next took the focus to a setting below, the keyboard up) -->
-            <AutoCompleteTextView android:id="@+id/edMap" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="-4dp" android:layout_marginEnd="-4dp" android:inputType="text" android:imeOptions="actionDone" android:textSize="14sp" android:importantForAutofill="no" android:completionThreshold="1" android:drawableEnd="@drawable/ic_dropdown" />
-
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAudio" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_audio" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAutoLobby" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_auto_lobby" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAutoUpdate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_auto_update" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbPhoneEngine" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_phone_engine" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbRtsTouch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_rts_touch" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbTurnWithPhone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_turn_with_phone" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbPortrait" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_portrait" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbLandDock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_land_dock" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbCaptureShortcuts" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_capture_shortcuts" />
-
-            <!-- (the maps' size now in its text: LauncherActivity.mapCapLabel) -->
-            <TextView style="@style/LauncherFieldLabel" android:id="@+id/lblMapCap" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lbl_map_cap" android:paddingTop="8dp" />
-            <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgMapCap">
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbMap3" android:text="@string/rb_map3" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbMap5" android:text="@string/rb_map5" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbMapNone" android:text="@string/rb_map_none" />
-            </RadioGroup>
-
-            <TextView style="@style/LauncherSection" android:text="@string/settings_graphics" />
-
-            <TextView style="@style/LauncherFieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lbl_fps_cap" />
-            <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgFpsCap">
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbFps30" android:text="@string/rb_fps30" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbFps60" android:text="@string/rb_fps60" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbFpsNone" android:text="@string/rb_fps_none" />
-            </RadioGroup>
-            <TextView style="@style/LauncherFieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/lbl_render_scale" android:paddingTop="8dp" />
-            <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgRenderScale">
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRender100" android:text="@string/rb_render100" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRender85" android:text="@string/rb_render85" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRender70" android:text="@string/rb_render70" />
-                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRenderNative" android:text="@string/rb_render_native" />
-            </RadioGroup>
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbUpscale" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_upscale" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbUpscaleCompare" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_upscale_compare" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbLateDrop" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_late_drop" />
-
-            <TextView style="@style/LauncherSection" android:text="@string/settings_advanced" />
-
-            <!-- (the name and what it does above the field, as the map's and Mesa's) -->
-            <TextView style="@style/LauncherFieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/edWorkers" android:text="@string/lbl_workers" />
-            <EditText android:id="@+id/edWorkers" android:layout_width="64dp" android:layout_height="wrap_content" android:layout_marginStart="-4dp" android:inputType="number" android:textSize="14sp" android:importantForAutofill="no" />
-
-            <TextView style="@style/LauncherFieldLabel" android:layout_width="match_parent" android:layout_height="wrap_content" android:labelFor="@+id/edMesaUrl" android:text="@string/lbl_mesa_url" />
-            <!-- (wrapped, the whole address shown: a single line ran off the screen mid-word) -->
-            <EditText android:id="@+id/edMesaUrl" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginStart="-4dp" android:layout_marginEnd="-4dp" android:inputType="textUri|textMultiLine" android:maxLines="4" android:imeOptions="actionDone" android:textSize="11sp" android:importantForAutofill="no" />
-
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbZink" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_zink" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbCompat45" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_compat45" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbLobbyBridge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_lobby_bridge" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbNoSeccomp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_noseccomp" />
-            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbVerboseX" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/cb_verbosex" />
-            <Button android:id="@+id/btnSave" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:layout_marginStart="-4dp" android:layout_marginEnd="-4dp" android:textAllCaps="false" android:text="@string/btn_save" />
-
-            <!-- (the log: under the buttons on a wide screen, LauncherActivity.fitLayout) -->
-            <TextView style="@style/LauncherSection" android:id="@+id/logTitle" android:text="@string/log_title" />
-            <ScrollView android:id="@+id/logScroll" android:layout_width="match_parent" android:layout_height="300dp" android:nestedScrollingEnabled="true" android:background="@drawable/log_box">
-                <!-- (padding: the lines ran along the box's left edge) -->
-                <TextView android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textSize="10sp" android:textIsSelectable="true" android:padding="6dp" />
-            </ScrollView>
+                android:orientation="vertical">
+                <Button style="@style/LauncherButton.Play" android:id="@+id/btnLobby" android:text="@string/btn_lobby" />
+                <LinearLayout style="@style/LauncherMenuRow" android:id="@+id/menuRow1">
+                    <Button style="@style/LauncherButton.Menu" android:id="@+id/btnPlay" android:text="@string/btn_play" />
+                    <Button style="@style/LauncherButton.Menu" android:id="@+id/btnControls" android:text="@string/page_controls" />
+                </LinearLayout>
+                <LinearLayout style="@style/LauncherMenuRow" android:id="@+id/menuRow2">
+                    <Button style="@style/LauncherButton.Menu" android:id="@+id/btnGuide" android:text="@string/page_guide" />
+                    <Button style="@style/LauncherButton.Menu" android:id="@+id/btnSettings" android:text="@string/page_settings" />
+                </LinearLayout>
+            </LinearLayout>
         </LinearLayout>
-    </ScrollView>
-</LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/panel"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/launcher_frame"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:id="@+id/pageHead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <ImageButton
+                    android:id="@+id/btnBack"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:background="@drawable/launcher_row_bg"
+                    android:contentDescription="@string/btn_back"
+                    android:src="@drawable/ic_launcher_back" />
+                <TextView
+                    android:id="@+id/pageTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins_medium"
+                    android:textColor="@color/launcher_white"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Settings: Simple or Advanced, as BAR's -->
+            <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgLevel" android:visibility="gone">
+                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbSimple" android:text="@string/level_simple" />
+                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbAdvanced" android:text="@string/level_advanced" />
+            </RadioGroup>
+            <!-- Guide: whose controls -->
+            <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgGuide" android:visibility="gone">
+                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbGuideTouch" android:text="@string/input_touch" />
+                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbGuidePad" android:text="@string/input_pad" />
+                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbGuideMouse" android:text="@string/guide_mouse" />
+            </RadioGroup>
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+                <ScrollView style="@style/LauncherPage" android:id="@+id/pageHome">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/title"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_medium"
+                            android:paddingTop="8dp"
+                            android:textColor="@color/launcher_white"
+                            android:textSize="20sp" />
+
+                        <!-- A first install: one bar for all of it (InstallProgress) -->
+                        <LinearLayout
+                            android:id="@+id/progressRow"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:visibility="gone">
+                            <ProgressBar
+                                android:id="@+id/progress"
+                                style="@android:style/Widget.Material.ProgressBar.Horizontal"
+                                android:layout_width="0dp"
+                                android:layout_height="18dp"
+                                android:layout_weight="1"
+                                android:max="1000"
+                                android:progressDrawable="@drawable/launcher_progress" />
+                            <TextView
+                                android:id="@+id/percent"
+                                android:layout_width="56dp"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_medium"
+                                android:gravity="end"
+                                android:textColor="@color/launcher_white"
+                                android:textSize="16sp" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/status"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:paddingTop="6dp"
+                            android:textColor="@color/launcher_dim"
+                            android:textSize="13sp" />
+
+                        <Button style="@style/LauncherButton.Stop" android:id="@+id/btnStop" android:text="@string/btn_stop" android:visibility="gone" />
+
+                        <TextView style="@style/LauncherSection" android:id="@+id/inputsTitle" android:text="@string/inputs_title" />
+                        <include android:id="@+id/homeInputs" layout="@layout/launcher_inputs" />
+                        <TextView style="@style/LauncherNote" android:id="@+id/homeInputNote" />
+                    </LinearLayout>
+                </ScrollView>
+
+                <ScrollView style="@style/LauncherPage" android:id="@+id/pageControls" android:visibility="gone">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/LauncherSection" android:paddingTop="2dp" android:text="@string/inputs_title" />
+                        <include android:id="@+id/controlInputs" layout="@layout/launcher_inputs" />
+                        <TextView style="@style/LauncherNote" android:id="@+id/controlInputNote" />
+                        <!-- The hard switch (Kailil, 2027-01-01), as in BAR's settings, Control: bardroid_mode.lua, RtsTouch.controlsCheck -->
+                        <CheckBox style="@style/LauncherCheck" android:id="@+id/cbMouseOnly" android:layout_marginTop="10dp" android:text="@string/cb_mouse_only" />
+                        <Button style="@style/LauncherButton.Wide" android:id="@+id/btnToGuide" android:text="@string/btn_to_guide" />
+                    </LinearLayout>
+                </ScrollView>
+
+                <ScrollView style="@style/LauncherPage" android:id="@+id/pageGuide" android:visibility="gone">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:id="@+id/guideList"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+                        <Button style="@style/LauncherButton.Wide" android:id="@+id/btnBarGuides" android:text="@string/btn_bar_guides" />
+                        <Button style="@style/LauncherButton.Wide" android:id="@+id/btnBarKeys" android:text="@string/btn_bar_keys" />
+                    </LinearLayout>
+                </ScrollView>
+
+                <ScrollView style="@style/LauncherPage" android:id="@+id/pageSettings" android:visibility="gone">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView style="@style/LauncherSection" android:text="@string/settings_game" />
+                        <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAudio" android:text="@string/cb_audio" />
+                        <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAutoLobby" android:text="@string/cb_auto_lobby" />
+                        <TextView style="@style/LauncherFieldLabel" android:labelFor="@+id/edMap" android:text="@string/lbl_map" />
+                        <!-- (a text field that drops down the maps installed: LauncherActivity.installedMaps; Done on the keyboard: its Next took
+                             the focus to a setting below, the keyboard up) -->
+                        <AutoCompleteTextView style="@style/LauncherField" android:id="@+id/edMap" android:inputType="text" android:imeOptions="actionDone" android:completionThreshold="1" android:drawableEnd="@drawable/ic_dropdown" />
+                        <LinearLayout android:id="@+id/advGame" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbAutoUpdate" android:text="@string/cb_auto_update" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbPhoneEngine" android:text="@string/cb_phone_engine" />
+                            <!-- (the maps' size now in its text: LauncherActivity.mapCapLabel) -->
+                            <TextView style="@style/LauncherFieldLabel" android:id="@+id/lblMapCap" android:text="@string/lbl_map_cap" />
+                            <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgMapCap">
+                                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbMap3" android:text="@string/rb_map3" />
+                                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbMap5" android:text="@string/rb_map5" />
+                                <RadioButton style="@style/LauncherRadio" android:id="@+id/rbMapNone" android:text="@string/rb_map_none" />
+                            </RadioGroup>
+                        </LinearLayout>
+                        <TextView style="@style/LauncherSection" android:text="@string/settings_screen" />
+                        <CheckBox style="@style/LauncherCheck" android:id="@+id/cbTurnWithPhone" android:text="@string/cb_turn_with_phone" />
+                        <CheckBox style="@style/LauncherCheck" android:id="@+id/cbPortrait" android:text="@string/cb_portrait" />
+                        <LinearLayout android:id="@+id/advControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbLandDock" android:text="@string/cb_land_dock" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbRtsTouch" android:text="@string/cb_rts_touch" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbCaptureShortcuts" android:text="@string/cb_capture_shortcuts" />
+                        </LinearLayout>
+                        <TextView style="@style/LauncherSection" android:text="@string/settings_graphics" />
+                        <TextView style="@style/LauncherFieldLabel" android:text="@string/lbl_fps_cap" />
+                        <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgFpsCap">
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbFps30" android:text="@string/rb_fps30" />
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbFps60" android:text="@string/rb_fps60" />
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbFpsNone" android:text="@string/rb_fps_none" />
+                        </RadioGroup>
+                        <TextView style="@style/LauncherFieldLabel" android:text="@string/lbl_render_scale" />
+                        <RadioGroup style="@style/LauncherRadioRow" android:id="@+id/rgRenderScale">
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRender100" android:text="@string/rb_render100" />
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRender85" android:text="@string/rb_render85" />
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRender70" android:text="@string/rb_render70" />
+                            <RadioButton style="@style/LauncherRadio" android:id="@+id/rbRenderNative" android:text="@string/rb_render_native" />
+                        </RadioGroup>
+                        <LinearLayout android:id="@+id/advGraphics" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbUpscale" android:text="@string/cb_upscale" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbLateDrop" android:text="@string/cb_late_drop" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbUpscaleCompare" android:text="@string/cb_upscale_compare" />
+                        </LinearLayout>
+                        <LinearLayout android:id="@+id/advAll" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
+                            <TextView style="@style/LauncherSection" android:text="@string/settings_repair" />
+                            <LinearLayout style="@style/LauncherToolRow">
+                                <Button style="@style/LauncherButton.Tool" android:id="@+id/btnInstall" android:text="@string/btn_install" />
+                                <Button style="@style/LauncherButton.Tool" android:id="@+id/btnShareLogs" android:text="@string/btn_share_logs" />
+                            </LinearLayout>
+                            <LinearLayout style="@style/LauncherToolRow">
+                                <Button style="@style/LauncherButton.Tool" android:id="@+id/btnDisplayPrefs" android:text="@string/btn_display_prefs" />
+                                <Button style="@style/LauncherButton.Tool" android:id="@+id/btnGlCheck" android:text="@string/btn_glcheck" />
+                                <Button style="@style/LauncherButton.Tool" android:id="@+id/btnBench" android:text="@string/btn_bench" />
+                            </LinearLayout>
+                            <TextView
+                                android:id="@+id/device"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingTop="10dp"
+                                android:textColor="@color/launcher_dim"
+                                android:textSize="12sp" />
+                            <TextView style="@style/LauncherSection" android:text="@string/settings_advanced" />
+                            <TextView style="@style/LauncherFieldLabel" android:labelFor="@+id/edWorkers" android:text="@string/lbl_workers" />
+                            <EditText style="@style/LauncherField" android:id="@+id/edWorkers" android:layout_width="72dp" android:inputType="number" />
+                            <TextView style="@style/LauncherFieldLabel" android:labelFor="@+id/edMesaUrl" android:text="@string/lbl_mesa_url" />
+                            <!-- (wrapped, the whole address shown: a single line ran off the screen mid-word) -->
+                            <EditText style="@style/LauncherField" android:id="@+id/edMesaUrl" android:inputType="textUri|textMultiLine" android:maxLines="4" android:imeOptions="actionDone" android:textSize="11sp" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbZink" android:text="@string/cb_zink" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbCompat45" android:text="@string/cb_compat45" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbLobbyBridge" android:text="@string/cb_lobby_bridge" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbNoSeccomp" android:text="@string/cb_noseccomp" />
+                            <CheckBox style="@style/LauncherCheck" android:id="@+id/cbVerboseX" android:text="@string/cb_verbosex" />
+                            <TextView style="@style/LauncherSection" android:text="@string/log_title" />
+                            <ScrollView android:id="@+id/logScroll" android:layout_width="match_parent" android:layout_height="300dp" android:nestedScrollingEnabled="true" android:background="@drawable/log_box">
+                                <!-- (padding: the lines ran along the box's left edge) -->
+                                <TextView android:id="@+id/log" android:layout_width="match_parent" android:layout_height="wrap_content" android:fontFamily="monospace" android:textSize="10sp" android:textIsSelectable="true" android:padding="6dp" />
+                            </ScrollView>
+                        </LinearLayout>
+                    </LinearLayout>
+                </ScrollView>
+            </FrameLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

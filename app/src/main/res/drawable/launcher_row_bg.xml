@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A setting with the focus (a gamepad or keys) or under a finger. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true"><shape><solid android:color="#332A9DFF" /><corners android:radius="3dp" /></shape></item>
+    <item android:state_pressed="true"><shape><solid android:color="#222A9DFF" /><corners android:radius="3dp" /></shape></item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

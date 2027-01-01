@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- (inset: the box level with the first line of the words beside it) -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_checked="true"><inset android:drawable="@drawable/launcher_check_on" android:insetTop="5dp" /></item>
+    <item><inset android:drawable="@drawable/launcher_check_off" android:insetTop="5dp" /></item>
+</selector>

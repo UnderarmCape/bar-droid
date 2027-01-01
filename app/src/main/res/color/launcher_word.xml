@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A menu button's words: light blue on the blue of the page shown, as BAR's. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_selected="true" android:color="#FF8FD4FF" />
+    <item android:state_checked="true" android:color="#FF8FD4FF" />
+    <item android:color="#FFFFFFFF" />
+</selector>

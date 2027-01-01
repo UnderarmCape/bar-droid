@@ -1,4 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_bg">#1A2127</color>
+    <!-- The launcher (BAR's menu: white words, grey explanations, light blue heads) -->
+    <color name="launcher_white">#FFFFFFFF</color>
+    <color name="launcher_dim">#FFA9B6C2</color>
+    <color name="launcher_blue">#FF5CC0FF</color>
+    <color name="launcher_night">#FF070B12</color>
 </resources>

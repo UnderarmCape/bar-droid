@@ -28,7 +28,7 @@ The app runs BAR's real engine on the phone and downloads the game from BAR's ow
 [size=4][b]Getting started[/b][/size]
 [list=1]
 [*]Download the APK from [url={RELEASES_URL}]the Releases page[/url] and open it on the phone (allow installing when Android asks).
-[*]Open [b]Beyond All Reason[/b] and tap [b]Install / Update[/b]: about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi.
+[*]Open [b]Beyond All Reason[/b]: it downloads BAR by itself (about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi) and starts it.
 [*]Tap [b]Play vs AI[/b] for a skirmish, or [b]Lobby[/b] to log in and play online.
 [*]Drag to pan, pinch to zoom, tap to select, long press to send units.
 [*]Upright, use the touch dock at the bottom: the build grid, the orders, metal and energy, your groups.

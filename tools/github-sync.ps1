@@ -20,7 +20,13 @@ $ErrorActionPreference = "Stop"
 $App = Split-Path -Parent $PSScriptRoot
 $Root = Split-Path -Parent $App
 $gh = "C:\Tools\GitHubCLI\gh\bin\gh.exe"   # (gh.bat's own settings, set here: through cmd a release title with "|" or quotes broke the call)
-$env:GH_CONFIG_DIR = "C:\Tools\GitHubCLI\config"; $env:GH_NO_UPDATE_NOTIFIER = "1"
+$env:GH_NO_UPDATE_NOTIFIER = "1"
+if (Test-Path $gh) { $env:GH_CONFIG_DIR = "C:\Tools\GitHubCLI\config" }
+else {   # (the desktop has the installed one, with its own sign-in: docs/DESKTOP-HANDOFF.md)
+  $gh = @((Get-Command gh.exe -ErrorAction SilentlyContinue).Source, "$env:ProgramFiles\GitHub CLI\gh.exe") |
+    Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+  if (-not $gh) { throw "no GitHub CLI here: C:\Tools\GitHubCLI or an installed gh" }
+}
 $git = Join-Path $Root "toolchain\git\cmd\git.exe"
 if (-not (Test-Path $git)) { $git = (Get-Command git -ErrorAction Stop).Source }
 $owner = "UnderarmCape"
@@ -29,7 +35,7 @@ $env:GIT_TERMINAL_PROMPT = "0"
 function Git([string]$dir, [string[]]$gitArgs) {
   $eap = $ErrorActionPreference; $ErrorActionPreference = "Continue"   # (git's progress goes to stderr)
   try {
-    $out = & $git -C $dir -c credential.helper= -c "credential.helper=!'C:/Tools/GitHubCLI/gh.bat' auth git-credential" @gitArgs 2>&1 |
+    $out = & $git -C $dir -c credential.helper= -c "credential.helper=!'$($gh -replace '\\', '/')' auth git-credential" @gitArgs 2>&1 |
       ForEach-Object { "$_" }
     $code = $LASTEXITCODE
   } finally { $ErrorActionPreference = $eap }

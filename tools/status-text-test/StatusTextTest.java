@@ -183,7 +183,7 @@ public class StatusTextTest {
             if (!ok) failed++;
             System.out.println((ok ? "PASS " : "FAIL ") + "exit " + c[0] + " -> " + got);
         }
-        // StatusText.installFailure / notInstalled: an install's failure in a player's words with what to do (release
+        // StatusText.installFailure: an install's failure in a player's words with what to do (release
         // overhaul audit, 2026-11-21: the launcher showed the exception's own)
         Object[][] fails = {
             { "write failed: ENOSPC (No space left on device)", "storage full: free some space" },
@@ -192,19 +192,68 @@ public class StatusTextTest {
             { "Unable to resolve host \"github.com\": No address associated with hostname", "no connection: connect to the internet" },
             { "failed to connect to github.com/140.82.121.4 (port 443) after 15000ms", "no connection" },
             { "container step 'content' failed with exit code 42 (see log)", "BAR's game did not download" },
-            { "container step 'apt' failed with exit code 100 (see log)", "container step 'apt' failed with exit code 100 (see log): tap Install / Update to carry on" },
-            { null, "something went wrong: tap Install / Update" } };
+            { "container step 'apt' failed with exit code 100 (see log)", "container step 'apt' failed with exit code 100 (see log). Try again carries on" },
+            { null, "something went wrong. Try again" } };
         for (Object[] f : fails) {
             String got = StatusText.installFailure((String) f[0]);
-            boolean ok = got.startsWith((String) f[1]) && got.contains("tap Install / Update to carry on where it stopped");
+            boolean ok = got.startsWith((String) f[1]) && got.contains("Try again carries on where it stopped");
             if (!ok) failed++;
             System.out.println((ok ? "PASS " : "FAIL ") + "install failure: " + f[0] + " -> " + got);
         }
-        boolean ni = StatusText.notInstalled("idle").equals("Not installed: tap Install / Update")
-                && StatusText.notInstalled("install content: downloading BAR's game (45%)").equals("Not installed. Installing: downloading BAR's game (45%)")
-                && StatusText.notInstalled("install failed: no connection: x").equals("Not installed. Install failed: no connection: x");
-        failed += ni ? 0 : 1;
-        System.out.println((ni ? "PASS " : "FAIL ") + "not installed: what to do, or what the install does now");
+        // InstallProgress: a first install as one bar (the launcher, 2027-01-01): the statuses of one in their order, 20 s
+        // apart; never backwards, near its end at the end, the words a player's
+        String[][] run = {
+            { "installing", "Getting ready" },
+            { "install rootfs: starting (0%)", "Downloading the Linux system" },
+            { "install rootfs: downloading Debian 20.0 MB / 45.0 MB (12%)", "Downloading the Linux system, 20.0 of 45.0 MB" },
+            { "install rootfs: extracting Debian (15%)", "Unpacking the Linux system" },
+            { "install apt: starting (14%)", "Setting up the Linux system" },
+            { "install apt: running container setup: apt", "Setting up the Linux system" },
+            { "install mesa: downloading Mesa 512 KB / 31.0 MB (40%)", "Downloading the graphics driver, 512 KB of 31.0 MB" },
+            { "install mesa: running container setup: mesa", "Setting up the graphics driver" },
+            { "install engine: downloading engine 12.0 MB / 48.0 MB (55%)", "Downloading the engine, 12.0 of 48.0 MB" },
+            { "install engine: running container setup: engine", "Setting up the engine" },
+            { "install content: starting (71%)", "Downloading BAR's game" },
+            { "install content: running container setup: content", "Downloading BAR's game" },
+            { "install content: downloading BAR's game", "Downloading BAR's game" },
+            { "install content: downloading BAR's game (45%)", "Downloading BAR's game" },
+            { "install content: downloading BAR's game (100%)", "Downloading BAR's game" },
+            { "install content: downloading BAR's lobby (10%)", "Downloading BAR's lobby" },
+            { "install content: downloading the map Supreme Isthmus v2.1 (50%)", "Downloading the first map" },
+            { "install files: starting (85%)", "Almost done" },
+            { "install done: Installed (100%)", "Almost done" },
+            { "update: Checking for BAR updates", "Checking for BAR updates" } };
+        InstallProgress ip = new InstallProgress();
+        int last = 0;
+        boolean all = true;
+        long ms = 1000;
+        StringBuilder path = new StringBuilder();
+        for (String[] r : run) {
+            ip.update(r[0], ms);
+            ms += 20000;
+            ip.update(r[0], ms);
+            boolean ok = ip.tenths() >= last && ip.words().equals(r[1]) && InstallProgress.installing(r[0]);
+            if (!ok) System.out.println("FAIL install progress: " + r[0] + " -> " + ip.percent() + " " + ip.words());
+            all &= ok;
+            last = ip.tenths();
+            path.append(ip.percent()).append(' ');
+        }
+        all &= last > 970 && last < 1000;
+        // (the game's 45 % in the middle of the bar; Debian's packages, which say nothing, still move)
+        InstallProgress half = new InstallProgress();
+        half.update("install content: downloading BAR's game (45%)", 0);
+        all &= half.tenths() > 500 && half.tenths() < 560;
+        InstallProgress apt = new InstallProgress();
+        apt.update("install apt: running container setup: apt", 0);
+        int a0 = apt.tenths();
+        apt.update("install apt: running container setup: apt", 60000);
+        int a1 = apt.tenths();
+        apt.update("install apt: running container setup: apt", 36000000);
+        all &= a0 == 60 && a1 > 90 && a1 < 120 && apt.tenths() <= 190;
+        for (String no : new String[]{ "idle", "install failed: no connection", "install stopped", "installed", "running (lobby)", "starting (lobby)", null })
+            all &= !InstallProgress.installing(no);
+        failed += all ? 0 : 1;
+        System.out.println((all ? "PASS " : "FAIL ") + "install progress: " + path.toString().trim());
         // StatusText.SetupProgress: a first install's content step, what it fetches and how far (release overhaul audit,
         // 2026-11-21: it read "running container setup: content" for tens of minutes)
         StatusText.SetupProgress sp = new StatusText.SetupProgress();

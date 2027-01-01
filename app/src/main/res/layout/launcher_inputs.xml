@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- How do you want to play: on the home page and on Controls (LauncherActivity.inputs). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal">
+    <Button style="@style/LauncherCard" android:id="@+id/inputTouch" android:drawableTop="@drawable/ic_input_touch" android:text="@string/input_touch" />
+    <Button style="@style/LauncherCard" android:id="@+id/inputPad" android:drawableTop="@drawable/ic_input_pad" android:text="@string/input_pad" />
+    <Button style="@style/LauncherCard" android:id="@+id/inputMouse" android:drawableTop="@drawable/ic_input_mouse" android:text="@string/input_mouse" />
+</LinearLayout>

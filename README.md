@@ -34,12 +34,12 @@ direction ([docs/WORKLOG.md](docs/WORKLOG.md)). Help is wanted most with engine-
 
 1. Check the phone: Snapdragon 8 Gen 2 or newer (Adreno 7xx/8xx), 12 GB of RAM (8 GB in a low-memory mode), about 6 GB free.
 2. Download `bar-droid-phone-<version>.apk` from [Releases](../../releases) and open it (allow installing when Android asks).
-3. Open **Beyond All Reason** and tap **Install / Update**: about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi.
+3. Open **Beyond All Reason**: it downloads BAR by itself (about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi) and starts it.
 4. Tap **Play vs AI** for a skirmish, or **Lobby** to log in and play online.
 5. Drag to pan, pinch to zoom, tap to select, long press to send units. Upright, the touch dock at the bottom has the build grid, the orders and your resources.
 6. Hold three fingers on the screen to move and size panels (the layout editor).
 
-![The launcher screen: the status line, the start buttons and the device lines](docs/guide/img/launcher-main.jpg)
+![The launcher, as BAR's main menu](docs/guide/img/launcher-main.jpg)
 
 ![Upright: the game on top, the touch dock below](docs/guide/img/upright-overview.jpg)
 
@@ -62,7 +62,7 @@ Xclipse or Tensor GPUs cannot run it (no driver path); the app's device check sa
 
 1. Download `bar-droid-phone-<version>.apk` from the [Releases](../../releases) page and open it on the phone (allow
    installing from your browser or file manager when Android asks).
-2. Open **Beyond All Reason**, tap **Install / Update**: about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi (about 2.7 GB on the phone after).
+2. Open **Beyond All Reason**: BAR downloads by itself, about 4 GB from BAR's servers, around 12 minutes on home Wi-Fi (about 2.7 GB on the phone after), and starts. Meanwhile pick touch, gamepad, or mouse and keyboard.
 3. Then the lobby (log in with your BAR account), or **Play vs AI**. The app updates BAR at every start, like the PC
    launcher; the launcher screen shows the game version the last start played.
 
@@ -276,7 +276,7 @@ seconds to redraw at the new shape). With auto-rotate off, "Play upright" decide
 
 ## Problems
 
-Tap **Share logs** on the launcher screen and attach the zip to an [issue](../../issues), with the phone model and
+Tap **Share logs** in the launcher (Settings, Advanced) and attach the zip to an [issue](../../issues), with the phone model and
 what happened. The zip holds the app's and the game's logs and settings; an online game's join password, which the
 game writes into its log, is taken out of them first.
 

@@ -48,6 +48,23 @@ The first version meant for other people's phones: everything since the first bu
   speed column, notifications and sea building swap, and an old copy of Settings. All fit again. BAR's new keybinds page
   opens in Settings sideways, in its own window upright.
 
+**The launcher**
+- New, as BAR's main menu: its picture, logo, frame and buttons. Play, Play vs AI, Controls, Guide and Settings.
+- A first start installs by itself: BAR downloads under one bar that says how far it is, and starts when it is done (if
+  you are in another app then, a notification says it is ready). On mobile data, with too little space or without a
+  Snapdragon's GPU it asks first; a download that stopped carries on with Try again.
+- "How do you want to play?": touch, a gamepad, or mouse and keyboard, picked while it downloads and under Controls.
+- A guide to the controls in pictures, for all three, with links to BAR's own guides and its list of keys.
+- Settings have Simple and Advanced, as BAR's own, and are kept as you change them (there is no Save button).
+
+**Mouse and keyboard**
+- With a mouse in use the game is BAR as on a PC: its own screen, panels, keys and settings, and nothing of the app's
+  touch or gamepad controls. Moving the mouse or pressing keys never brings the touch controls up; three quick taps on
+  the screen, or the gamepad, bring them back. Each side keeps its own widgets and interface scale. (With BAR's official
+  engine a game keeps the side it started with.)
+- "Mouse and keyboard only", in the launcher's Controls and on the Control tab of BAR's Settings in a game: touch and
+  gamepad controls off for good.
+
 **Touch**
 - The unit info panel with the touch dock: BAR's numbers for what you have picked (name, health bar, DPS, range,
   speed, costs, buildpower and the rest, as BAR's own Info panel shows them). Unfolded it stands in the dock's middle

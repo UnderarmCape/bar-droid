@@ -401,7 +401,31 @@ public class GameService extends Service {
         }
     }
 
+    private static volatile String ready;
+    /** BAR's first install ended with the launcher out of sight: what was to start after it ("lobby"), once. Else null. */
+    static String takeReady() {
+        String r = ready;
+        ready = null;
+        return busy ? null : r;
+    }
+
+    private void sayReady(String mode) {
+        ready = mode;
+        Log.i("svc", "installed with the launcher out of sight: the player starts BAR");
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        if (nm == null) return;
+        nm.notify(READY_ID, new Notification.Builder(this, CHANNEL).setSmallIcon(R.drawable.ic_notification)
+                .setContentTitle(getString(R.string.ready_title)).setContentText(getString(R.string.ready_text))
+                .setContentIntent(PendingIntent.getActivity(this, 3, new Intent(this, LauncherActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT))
+                .setAutoCancel(true).build());
+    }
+    private static final int READY_ID = 2;
+
     private void play(String mode) {
+        ready = null;
+        NotificationManager notes = getSystemService(NotificationManager.class);
+        if (notes != null) notes.cancel(READY_ID);
         updater = null;
         exitNote = null;
         summaryMap = null;
@@ -412,12 +436,17 @@ public class GameService extends Service {
         if ((!inst.isInstalled() || inst.mesaOutdated()) && !"shell".equals(mode)) {
             // A first install, or a step an app update added or changed (e.g. a newer Mesa: fetched when it can be, the
             // installed one running meanwhile): run what is missing.
-            install(!inst.isInstalled());
+            boolean first = !inst.isInstalled();
+            install(first);
             inst = new Installer(this, paths);
             // (Stop during it ends the start: the older Mesa still counts as installed, and the game went on after Stop,
             // the service already gone; review 2026-11-16)
             if (closing || Thread.currentThread().isInterrupted()) return;   // (Stop: closeGently closes)
             if (!inst.isInstalled()) { close(); return; }   // (the install failed: its words stay, the service goes)
+            // (a first install's ~12 minutes are spent in other apps or with the screen off, where Android opens no
+            // screen for an app: BAR ran behind them with nothing to see. Said instead; the launcher starts it once it is
+            // in front again, the notification and the icon too)
+            if (first && ("lobby".equals(mode) || "skirmish".equals(mode)) && !LauncherActivity.shown) { sayReady(mode); close(); return; }
         }
         boolean showLauncher = true;
         try {

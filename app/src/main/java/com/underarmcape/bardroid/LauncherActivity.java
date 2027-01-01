@@ -8,14 +8,13 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.StatFs;
-import android.text.TextPaint;
-import android.util.TypedValue;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
+import android.widget.ProgressBar;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -25,13 +24,18 @@ import androidx.appcompat.app.AppCompatActivity;
 import java.io.File;
 
 /**
- * Device check, install, play, settings, live log. The app icon opens StartActivity (straight into the lobby); this
- * screen is long-press the icon → "Launcher", a first install, or what is left when something failed.
+ * The launcher, as BAR's main menu (Kailil, 2027-01-01: "fully rebuild the launcher menu to look like BAR's main menu ...
+ * heavily simplify the options and make a simple and advanced toggle ... first time installer's should boot straight into
+ * the sleeky launcher that just installs automoatically the game ... then launches the game"): Play, Play vs AI, and the
+ * pages Controls, Guide and Settings in BAR's framed panel. The app icon opens StartActivity (straight into the lobby);
+ * this screen is the first start, where BAR downloads by itself and then starts, long-press the icon → "Launcher", or
+ * what is left when something failed.
  */
 public class LauncherActivity extends AppCompatActivity {
-    private TextView statusView, deviceView, logView;
+    private TextView titleView, statusView, percentView, deviceView, logView;
     private ScrollView logScroll;
-    private Button stopButton;
+    private Button stopButton, playButton;
+    private ProgressBar progressBar;
     private boolean logFollows = true;   // the newest line stays in view, unless the reader has scrolled back
     private final Handler handler = new Handler(Looper.getMainLooper());
     // The log box: the lines that arrive together go in as one append on the main thread (a game's engine writes
@@ -59,10 +63,15 @@ public class LauncherActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_launcher);
+        titleView = findViewById(R.id.title);
         statusView = findViewById(R.id.status);
+        percentView = findViewById(R.id.percent);
+        progressBar = findViewById(R.id.progress);
         deviceView = findViewById(R.id.device);
         logView = findViewById(R.id.log);
         logScroll = findViewById(R.id.logScroll);
+        stopButton = findViewById(R.id.btnStop);
+        playButton = findViewById(R.id.btnLobby);
         // (scrollTo: fullScroll takes the focus with it, out of a field being typed in, at every new line)
         logView.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> { if (logFollows) logScroll.scrollTo(0, b); });
         // (the box as tall as its lines, up to the layout's 300 dp: after a start two lines sat over an empty dark box
@@ -76,19 +85,38 @@ public class LauncherActivity extends AppCompatActivity {
                 logScroll.post(() -> logScroll.setLayoutParams(lp));
             }
         });
-        fitLayout();
 
-        Button install = findViewById(R.id.btnInstall);
-        Button play = findViewById(R.id.btnPlay);
-        Button lobby = findViewById(R.id.btnLobby);
+        // Edge to edge: BAR's picture under Android's bars, the menu and the panel clear of them (and of the keyboard)
+        androidx.core.view.WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
+        View root = findViewById(R.id.root);
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(root, (v, in) -> {
+            androidx.core.graphics.Insets i = in.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()
+                    | androidx.core.view.WindowInsetsCompat.Type.displayCutout() | androidx.core.view.WindowInsetsCompat.Type.ime());
+            int edge = dp(10);
+            v.setPadding(Math.max(edge, i.left), Math.max(edge, i.top), Math.max(edge, i.right), Math.max(edge, i.bottom));
+            return in;
+        });
+
+        playButton.setOnClickListener(v -> {
+            if (running()) returnToGame(); else start(GameService.ACTION_PLAY, "lobby");
+        });
+        findViewById(R.id.btnPlay).setOnClickListener(v -> start(GameService.ACTION_PLAY, "skirmish"));
+        findViewById(R.id.btnControls).setOnClickListener(v -> show(page == R.id.pageControls ? R.id.pageHome : R.id.pageControls));
+        findViewById(R.id.btnGuide).setOnClickListener(v -> show(page == R.id.pageGuide ? R.id.pageHome : R.id.pageGuide));
+        findViewById(R.id.btnSettings).setOnClickListener(v -> show(page == R.id.pageSettings ? R.id.pageHome : R.id.pageSettings));
+        findViewById(R.id.btnBack).setOnClickListener(v -> show(R.id.pageHome));
+        findViewById(R.id.btnToGuide).setOnClickListener(v -> show(R.id.pageGuide));
+        getOnBackPressedDispatcher().addCallback(this, back);
+        stopButton.setOnClickListener(v -> GameService.start(this, GameService.ACTION_STOP, null));
+        // (BAR's own pages on its site: the repository's guide is not public)
+        findViewById(R.id.btnBarGuides).setOnClickListener(v -> web("https://www.beyondallreason.info/guides"));
+        findViewById(R.id.btnBarKeys).setOnClickListener(v -> web("https://www.beyondallreason.info/commands-2-0-grid"));
+
+        findViewById(R.id.btnInstall).setOnClickListener(v -> start(GameService.ACTION_INSTALL, null));
+        findViewById(R.id.btnBench).setOnClickListener(v -> start(GameService.ACTION_PLAY, "bench"));
+        findViewById(R.id.btnShareLogs).setOnClickListener(v -> LogShare.share(this));
+        findViewById(R.id.btnDisplayPrefs).setOnClickListener(v -> startActivity(new Intent(this, com.termux.x11.LoriePreferences.class)));
         Button glcheck = findViewById(R.id.btnGlCheck);
-        stopButton = findViewById(R.id.btnStop);
-        Button prefs = findViewById(R.id.btnDisplayPrefs);
-        Button save = findViewById(R.id.btnSave);
-
-        install.setOnClickListener(v -> start(GameService.ACTION_INSTALL, null));
-        play.setOnClickListener(v -> start(GameService.ACTION_PLAY, "skirmish"));
-        lobby.setOnClickListener(v -> start(GameService.ACTION_PLAY, "lobby"));
         glcheck.setOnClickListener(v -> start(GameService.ACTION_PLAY, "glcheck"));
         // Developer hook: long-press keeps the X display (and GPU server) up for an hour without starting the game,
         // so GL programs can be tried inside the container with tools\container-shell.bat. A developer's build only (a
@@ -96,30 +124,31 @@ public class LauncherActivity extends AppCompatActivity {
         if (Prefs.developer(this)) {
             glcheck.setOnLongClickListener(v -> { GameService.start(this, GameService.ACTION_PLAY, "shell"); return true; });
         }
-        stopButton.setOnClickListener(v -> GameService.start(this, GameService.ACTION_STOP, null));
-        prefs.setOnClickListener(v -> startActivity(new Intent(this, com.termux.x11.LoriePreferences.class)));
-        save.setOnClickListener(v -> saveSettings(true));
-        findViewById(R.id.btnShareLogs).setOnClickListener(v -> LogShare.share(this));
+        // With a gamepad or keys (out of touch mode) the focus went to the scroll views: nothing to press. They pass it on
+        // to their buttons and settings, Play first.
+        for (int id : PAGES) findViewById(id).setFocusable(false);
+        playButton.setFocusedByDefault(true);
 
-        findViewById(R.id.btnBench).setOnClickListener(v -> start(GameService.ACTION_PLAY, "bench"));
-        fitRowOnResize((ViewGroup) install.getParent(), 14, 10);
-        fitRowOnResize((ViewGroup) glcheck.getParent(), 11, 9);
-        for (int id : new int[]{R.id.rgFpsCap, R.id.rgRenderScale, R.id.rgMapCap}) {
-            android.widget.RadioGroup g = findViewById(id);
-            g.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-                if (r - l != or - ol) v.post(() -> fitChoices(g));
-            });
-        }
-        // With a gamepad or keys (out of touch mode) the focus went to the top scroll view: a grey block over the title
-        // and buttons, with nothing to press. The scroll views pass it on to their buttons and settings, Play vs AI first.
-        findViewById(R.id.top).setFocusable(false);
-        findViewById(R.id.settings).setFocusable(false);
-        play.setFocusedByDefault(true);
-
+        // (a pad connected and nothing chosen yet: the games start with it)
+        if (!Prefs.inputChosen && ControllerBridge.anyPad()) Prefs.firstInput = InputMode.PAD;
+        inputs(R.id.homeInputs);
+        inputs(R.id.controlInputs);
+        ((CheckBox) findViewById(R.id.cbMouseOnly)).setOnCheckedChangeListener((v, on) -> {
+            if (on != Prefs.mouseOnly) choose(on ? InputMode.MOUSE : Prefs.firstInput);
+        });
         loadSettingsIntoUi();
+        saveAsChanged(findViewById(R.id.pageSettings));
+        ((android.widget.RadioGroup) findViewById(R.id.rgLevel)).setOnCheckedChangeListener((g, id) -> {
+            Prefs.advancedSettings = id == R.id.rbAdvanced;
+            Prefs.save(this);
+            level();
+        });
+        ((android.widget.RadioGroup) findViewById(R.id.rgGuide)).setOnCheckedChangeListener((g, id) -> guide(
+                id == R.id.rbGuidePad ? InputMode.PAD : id == R.id.rbGuideMouse ? InputMode.MOUSE : InputMode.TOUCH));
         explainSettings(findViewById(android.R.id.content), secondaryTextColor());
         GameService.noteLowMemoryExit(this);   // (also opened later than that: the long-press shortcut)
         deviceView.setText(deviceSummary());
+        show(savedInstanceState != null ? savedInstanceState.getInt("page", R.id.pageHome) : R.id.pageHome);
         // (not when Android restores the screen, as it does after ending the app for lack of memory: it hands back the
         // first intent, and the game or benchmark started all over again by itself; removeExtra does not outlive that)
         if (savedInstanceState == null) startFromIntent(getIntent());
@@ -130,157 +159,204 @@ public class LauncherActivity extends AppCompatActivity {
 
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); startFromIntent(intent); }
 
-    @Override public void onConfigurationChanged(android.content.res.Configuration c) { super.onConfigurationChanged(c); fitLayout(); }
+    @Override protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out);
+        out.putInt("page", page);
+    }
+
+    @Override public void onConfigurationChanged(android.content.res.Configuration c) {
+        super.onConfigurationChanged(c);
+        // (BAR's picture cut for the screen's shape: drawable-port)
+        ((android.widget.ImageView) findViewById(R.id.background)).setImageResource(R.drawable.launcher_bg);
+        fitLayout();
+    }
+
+    private int dp(float v) { return Math.round(v * getResources().getDisplayMetrics().density); }
+
+    // ---- pages -------------------------------------------------------------------------------------
+
+    private static final int[] PAGES = { R.id.pageHome, R.id.pageControls, R.id.pageGuide, R.id.pageSettings };
+    private int page = R.id.pageHome;
+    /** Android's Back and the page's arrow: back to the menu. */
+    private final androidx.activity.OnBackPressedCallback back = new androidx.activity.OnBackPressedCallback(false) {
+        @Override public void handleOnBackPressed() { show(R.id.pageHome); }
+    };
+
+    private void show(int id) {
+        if (page == R.id.pageSettings && id != page) saveSettings();   // (a field typed in)
+        boolean turned = id != page;
+        page = id;
+        for (int p : PAGES) findViewById(p).setVisibility(p == id ? View.VISIBLE : View.GONE);
+        if (turned) ((ScrollView) findViewById(id)).scrollTo(0, 0);
+        boolean home = id == R.id.pageHome;
+        back.setEnabled(!home);
+        findViewById(R.id.btnControls).setSelected(id == R.id.pageControls);
+        findViewById(R.id.btnGuide).setSelected(id == R.id.pageGuide);
+        findViewById(R.id.btnSettings).setSelected(id == R.id.pageSettings);
+        findViewById(R.id.pageHead).setVisibility(home ? View.GONE : View.VISIBLE);
+        ((TextView) findViewById(R.id.pageTitle)).setText(id == R.id.pageControls ? R.string.page_controls
+                : id == R.id.pageGuide ? R.string.page_guide : R.string.page_settings);
+        findViewById(R.id.rgLevel).setVisibility(id == R.id.pageSettings ? View.VISIBLE : View.GONE);
+        findViewById(R.id.rgGuide).setVisibility(id == R.id.pageGuide ? View.VISIBLE : View.GONE);
+        if (id == R.id.pageGuide && turned) {   // (the player's own way first)
+            android.widget.RadioGroup g = findViewById(R.id.rgGuide);
+            int own = chosen().equals(InputMode.PAD) ? R.id.rbGuidePad : chosen().equals(InputMode.MOUSE) ? R.id.rbGuideMouse : R.id.rbGuideTouch;
+            if (g.getCheckedRadioButtonId() != own) g.check(own); else guide(chosen());
+        }
+        if (id == R.id.pageSettings) level();
+        fitLayout();
+    }
+
+    private void guide(String input) {
+        LauncherGuide.fill(findViewById(R.id.guideList), input);
+        ((ScrollView) findViewById(R.id.pageGuide)).scrollTo(0, 0);
+        findViewById(R.id.btnBarKeys).setVisibility(InputMode.MOUSE.equals(input) ? View.VISIBLE : View.GONE);
+    }
+
+    private void web(String url) {
+        try { startActivity(new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url))); }
+        catch (android.content.ActivityNotFoundException e) { Toast.makeText(this, url, Toast.LENGTH_LONG).show(); }
+    }
+
+    /** Settings, as BAR's: Simple shows what most players change, Advanced everything. */
+    private void level() {
+        ((android.widget.RadioGroup) findViewById(R.id.rgLevel)).check(Prefs.advancedSettings ? R.id.rbAdvanced : R.id.rbSimple);
+        for (int id : new int[]{R.id.advGame, R.id.advControls, R.id.advGraphics, R.id.advAll})
+            findViewById(id).setVisibility(Prefs.advancedSettings ? View.VISIBLE : View.GONE);
+    }
 
     /**
-     * Side by side on a wide screen (it opens that way after a game): one over the other left the settings 90 dp. Wide
-     * is 600 dp or more, upright too: the Fold7 unfolded stacked them across its whole width, lines of 1,700 pixels.
+     * Wide (600 dp or more: sideways, unfolded): the menu at the left, the panel beside it. Upright: the logo, the panel,
+     * the menu under it; a page opened takes the whole screen. The menu's second to fifth button two to a row where the
+     * screen is short.
      */
-    private ViewGroup topContent;   // the title, status lines and buttons: in the top block, or first on the one page
-
     private void fitLayout() {
         android.content.res.Configuration cfg = getResources().getConfiguration();
-        boolean wide = cfg.screenWidthDp >= 600;
-        // One scrolling page on a narrow screen that is not much taller than wide (under 600 dp, under 1.5 times as tall:
-        // the dev phone at 1080x1198, large display sizes): one over the other the top block took the height it needs
-        // and left the settings one line, or none (2026-11-12). Kailil, 2026-11-12: "one scrolling page". The top
-        // block's content goes first in the settings' scroll; a tall phone keeps its buttons in sight above them.
-        boolean onePage = !wide && cfg.screenHeightDp < cfg.screenWidthDp * 1.5f;
-        ScrollView topScroll = findViewById(R.id.top);
-        ViewGroup settingsContent = (ViewGroup) ((ViewGroup) findViewById(R.id.settings)).getChildAt(0);
-        if (topContent == null) topContent = (ViewGroup) topScroll.getChildAt(0);
-        ViewGroup topHome = onePage ? settingsContent : topScroll;
-        if (topContent.getParent() != topHome) {
-            ((ViewGroup) topContent.getParent()).removeView(topContent);
-            if (onePage) settingsContent.addView(topContent, 0); else topScroll.addView(topContent);
+        boolean wide = cfg.screenWidthDp >= 600, home = page == R.id.pageHome;
+        int h = cfg.screenHeightDp;
+        LinearLayout root = findViewById(R.id.root), column = findViewById(R.id.column), panel = findViewById(R.id.panel);
+        LinearLayout to = wide ? root : column;
+        if (panel.getParent() != to) {
+            ((ViewGroup) panel.getParent()).removeView(panel);
+            to.addView(panel, 1);
         }
-        topScroll.setVisibility(onePage ? View.GONE : View.VISIBLE);
-        findViewById(R.id.divider).setVisibility(onePage ? View.GONE : View.VISIBLE);
         int fill = LinearLayout.LayoutParams.MATCH_PARENT, wrap = LinearLayout.LayoutParams.WRAP_CONTENT;
-        ((LinearLayout) findViewById(R.id.root)).setOrientation(wide ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
-        findViewById(R.id.top).setLayoutParams(new LinearLayout.LayoutParams(wide ? 0 : fill, wide ? fill : wrap, wide ? 1 : 0));
-        float dp = getResources().getDisplayMetrics().density;
-        int line = Math.max(1, Math.round(dp)), gap = Math.round(12 * dp);
-        LinearLayout.LayoutParams divider = new LinearLayout.LayoutParams(wide ? line : fill, wide ? fill : line);
-        divider.leftMargin = wide ? gap : 0;
-        divider.topMargin = wide ? 0 : Math.round(6 * dp);
-        findViewById(R.id.divider).setLayoutParams(divider);
-        LinearLayout.LayoutParams settings = new LinearLayout.LayoutParams(wide ? 0 : fill, wide ? fill : 0, 1);
-        settings.leftMargin = wide ? gap : 0;
-        // (out into the screen's edge by its scrollbar's margin, so its text ends where the buttons' do: the layout's
-        // paddingEnd, the root's clipToPadding off)
-        settings.rightMargin = -findViewById(R.id.settings).getPaddingEnd();
-        findViewById(R.id.settings).setLayoutParams(settings);
-        // the device lines: under the buttons on a wide screen (half of that side stood empty), else first in the settings
-        View device = findViewById(R.id.device);
-        ViewGroup to = wide ? topContent : settingsContent;
-        if (device.getParent() != to) {
-            ((ViewGroup) device.getParent()).removeView(device);
-            if (wide) to.addView(device); else to.addView(device, onePage ? 1 : 0);   // (one page: under the buttons)
-        }
-        // and the log under them on a wide screen: below the device lines the left column stood half empty (the Fold7
-        // unfolded, 2026-11-04) while the log came last, under every setting; else last in the settings
-        for (View v : new View[]{findViewById(R.id.logTitle), logScroll}) {
-            if (v.getParent() != to) {
-                ((ViewGroup) v.getParent()).removeView(v);
-                to.addView(v);
+        float columnDp = Math.max(230, Math.min(340, cfg.screenWidthDp * 0.34f));
+        column.setLayoutParams(new LinearLayout.LayoutParams(wide ? dp(columnDp) : fill, fill));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(wide ? 0 : fill, wide ? fill : 0, 1);
+        p.leftMargin = wide ? dp(14) : 0;
+        p.topMargin = p.bottomMargin = wide || !home ? 0 : dp(10);
+        panel.setLayoutParams(p);
+
+        boolean pairs = wide ? h < 340 : h < 680;
+        int buttons = pairs ? 3 : 5;
+        float logo = wide ? Math.min(columnDp * 0.4f, h * 0.2f) : Math.min(150, h * 0.17f);
+        // (wide: the buttons share the height under the logo; upright they leave the panel half the screen)
+        float room = wide ? h - 30 - logo - 12 : h * 0.42f;
+        float button = Math.max(38, Math.min(54, room / (buttons + 0.3f) - 6));
+        View logoView = findViewById(R.id.logo), menu = findViewById(R.id.menu);
+        // (a small window, split screen: the panel needs the room more than the logo)
+        logoView.setVisibility(wide || home && h >= 560 ? View.VISIBLE : View.GONE);
+        menu.setVisibility(wide || home ? View.VISIBLE : View.GONE);
+        LinearLayout.LayoutParams l = new LinearLayout.LayoutParams(fill, dp(logo));
+        l.bottomMargin = wide ? dp(12) : 0;
+        logoView.setLayoutParams(l);
+        LinearLayout.LayoutParams play = new LinearLayout.LayoutParams(fill, dp(button * 1.25f));
+        play.bottomMargin = dp(6);
+        playButton.setLayoutParams(play);
+        for (int id : new int[]{R.id.menuRow1, R.id.menuRow2}) {
+            LinearLayout row = findViewById(id);
+            row.setOrientation(pairs ? LinearLayout.HORIZONTAL : LinearLayout.VERTICAL);
+            for (int i = 0; i < row.getChildCount(); i++) {
+                LinearLayout.LayoutParams b = new LinearLayout.LayoutParams(pairs ? 0 : fill, dp(button), pairs ? 1 : 0);
+                b.bottomMargin = id == R.id.menuRow2 && (pairs || i == 1) ? 0 : dp(6);
+                b.leftMargin = pairs && i == 1 ? dp(6) : 0;
+                row.getChildAt(i).setLayoutParams(b);
             }
         }
+        menu.setLayoutParams(new LinearLayout.LayoutParams(fill, wrap));
     }
 
-    /**
-     * A row of choices kept on one line: their words a step smaller at a time (to 70 % at most) until each one's circle,
-     * padding and words fit the row together. At their full size "Native" wrapped as "Nativ e" on the unfolded Fold7's
-     * width (dev phone at 1198x1080); equal shares of the row made "100%" wrap too. Full size wherever they fit.
-     */
-    private void fitChoices(android.widget.RadioGroup g) {
-        int room = g.getWidth() - g.getPaddingLeft() - g.getPaddingRight();
-        if (room <= 0 || g.getChildCount() == 0) return;
-        Float base = (Float) g.getTag(R.id.rgFpsCap);   // (the words' own size, kept: this runs at every resize)
-        if (base == null) {
-            base = ((TextView) g.getChildAt(0)).getTextSize();
-            g.setTag(R.id.rgFpsCap, base);
-        }
-        float size = base;
-        // (in twentieths: k -= 0.05f came to 0.69999993 after six steps, under 0.7f, and 70 % was never tried)
-        for (int k = 20; k >= 14; k--) {
-            size = base * k / 20f;
-            float need = 0;
-            for (int i = 0; i < g.getChildCount(); i++) {
-                TextView b = (TextView) g.getChildAt(i);
-                android.graphics.Paint p = new android.graphics.Paint(b.getPaint());
-                p.setTextSize(size);
-                need += p.measureText(b.getText().toString()) + b.getCompoundPaddingLeft() + b.getCompoundPaddingRight();
-            }
-            if (need <= room) break;
-        }
-        for (int i = 0; i < g.getChildCount(); i++) {
-            ((TextView) g.getChildAt(i)).setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, size);
-        }
+    // ---- how to play -------------------------------------------------------------------------------
+
+    /** What the player plays with: the gamepad's start, or the mouse and keyboard alone, or touch. */
+    private static String chosen() { return Prefs.mouseOnly ? InputMode.MOUSE : Prefs.firstInput; }
+
+    private void choose(String input) {
+        Prefs.mouseOnly = InputMode.MOUSE.equals(input);
+        if (!Prefs.mouseOnly) Prefs.firstInput = input;
+        Prefs.inputChosen = true;
+        Prefs.save(this);
+        Log.i("app", "controls: " + input + (Prefs.mouseOnly ? " only" : "") + " (launcher)");
+        showInputs();
     }
 
-    /** fitRow again whenever the row's width changes (the first layout, a turn, a fold). */
-    private void fitRowOnResize(ViewGroup row, float maxSp, float minSp) {
-        row.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
-            if (r - l != or - ol) v.post(() -> fitRow(row, maxSp, minSp));
-        });
+    private void inputs(int cards) {
+        View v = findViewById(cards);
+        v.findViewById(R.id.inputTouch).setOnClickListener(b -> choose(InputMode.TOUCH));
+        v.findViewById(R.id.inputPad).setOnClickListener(b -> choose(InputMode.PAD));
+        v.findViewById(R.id.inputMouse).setOnClickListener(b -> choose(InputMode.MOUSE));
     }
 
-    /**
-     * A row of buttons in one text size: the largest, maxSp at most and minSp at least, at which every label fits inside
-     * its button's padding (LauncherButton's). Sized one by one (Android's autosize), "Benchmark" ran from edge to edge
-     * of its button (dev phone, 2026-11-03), or with that padding would have shrunk alone. A label still too wide at
-     * minSp (the unfolded Fold7's half-width column: "Benchmar", 2026-11-04) gets its button's side padding down to
-     * 5 dp (1 dp inside the button's own shape), and only then a smaller size.
-     */
-    private void fitRow(ViewGroup row, float maxSp, float minSp) {
-        android.util.DisplayMetrics dm = getResources().getDisplayMetrics();
-        float size = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, maxSp, dm);
-        float least = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, minSp, dm);
-        int edge = Math.round(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, 5, dm));
-        for (int i = 0; i < row.getChildCount(); i++) {
-            TextView b = (TextView) row.getChildAt(i);
-            if (!(b.getTag() instanceof int[])) b.setTag(new int[]{b.getPaddingLeft(), b.getPaddingRight()});
-            int[] pad = (int[]) b.getTag();   // (the style's padding: a wider screen gets it back)
-            int room = b.getWidth() - pad[0] - pad[1];
-            if (b.getWidth() <= 0) return;   // (not laid out yet)
-            TextPaint p = new TextPaint(b.getPaint());
-            p.setTextSize(size);
-            float w = p.measureText(b.getText().toString());
-            if (w > room) size *= room / w;
+    private void showInputs() {
+        String in = chosen();
+        for (int cards : new int[]{R.id.homeInputs, R.id.controlInputs}) {
+            View v = findViewById(cards);
+            v.findViewById(R.id.inputTouch).setSelected(InputMode.TOUCH.equals(in));
+            v.findViewById(R.id.inputPad).setSelected(InputMode.PAD.equals(in));
+            v.findViewById(R.id.inputMouse).setSelected(InputMode.MOUSE.equals(in));
         }
-        size = Math.max(least, (float) Math.floor(size));
-        float fits = size;
-        for (int i = 0; i < row.getChildCount(); i++) {
-            TextView b = (TextView) row.getChildAt(i);
-            int[] pad = (int[]) b.getTag();
-            TextPaint p = new TextPaint(b.getPaint());
-            p.setTextSize(size);
-            float w = (float) Math.ceil(p.measureText(b.getText().toString()));
-            int left = pad[0], right = pad[1];
-            if (w > b.getWidth() - left - right) {
-                left = right = Math.max(edge, (int) ((b.getWidth() - w) / 2));
-                if (w > b.getWidth() - left - right) fits = Math.min(fits, size * (b.getWidth() - left - right) / w);
-            }
-            if (b.getPaddingLeft() != left || b.getPaddingRight() != right)
-                b.setPadding(left, b.getPaddingTop(), right, b.getPaddingBottom());
-        }
-        size = (float) Math.floor(fits);
-        for (int i = 0; i < row.getChildCount(); i++) {
-            TextView b = (TextView) row.getChildAt(i);
-            if (b.getTextSize() != size) b.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
-        }
+        int note = InputMode.PAD.equals(in) ? (ControllerBridge.anyPad() ? R.string.input_pad_note : R.string.input_pad_none)
+                : InputMode.MOUSE.equals(in) ? (ControllerBridge.anyMouse(true) ? R.string.input_mouse_note : R.string.input_mouse_none)
+                : R.string.input_touch_note;
+        ((TextView) findViewById(R.id.homeInputNote)).setText(note);
+        ((TextView) findViewById(R.id.controlInputNote)).setText(note);
+        ((CheckBox) findViewById(R.id.cbMouseOnly)).setChecked(Prefs.mouseOnly);
     }
+
+    // ---- the first start ---------------------------------------------------------------------------
+
+    private static final long NEED_BYTES = 6L << 30;
+    /** BAR not installed: it downloads by itself as the launcher opens, once per process (after a Stop the button does). */
+    private static boolean autoDone;
+    private final InstallProgress progress = new InstallProgress();
+
+    /** There on a phone with a Qualcomm Adreno GPU (the pictures' test puts its own here). */
+    static File gpu = new File("/dev/kgsl-3d0");
+
+    /** Why the first download does not start by itself, in the player's words; null: it does. */
+    private String whyWait(Installer inst) {
+        if (!Prefs.EMULATOR_BUILD && !gpu.exists()) return getString(R.string.home_wait_gpu);
+        long free = new StatFs(getFilesDir().getAbsolutePath()).getAvailableBytes();
+        // (one cut short has its share on the phone already, and says itself when the room runs out: Installer)
+        if (free < NEED_BYTES && !inst.isDone("rootfs")) return getString(R.string.home_wait_space, gb(free));
+        android.net.ConnectivityManager cm = getSystemService(android.net.ConnectivityManager.class);
+        if (cm == null) return null;
+        if (cm.getActiveNetwork() == null) return getString(R.string.home_wait_net);
+        return cm.isActiveNetworkMetered() ? getString(R.string.home_wait_metered) : null;
+    }
+
+    /** The launcher is in front: a first install that ends starts BAR (GameService.play), else it says it is ready. */
+    static volatile boolean shown;
 
     /** A start takes what the screen shows: a setting changed and left unsaved was ignored without a word. */
-    private static final int[] START_BUTTONS = { R.id.btnInstall, R.id.btnPlay, R.id.btnLobby, R.id.btnGlCheck, R.id.btnBench };
+    private static final int[] START_BUTTONS = { R.id.btnInstall, R.id.btnPlay, R.id.btnGlCheck, R.id.btnBench };
+
+    private static boolean running() { return GameService.busy() && GameService.status().startsWith("running"); }
+
+    private void returnToGame() {
+        startActivity(new Intent(this, GameActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+    }
 
     private void start(String action, String mode) {
-        saveSettings(false);
+        saveSettings();
         if (GameService.busy()) {   // (the service ignores it: said, not a tap that did nothing)
-            Toast.makeText(this, "A game is running: Stop ends it", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, InstallProgress.installing(GameService.status()) ? R.string.toast_installing : R.string.toast_running,
+                    Toast.LENGTH_SHORT).show();
             return;
         }
+        autoDone = true;
+        show(R.id.pageHome);   // (where what it does is said)
         GameService.start(this, action, mode);
     }
 
@@ -290,7 +366,7 @@ public class LauncherActivity extends AppCompatActivity {
      */
     @Override
     protected void onPause() {
-        saveSettings(false);
+        saveSettings();
         // (and a text field left focused, the map's above all, let go: back in the launcher after a game its list of maps
         // and Android's keyboard came up over the settings at once; dev phone 2026-11-19. The activity's root layout takes
         // the focus, before its children, so none of the fields gets it on the way back: the settings' scroll view handed
@@ -332,11 +408,17 @@ public class LauncherActivity extends AppCompatActivity {
         // benchmark this way; 2026-11-21)
         if (!Prefs.developer(this)) return;
         intent.removeExtra("start");   // (not again when the screen is recreated)
+        autoDone = true;   // (its own start installs first where BAR is not: no second one beside it)
         GameService.start(this, GameService.ACTION_PLAY, start);
     }
 
     @Override protected void onStart() {
         super.onStart();
+        shown = true;
+        // (BAR's first install ended while the player was elsewhere: they are back, so it starts)
+        String ready = GameService.takeReady();
+        if (ready != null) start(GameService.ACTION_PLAY, ready);
+        showInputs();   // (a mouse or pad connected meanwhile, or the switch in BAR's settings)
         // (the box from Log's last lines each time the launcher is shown: while it was hidden it heard none)
         setLog(Log.tail(LOG_BOX_KEEP));
         Log.addListener(logListener);
@@ -436,68 +518,96 @@ public class LauncherActivity extends AppCompatActivity {
             });
         }, "map list").start();
     }
-    @Override protected void onStop() { Log.removeListener(logListener); handler.removeCallbacks(ticker); super.onStop(); }
+    @Override protected void onStop() { shown = false; Log.removeListener(logListener); handler.removeCallbacks(ticker); super.onStop(); }
 
     private void refresh() {
         Installer inst = new Installer(this, BarApp.get().paths());
-        String s = GameService.status();
-        // (nothing to stop: dim, not off: after a crash here "idle" can hide a game's processes, which Stop still ends)
-        // (and while a Stop is already closing the game: the service takes no second one, GameService.closeGently)
-        stopButton.setAlpha(GameService.busy() && !s.startsWith("closing") ? 1f : 0.5f);
-        // (and the buttons that start something dim while a game runs: the service takes no start then, and they looked
-        // ready, dev phone 2026-11-16; a tap says so, start)
-        for (int id : START_BUTTONS) {
-            View b = findViewById(id);
-            if (b != null) b.setAlpha(GameService.busy() ? 0.5f : 1f);
+        boolean installed = inst.isInstalled();
+        if (!installed && !autoDone && !GameService.busy() && whyWait(inst) == null) {
+            Log.i("app", "BAR is not installed: it downloads by itself and starts");
+            start(GameService.ACTION_PLAY, "lobby");
         }
+        String s = GameService.status();
+        boolean busy = GameService.busy();
+        // (BAR's update check at a first install's end is its last stretch; at every other start it is a start)
+        boolean installing = busy && InstallProgress.installing(s) && (!s.startsWith("update:") || progress.tenths() > 0);
+        if (installing) progress.update(s, android.os.SystemClock.elapsedRealtime());
+        findViewById(R.id.progressRow).setVisibility(installing ? View.VISIBLE : View.GONE);
+        progressBar.setProgress(progress.tenths());
+        percentView.setText(progress.percent());
+
+        // (one button for the next step, whatever it is)
+        boolean offer = !installed && !busy, failed = offer && s.startsWith("install failed: ");
+        playButton.setText(running() ? R.string.btn_return : failed ? R.string.btn_try_again : offer ? R.string.btn_download : R.string.btn_lobby);
+        // (the buttons that start something dim while a game runs: the service takes no start then, and they looked
+        // ready, dev phone 2026-11-16; a tap says so, start)
+        for (int id : START_BUTTONS) findViewById(id).setAlpha(busy ? 0.5f : 1f);
+        playButton.setAlpha(busy && !running() ? 0.5f : 1f);
+        // (after a crash here "idle" can hide a game's processes, which Stop still ends; while a Stop is already closing
+        // the game the service takes no second one, GameService.closeGently)
+        boolean stale = !busy && !installing && inGameLeft();
+        stopButton.setVisibility(busy || stale ? View.VISIBLE : View.GONE);
+        stopButton.setAlpha(s.startsWith("closing") ? 0.5f : 1f);
+
         // (again on each refresh in the process's first 20 s: Android restarts the app within a second of ending it and
         // files the reason a moment later, so the launcher it restores asked too early; an IPC, not for every tick)
         if (android.os.SystemClock.elapsedRealtime() - android.os.Process.getStartElapsedRealtime() < 20_000)
             GameService.noteLowMemoryExit(this);
+        if (installing) {
+            titleView.setText(R.string.home_installing);
+            setIfNew(statusView, progress.words() + "\n" + getString(R.string.home_install_note));
+            return;
+        }
+        if (offer) {
+            String why = failed ? s.substring(16) : whyWait(inst);
+            titleView.setText(failed ? R.string.home_stopped : R.string.home_download);
+            android.text.SpannableString t = new android.text.SpannableString(why != null
+                    ? Character.toUpperCase(why.charAt(0)) + why.substring(1) : getString(R.string.home_install_note));
+            if (why != null) warn(t, 0, t.length());
+            statusView.setText(t);
+            return;
+        }
         String note = GameService.exitNote();
-        String head = !inst.isInstalled() ? StatusText.notInstalled(s)   // (in a player's words, what to do: StatusText)
-                // (a failure says so and where to look, not "Installed, game ended with an error (3)")
-                // (with a note under it, the engine's own message, that note says why)
-                : !GameService.busy() && s.startsWith("game ended with an error") ? StatusText.forPlayers(s) + (note != null ? "" : ": the log below says why")
+        // (a failure says so and where to look, not "Installed, game ended with an error (3)"; with a note under it, the
+        // engine's own message, that note says why)
+        titleView.setText(!busy && s.startsWith("game ended with an error")
+                ? StatusText.forPlayers(s) + (note != null ? "" : ": the log under Settings, Advanced says why")
                 // (what the service does, in the notification's words: "Installed, running (skirmish)" said the install
                 // state with the service's own word for it)
-                : GameService.busy() || (!s.equals("idle") && !s.equals("stopped") && !s.equals("game ended"))
-                        ? StatusText.forPlayers(s, GameService.loading(), GameService.inGame(), GameService.playingReplay()) : "Ready";
+                : busy || !(s.equals("idle") || s.equals("stopped") || s.equals("game ended") || s.equals("installed"))
+                        ? StatusText.forPlayers(s, GameService.loading(), GameService.inGame(), GameService.playingReplay())
+                        : getString(R.string.home_ready));
         String summary = Updater.summary(BarApp.get().paths());
-        android.text.SpannableString text = new android.text.SpannableString(head + (note != null ? "\n" + note : "")
-                + "\n" + summary);
-        text.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, head.length(), 0);
-        // (the version and update lines grey, as the device lines under the buttons are: all in white at the status's
-        // size, "Ready" read as one more line of four, dev phone 2026-11-16; a miss in them still turns amber below)
-        text.setSpan(new android.text.style.ForegroundColorSpan(secondaryTextColor()), text.length() - summary.length(),
-                text.length(), 0);
+        String head = note != null ? note + "\n" : "";
+        android.text.SpannableString text = new android.text.SpannableString(head + summary);
         // (the two warnings in amber: among the facts they read as one more status line, dev phone 2026-11-04; a GL
         // check's or the benchmark's answer is a result, amber only when it failed: "GL check: FD740, OpenGL 4.3" in
         // amber read as a problem, 2026-11-05)
-        if (note != null && !StatusText.isResultNote(note)) {
+        if (note != null) {
             // (a note's first line is the warning; lines after it, what to do, as a setting's explanation: smaller, grey)
-            int at = head.length() + 1, nl = note.indexOf('\n');
-            warn(text, at, at + (nl < 0 ? note.length() : nl));
-            if (nl >= 0) {
-                text.setSpan(new android.text.style.RelativeSizeSpan(0.82f), at + nl + 1, at + note.length(), 0);
-                text.setSpan(new android.text.style.ForegroundColorSpan(secondaryTextColor()), at + nl + 1, at + note.length(), 0);
-            }
+            int nl = note.indexOf('\n'), first = nl < 0 ? note.length() : nl;
+            if (!StatusText.isResultNote(note)) warn(text, 0, first);
+            else text.setSpan(new android.text.style.ForegroundColorSpan(0xFFFFFFFF), 0, first, 0);
+            if (nl >= 0) text.setSpan(new android.text.style.RelativeSizeSpan(0.88f), nl + 1, note.length(), 0);
         }
         int miss = text.toString().indexOf(Updater.MISSES);
         if (miss >= 0) {
             int end = miss + Updater.MISSES.length();
             warn(text, text.toString().lastIndexOf('\n', miss) + 1, end);
-            // (the miss it names, under it as a setting's explanation is: in amber at full size, two lines of an engine
-            // key's name read as a second, louder warning, dev phone 2026-11-11)
+            // (the miss it names, under it smaller: in amber at full size, two lines of an engine key's name read as a
+            // second, louder warning, dev phone 2026-11-11)
             int detail = text.toString().indexOf('\n', end + 1);
             if (detail < 0) detail = text.length();
-            if (end + 1 < detail) {
-                text.setSpan(new android.text.style.RelativeSizeSpan(0.82f), end + 1, detail, 0);
-                text.setSpan(new android.text.style.ForegroundColorSpan(secondaryTextColor()), end + 1, detail, 0);
-            }
+            if (end + 1 < detail) text.setSpan(new android.text.style.RelativeSizeSpan(0.88f), end + 1, detail, 0);
         }
         statusView.setText(text);
     }
+
+    /** An engine of an earlier process of the app still there (after a crash): Stop ends it. */
+    private boolean inGameLeft() { return !Proc.enginePids().isEmpty(); }
+
+    /** (a screen reader's focus and a selection keep their place while the words stay the same) */
+    private static void setIfNew(TextView v, String s) { if (!s.contentEquals(v.getText())) v.setText(s); }
 
     private static String gb(long bytes) {
         return String.format(java.util.Locale.US, "%.1f GB", bytes / 1073741824.0);
@@ -527,12 +637,7 @@ public class LauncherActivity extends AppCompatActivity {
         t.setText(text);
     }
 
-    private int secondaryTextColor() {
-        android.content.res.TypedArray a = obtainStyledAttributes(new int[]{android.R.attr.textColorSecondary});
-        int color = a.getColor(0, 0xFFB0B0B0);
-        a.recycle();
-        return color;
-    }
+    private int secondaryTextColor() { return getColor(R.color.launcher_dim); }
 
     /** The log's lines, each one's wrapped rest under its words past the time ("03:58:18 "): it started at the box's
      *  edge under the times, read as a line of its own ("(force stopped)", dev phone screenshot 2026-11-18). One
@@ -613,7 +718,7 @@ public class LauncherActivity extends AppCompatActivity {
         StringBuilder sb = new StringBuilder();
         sb.append(phoneName(Build.MANUFACTURER, Build.MODEL)).append(", Android ").append(Build.VERSION.RELEASE)
           .append(", SoC ").append(Build.VERSION.SDK_INT >= 31 ? Build.SOC_MODEL : Build.HARDWARE).append('\n');
-        boolean adreno = new File("/dev/kgsl-3d0").exists();
+        boolean adreno = gpu.exists();
         // (the GPU driver by its name, not the setting's word: "kgsl" alone meant nothing to a player; both are Mesa's,
         // which the Mesa setting names. On the GPU's line: at the end of the version line it wrapped, "Freedreno" alone
         // on a line under "GPU driver", dev phone 2026-11-15)
@@ -688,10 +793,7 @@ public class LauncherActivity extends AppCompatActivity {
         }
         int nl = android.text.TextUtils.indexOf(b, '\n');
         if (nl > 0) {
-            android.content.res.TypedArray a = obtainStyledAttributes(new int[]{android.R.attr.textColorPrimary});
-            int primary = a.getColor(0, 0xFFFFFFFF);
-            a.recycle();
-            b.setSpan(new android.text.style.ForegroundColorSpan(primary), 0, nl, 0);
+            b.setSpan(new android.text.style.ForegroundColorSpan(getColor(R.color.launcher_white)), 0, nl, 0);
             b.setSpan(new android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, nl, 0);
         }
         for (int[] n : notes) b.setSpan(new android.text.style.RelativeSizeSpan(0.88f), n[0], n[1], 0);
@@ -825,7 +927,20 @@ public class LauncherActivity extends AppCompatActivity {
         ((CheckBox) findViewById(R.id.cbVerboseX)).setChecked(Prefs.verboseX);
     }
 
-    private void saveSettings(boolean say) {
+    private boolean settingsLoaded;
+    /** Every setting is kept as it is changed (there is no Save button); what is typed, as its page or the launcher is left. */
+    private void saveAsChanged(View v) {
+        settingsLoaded = true;
+        if (v instanceof android.widget.RadioGroup) ((android.widget.RadioGroup) v).setOnCheckedChangeListener((g, id) -> saveSettings());
+        else if (v instanceof CheckBox) ((CheckBox) v).setOnCheckedChangeListener((b, on) -> saveSettings());
+        else if (v instanceof ViewGroup) {
+            ViewGroup g = (ViewGroup) v;
+            for (int i = 0; i < g.getChildCount(); i++) saveAsChanged(g.getChildAt(i));
+        }
+    }
+
+    private void saveSettings() {
+        if (!settingsLoaded) return;
         EditText workers = findViewById(R.id.edWorkers);
         try {
             int n = Integer.parseInt(workers.getText().toString().trim());
@@ -872,6 +987,5 @@ public class LauncherActivity extends AppCompatActivity {
         Prefs.verboseX = ((CheckBox) findViewById(R.id.cbVerboseX)).isChecked();
         Prefs.save(this);
         deviceView.setText(deviceSummary());
-        if (say) Toast.makeText(this, "Saved", Toast.LENGTH_SHORT).show();
     }
 }

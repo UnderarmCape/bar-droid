@@ -103,6 +103,13 @@ android {
     compileOptions.sourceCompatibility = JavaVersion.VERSION_17
     compileOptions.targetCompatibility = JavaVersion.VERSION_17
     buildFeatures.buildConfig = true
+    // The launcher drawn and checked on the JVM (src/test, tools/launcher-pictures.ps1); nothing of it is in an APK
+    testOptions.unitTests.includeAndroidResources = true
+    testOptions.unitTests.all {
+        systemProperty 'bardroid.pictures', rootProject.file('build/launcher-pictures').path
+        systemProperty 'java.io.tmpdir', temporaryDir.path   // (never the profile's Temp folder)
+        maxHeapSize = '2g'
+    }
 }
 
 androidComponents {
@@ -121,5 +128,7 @@ dependencies {
     implementation project(':lorie')
     implementation 'androidx.appcompat:appcompat:1.7.0'
     implementation 'androidx.preference:preference:1.2.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.18.1'
     // (Material Components went 2026-11-21: nothing in the app or Termux:X11 used it; the themes are AppCompat's)
 }

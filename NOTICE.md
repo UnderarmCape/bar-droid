@@ -1,7 +1,7 @@
 # Notices
 
 **App icon:** the project's own drawing (`app/src/main/res/drawable/ic_fg.xml`, GPL-3.0-or-later like the app). The
-only BAR artwork in this repository or in an APK built from it is the next two items'.
+only BAR artwork in this repository or in an APK built from it is the next three items'.
 
 **BAR's load screen pictures upright** (`app/src/main/assets/bardroid/loadpicture-upright_*.jpg`, made by
 `tools/make-loadpictures.ps1`): Beyond All Reason's own load screen pictures (`bitmaps/loadpictures/` in the game, by
@@ -16,7 +16,16 @@ picture's own grey, so that an upright phone shows the whole word. Made on the l
 developers' clearance (2026-11-06: content made from BAR's art for phones may ship with the app); the original's terms
 are BAR's.
 
-Kailil's own builds replace it with his artwork (2026-10-25): the Beyond All Reason launcher icon
+**The launcher's pictures and font** (`app/src/main/res/drawable*/launcher_*`, `res/font/poppins_*`, made by
+`tools/make-launcher-art.py`): from Beyond All Reason's lobby (`luamenu/configs/gameconfig/byar/skinning/` and
+`luamenu/widgets/chili/skins/armada blues/` in https://github.com/beyond-all-reason/BYAR-Chobby, by the Beyond All Reason
+team): its background, logo, window frame, buttons and check boxes, cut and resized for a phone's screen, with the same
+clearance; the originals' terms are BAR's. The font is Poppins (Copyright 2020 The Poppins Project Authors,
+https://github.com/itfoundry/Poppins), SIL Open Font License 1.1 (https://openfontlicense.org). The controls guide's
+pictures (`guide_*`) are this app's own screenshots of BAR (docs/guide/img) and drawings; the touch, gamepad, mouse and
+back icons are Google's Material icons (Apache-2.0).
+
+**Kailil's own icon.** His own builds replace the app icon with his artwork (2026-10-25): the Beyond All Reason launcher icon
 (`dist_cfg/build/icon.png` in https://github.com/beyond-all-reason/BYAR-Chobby, by the Beyond All Reason team,
 licensed CC BY-NC-ND 4.0, https://creativecommons.org/licenses/by-nc-nd/4.0/) with an Android robot added. It is kept
 outside the repository and added only when `local.properties` names its folder (`bardroid.personalRes`,

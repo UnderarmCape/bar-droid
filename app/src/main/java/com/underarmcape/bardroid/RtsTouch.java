@@ -2895,6 +2895,10 @@ final class RtsTouch {
     private long controlsSeen;
     /** "Mouse and keyboard only" switched in BAR's settings (bardroid_mode.lua writes "only 1" or "only 0"). */
     void controlsCheck() {
+        if (Prefs.mouseOnly != prefOnly) {   // (the launcher's switch, over a running game)
+            prefOnly = Prefs.mouseOnly;
+            if (prefOnly != input.only()) setOnly(prefOnly, "the launcher");
+        }
         long at = controlsFile.lastModified();
         if (at == 0 || at == controlsSeen) return;
         controlsSeen = at;
@@ -2902,9 +2906,14 @@ final class RtsTouch {
         if (s == null || !s.startsWith("only ")) return;
         boolean only = s.startsWith("only 1");
         if (only == input.only()) return;
-        Prefs.mouseOnly = only;
+        Prefs.mouseOnly = prefOnly = only;
         Prefs.save(activity);
-        Log.i("input", "mouse and keyboard only: " + (only ? "on" : "off") + " (BAR's settings)");
+        setOnly(only, "BAR's settings");
+    }
+
+    private boolean prefOnly = Prefs.mouseOnly;
+    private void setOnly(boolean only, String where) {
+        Log.i("input", "mouse and keyboard only: " + (only ? "on" : "off") + " (" + where + ")");
         boolean changed = input.setOnly(only);
         writeInput();
         if (changed) used(false, true);

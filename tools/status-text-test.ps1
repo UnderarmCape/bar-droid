@@ -14,6 +14,7 @@ $env:JAVA_TOOL_OPTIONS = "-Duser.home=$(Join-Path $TC 'home') -Djava.io.tmpdir=$
 & $javac -nowarn -d $classes (Join-Path $PSScriptRoot "status-text-test\StatusTextTest.java") `
   (Join-Path $App "app\src\main\java\com\underarmcape\bardroid\StatusText.java") `
   (Join-Path $App "app\src\main\java\com\underarmcape\bardroid\DriverWatch.java") `
+  (Join-Path $App "app\src\main\java\com\underarmcape\bardroid\InstallProgress.java") `
   (Join-Path $App "app\src\main\java\com\underarmcape\bardroid\BridgeRules.java")
 if ($LASTEXITCODE -ne 0) { throw "javac failed" }
 & $java -cp $classes com.underarmcape.bardroid.StatusTextTest

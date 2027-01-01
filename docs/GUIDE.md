@@ -10,8 +10,8 @@ BAR Droid is a fan project. It is not made by the Beyond All Reason team. BAR it
 
 1. Check your phone: a Snapdragon 8 Gen 2 or newer (Adreno 7xx or 8xx GPU), 12 GB of RAM (8 GB phones work in a low-memory mode) and about 6 GB of free storage.
 2. Download `bar-droid-phone-<version>.apk` from the project's Releases page on GitHub and open it on the phone. Allow installing from your browser or file manager when Android asks.
-3. Open **Beyond All Reason**. On the launcher screen, tap **Install / Update**. It downloads about 4 GB (a small Linux system and the GPU driver, then BAR from its own servers), around 12 minutes on home Wi-Fi.
-4. Tap **Play vs AI** for a game against the computer, or **Lobby** to log in and play online.
+3. Open **Beyond All Reason**. It downloads BAR by itself, about 4 GB, around 12 minutes on home Wi-Fi, and then starts it. Meanwhile, pick how you want to play: touch, gamepad, or mouse and keyboard.
+4. In BAR's lobby, log in to play online, or start a game against the computer under **Skirmish**.
 5. In the game: drag to pan, pinch to zoom, tap to select, long press to send units. Held upright, use the touch dock at the bottom of the screen.
 6. Hold three fingers on the screen to open the layout editor, where you move and size panels.
 
@@ -127,7 +127,7 @@ A match uses about 5 to 6 GB of memory. Close other big apps before you play.
 
 **8 GB phones.** The app switches to a low-memory mode by itself. It uses plainer unit shading, leaves out shore foam and ground scorch marks, and sets Play vs AI to a smaller map (Starwatcher) until you pick another one. On a Galaxy S23 Ultra (8 GB), BAR's own benchmark battle runs through every time, at about 12 fps, and so do skirmishes on that map. On a big map about 1 game in 3 is closed by Android for lack of memory. Replays of online 8v8 games play at about 15-20 fps there. Joining online games on an 8 GB phone has not been tested.
 
-> **Tip:** The launcher's device lines tell you what the app found: your phone, the GPU and whether it is supported, free storage, RAM and whether the low-memory mode is on.
+> **Tip:** The launcher's device lines (Settings, Advanced) tell you what the app found: your phone, the GPU and whether it is supported, free storage, RAM and whether the low-memory mode is on.
 
 ---
 
@@ -136,13 +136,15 @@ A match uses about 5 to 6 GB of memory. Close other big apps before you play.
 1. On the phone, download `bar-droid-phone-<version>.apk` from the project's Releases page on GitHub.
 2. Open the file. When Android asks, allow installing apps from your browser or file manager.
 3. Open the new app. It is called **Beyond All Reason**.
-4. The first time, the launcher screen opens. Tap **Install / Update**.
-5. Wait. The app downloads about 4 GB: a small Linux system and the GPU driver, then the engine, the game and the lobby from BAR's servers. This takes around 12 minutes on home Wi-Fi. When it is done, BAR takes about 2.7 GB on the phone.
-6. Tap **Play vs AI** for a skirmish against the AI, or **Lobby** to open BAR's lobby.
+4. The launcher opens and the download starts by itself: a small Linux system and the GPU driver, then the engine, the game and the lobby from BAR's servers. That is about 4 GB, around 12 minutes on home Wi-Fi. One bar shows how far it is. When it is done, BAR takes about 2.7 GB on the phone.
+5. Meanwhile, pick how you want to play (Touch, Gamepad, or Mouse and keyboard) and look at **Guide**. You can also use other apps or turn the screen off.
+6. When it is done, BAR starts by itself. If you are somewhere else then, a notification says so: tap it to play.
 
-![The launcher screen: the status line, the start buttons and the device lines](guide/img/launcher-main.jpg)
+![The first start: BAR downloads by itself, and you pick how you want to play](guide/img/launcher-first.jpg)
 
-After the first install, the app icon opens the lobby straight away (the setting "Open the lobby when the app starts"). To reach the launcher screen again, long-press the app icon and tap **Launcher**.
+The download asks first, with **Download and play**, when the phone is on mobile data, has under 6 GB free, or has no Qualcomm Adreno GPU. On mobile data or with no connection it also starts by itself as soon as there is Wi-Fi. If it stops, **Try again** carries on where it was.
+
+After the first install, the app icon opens the lobby straight away (the setting "Open BAR right away"). To reach the launcher again, long-press the app icon and tap **Launcher**.
 
 **Updates.** The app updates BAR at every start, as BAR's PC launcher does: the engine, the game and the lobby. If an update fails on its first start, the app goes back to the last version that worked. The launcher shows the game version the last start played, for example "Game version test-32018-ad135b9". Compare it with your friends before an online game.
 
@@ -150,38 +152,51 @@ After the first install, the app icon opens the lobby straight away (the setting
 
 > **Tip:** With no internet connection, the app starts what is already installed. Play vs AI and the lobby's Skirmish work offline, but only on maps already on the phone.
 
-> **Note:** On a weak connection, a start can wait up to about 45 seconds while BAR's update check waits for an answer. Turn off "Update BAR at every start" to skip it. Then only the Install / Update button updates BAR.
+> **Note:** On a weak connection, a start can wait up to about 45 seconds while BAR's update check waits for an answer. Turn off "Update BAR at every start" to skip it. Then only **Install / Update** updates BAR (Settings, Advanced).
 
 ---
 
 ## The launcher screen
 
-The launcher screen is where you start games and change the app's settings. It has a status line, the buttons, the device lines, the settings and a log.
+The launcher looks like BAR's main menu. Sideways and unfolded, the menu is at the left with a panel beside it. Upright, the panel is above the menu, and a page you open fills the screen; its arrow or Android's Back closes it.
 
-**The status line** says what the app is doing, in the same words as the notification: "Ready", "Starting", "Installing: ...", "Skirmish running". It also shows the game version, when BAR last checked for updates, and whether BAR updates at every start.
+![The launcher upright: BAR's state, how you want to play, and the menu](guide/img/launcher-main.jpg)
 
-**The buttons:**
+![The launcher sideways: the menu at the left, the panel beside it](guide/img/launcher-sideways.jpg)
 
 | Button | What it does |
 |---|---|
-| Install / Update | Downloads BAR's engine, game and lobby from BAR's servers, or updates them |
-| Play vs AI | Starts a skirmish against the AI on the map set under "Map for Play vs AI" |
-| Lobby | Opens BAR's lobby: log in, play online, set up skirmishes, scenarios, replays |
+| Play | Opens BAR's lobby: log in, play online, set up skirmishes, scenarios, replays. While a game runs it is **Return to game** |
+| Play vs AI | Starts a skirmish against the AI at once, on the map set under "Map for Play vs AI" |
+| Controls | How you want to play, and the switch "Mouse and keyboard only" |
+| Guide | The controls in pictures, for touch, the gamepad, and the mouse and keyboard, with links to BAR's own guides |
+| Settings | Simple or Advanced, as in BAR's own settings |
+
+**The panel** says what the app is doing, in the same words as the notification: "Ready to play", "Starting", "Skirmish running". Under it are the game version and when BAR last checked for updates. While something runs, **Stop** ends it.
+
+**How do you want to play?** Pick one of three:
+
+- **Touch:** your fingers. A gamepad or a mouse you connect takes over as soon as you use it.
+- **Gamepad:** games start with the gamepad when one is connected.
+- **Mouse and keyboard:** BAR exactly as on a PC, and the touch and gamepad controls stay off. This is the switch "Mouse and keyboard only". See [Mouse and keyboard](#mouse-and-keyboard).
+
+![Controls, with Mouse and keyboard picked](guide/img/launcher-controls.jpg)
+
+**The settings** are kept as you change them. **Simple** has the few most players want. **Advanced** has all of them, and under "Repair and check":
+
+| Button | What it does |
+|---|---|
+| Install / Update | Downloads what is missing of BAR, or updates it |
+| Share logs | Makes a zip of the app's and the game's logs and settings, for a bug report |
+| Display | Opens "Display & touch preferences", the display server's own settings |
 | GL check | Checks that the phone's graphics driver works for BAR and shows the result in the launcher |
 | Benchmark | Plays BAR's "Benchmark BAR" scenario, a big battle, and shows the result in the launcher |
-| Display | Opens "Display & touch preferences", the display server's own settings |
-| Share logs | Makes a zip of the app's and the game's logs and settings, for a bug report |
-| Stop | Ends the running game, lobby or update |
 
-**The device lines** show your phone model and Android version, the GPU (and "supported"), the driver, free storage, RAM, the low-memory mode, and the app and engine versions ("phone build" for the phone engine).
-
-**The settings** come in three groups: Game, Graphics and Advanced. Each shows its name first and what it does under it. [Every launcher setting explained](#every-launcher-setting-explained) goes through them one by one. The start buttons always use what the screen shows, so you do not need to tap **Save settings** before you start a game.
-
-**The log** at the bottom shows what the app did, and how the last run ended.
+The lines under those buttons show your phone model and Android version, the GPU (and "supported"), the driver, free storage, RAM, the low-memory mode, and the app and engine versions ("phone build" for the phone engine). The log at the page's foot shows what the app did, and how the last run ended.
 
 > **Tip:** Use **Stop** (or BAR's own Quit) to end a game. The app first asks the game to quit, so the replay is written. A game killed from Android's settings can leave an empty replay.
 
-**Display & touch preferences.** The **Display** button opens the display server's settings: Output (resolution, display scale, filtering, screen timeout), Pointer, Keyboard and Other. Most players never need them. One worth knowing: Output's **Display scale (%)**. Over 100 the game gets fewer pixels, each one larger (150 gives two thirds as many lines). Under 100 it gets more, up to the app's limit of 2100 x 900 pixels, which most phones reach at 100.
+**Display & touch preferences.** The **Display** button (Settings, Advanced) opens the display server's settings: Output (resolution, display scale, filtering, screen timeout), Pointer, Keyboard and Other. Most players never need them. One worth knowing: Output's **Display scale (%)**. Over 100 the game gets fewer pixels, each one larger (150 gives two thirds as many lines). Under 100 it gets more, up to the app's limit of 2100 x 900 pixels, which most phones reach at 100.
 
 ---
 
@@ -435,7 +450,7 @@ These gestures work on the game itself (the map), in every screen shape.
 
 With the dock up, a one-finger drag on the game pans the map even with units picked. To draw a path, hold, then drag. With **Move**, **Fight** or **Patrol** pressed on the dock, a drag draws the path at once.
 
-> **Note:** The launcher setting **BAR touch controls** turns these gestures on (the default). Off, your fingers work as the display server's touch modes, found under **Display**.
+> **Note:** The launcher setting **BAR touch controls** turns these gestures on (the default). Off, your fingers work as the display server's touch modes, found under **Display** (Settings, Advanced).
 
 ---
 
@@ -1096,12 +1111,20 @@ Once you use the pad, the build menu shows only when RB opens it, as in v0.8.5. 
 
 ## Mouse and keyboard
 
-A Bluetooth or USB-C mouse and keyboard (or a USB-C dock) work as on a PC: with them the app plays like BAR on a PC.
+With a Bluetooth or USB-C mouse and keyboard (or a USB-C dock), BAR looks and plays as on a PC: its own screen, panels, hotkeys and settings, with nothing of the app's touch or gamepad controls.
+
+- BAR changes over as soon as you move the mouse or click, and it stays. Keys, mouse movements and a palm on the screen never bring the touch controls up. The game turns sideways if it was upright.
+- Three taps on the screen within 6 seconds bring the touch controls back. Picking up the gamepad does too.
+- Each side keeps its own set of BAR's widgets and its own interface scale, edge scrolling and double-click time. What you change with the mouse stays out of the touch side, and the other way round.
+- The app's graphics settings for phones stay as they are, for the frame rate: no bloom, shadows or other heavy effects until you turn them on in BAR's settings.
+
+**Mouse and keyboard only** turns the touch and gamepad controls off for good. It is in the launcher under **Controls**, and in a game in BAR's **Settings**, tab **Control**. While it is on and no mouse is connected, a finger is a plain left click, so you can always reach the switch.
 
 - While BAR is in front, Android's, One UI's and DeX's own keyboard shortcuts go to the game instead: Alt+Tab, the Windows key, Ctrl+Space and the keyboard's language switch. The launcher setting "Keyboard shortcuts go to the game" (on by default) does this.
 - Android keeps the Home, Recents, power, volume, brightness and media keys, and the swipe gestures (in the game they take a second swipe).
-- Back first puts away what the touch dock has open. At the dock's home it brings up BAR's lobby over the game, or BAR's quit question in a game not started from the lobby. Without the dock (a gamepad or mouse sideways), and while BAR's quit question or the chat is open, Back is Escape.
-- Sideways, a mouse brings back BAR's own screen layout. Touch the screen and the dock returns.
+- Android's Back is Escape.
+
+With BAR's official engine (the setting "Phone engine" off), a game keeps the controls it started with: connect the mouse before you start it.
 
 > **Note:** On Android 17, each Escape shows Android's notice "Long press Esc key to close this app". A short press is Escape for BAR, as on a PC. Holding Escape down (about 3 seconds) closes the game. Never hold Escape in a game you want to keep.
 
@@ -1304,57 +1327,56 @@ The touch dock changes what the editor shows:
 
 ## Every launcher setting explained
 
-Each setting shows its name and what it does on the launcher screen. The start buttons use what the screen shows. **Save settings** keeps them without starting anything.
+**Settings** opens on **Simple**, with the settings most players want. **Advanced** shows all of them. Each is kept as you change it.
+
+![The launcher's settings on Simple](guide/img/launcher-settings.jpg)
 
 ### Game
 
-| Setting | Default | What it does |
-|---|---|---|
-| Map for Play vs AI | Supreme Isthmus v2.1 (Starwatcher 1.0 on 8 GB phones, until you pick one) | The map Play vs AI starts on. Tap for the maps installed, or type any map's name and version as BAR lists it: a map not on the phone is downloaded |
-| Sound | On | The game's sound |
-| Open the lobby when the app starts | On | The app icon opens the lobby straight away. Long-press the app icon, then Launcher, for this screen |
-| Update BAR at every start | On | Like BAR's PC launcher: engine, game and lobby update at every start, and go back to the last working version if an update fails to start. Off: only Install / Update updates BAR |
-| Phone engine | On | BAR's engine built for phones: the touch and pad controls in every game, the phone Settings, faster skirmishes and replays. Off: BAR's official engine |
-| BAR touch controls | On | The app's touch gestures: drag pans, pinch zooms, twist turns, two fingers up or down tilt, tap then drag selects, long press gives orders. Off: the touch modes under Display |
-| Turn with the phone | On | With the phone's auto-rotate on, the lobby and the game turn upright or sideways as you hold the phone, at any time. With auto-rotate off, Play upright decides |
-| Play upright (portrait) | Off | The lobby and the game upright while they do not turn with the phone: the game on top, the touch dock below |
-| Touch dock sideways | On | Held sideways, the touch dock at one side of the bottom, for one thumb. A gamepad or mouse brings back BAR's own screen |
-| Keyboard shortcuts go to the game | On | Alt+Tab, the Windows key, Ctrl+Space and the soft keyboard's language switch reach BAR while it is in front. Off: Android's own |
-| Map storage | 3 GB | 3 GB, 5 GB or No limit. Downloaded maps are kept under this. Before a game starts, the maps played longest ago are deleted; they download again when a game needs them. The line shows how much is used now and in how many maps |
+| Setting | Where | Default | What it does |
+|---|---|---|---|
+| Sound | Simple | On | The game's sound |
+| Open BAR right away | Simple | On | The app icon opens BAR's lobby straight away. Long-press the app icon, then Launcher, for the launcher |
+| Map for Play vs AI | Simple | Supreme Isthmus v2.1 (Starwatcher 1.0 on 8 GB phones, until you pick one) | The map Play vs AI starts on. Tap for the maps installed, or type any map's name and version as BAR lists it: a map not on the phone is downloaded |
+| Update BAR at every start | Advanced | On | Like BAR's PC launcher: engine, game and lobby update at every start, and go back to the last working version if an update fails to start. Off: only Install / Update updates BAR |
+| Phone engine | Advanced | On | BAR's engine built for phones: the touch and pad controls in every game, the phone Settings, faster skirmishes and replays. Off: BAR's official engine |
+| Map storage | Advanced | 3 GB | 3 GB, 5 GB or No limit. Downloaded maps are kept under this. Before a game starts, the maps played longest ago are deleted; they download again when a game needs them. The line shows how much is used now and in how many maps |
 
-![The launcher's Game settings](guide/img/launcher-game-settings.jpg)
+### Screen and controls
 
-![Play upright, Touch dock sideways, Keyboard shortcuts and Map storage](guide/img/launcher-touch-settings.jpg)
+| Setting | Where | Default | What it does |
+|---|---|---|---|
+| Turn with the phone | Simple | On | With the phone's auto-rotate on, the lobby and the game turn upright or sideways as you hold the phone, at any time. With auto-rotate off, Play upright decides. With a mouse, BAR is always sideways |
+| Play upright | Simple | Off | The lobby and the game upright while they do not turn with the phone: the game on top, the touch dock below |
+| Touch dock sideways | Advanced | On | Held sideways, the touch dock at one side of the bottom, for one thumb. A gamepad or mouse brings back BAR's own screen |
+| BAR touch controls | Advanced | On | The app's touch gestures: drag pans, pinch zooms, twist turns, two fingers up or down tilt, tap then drag selects, long press gives orders. Off: the touch modes under Display |
+| Keyboard shortcuts go to the game | Advanced | On | Alt+Tab, the Windows key, Ctrl+Space and the soft keyboard's language switch reach BAR while it is in front. Off: Android's own |
 
 ### Graphics
 
-| Setting | Default | What it does |
-|---|---|---|
-| Frame cap | 30 fps | The most frames drawn a second: 30 fps, 60 fps or No cap. 30 keeps the phone cooler and the picture steady; no cap runs it hot |
-| Game resolution | 100% | 100%, 85%, 70% or Native. The game's picture is up to 2100 x 900 pixels (900 lines folded sideways, 1080 unfolded), enlarged to the screen. Lower runs cooler. Native is the screen's own resolution, the heaviest |
-| Sharper upscaling (Qualcomm SGSR) | On | The game is drawn smaller than the screen and enlarged. SGSR keeps edges sharp where plain enlarging blurs them |
-| Compare upscaling (diagnostic) | Off | SGSR on and off every 3 seconds, with a label, to see the difference |
-| Lower the resolution when fps drops | Off | From the third game minute, under 27 fps the game is drawn smaller a step at a time (85 %, then 70 %), never under 70 % of the full picture, kept only while each step helps. Nothing changes at Native or 70 % |
+| Setting | Where | Default | What it does |
+|---|---|---|---|
+| Frame cap | Simple | 30 fps | The most frames drawn a second: 30 fps, 60 fps or No cap. 30 keeps the phone cooler and the picture steady; no cap runs it hot |
+| Game resolution | Simple | 100% | 100%, 85%, 70% or Native. The game's picture is up to 2100 x 900 pixels (900 lines folded sideways, 1080 unfolded), enlarged to the screen. Lower runs cooler. Native is the screen's own resolution, the heaviest |
+| Sharper upscaling (Qualcomm SGSR) | Advanced | On | The game is drawn smaller than the screen and enlarged. SGSR keeps edges sharp where plain enlarging blurs them |
+| Lower the resolution when fps drops | Advanced | Off | From the third game minute, under 27 fps the game is drawn smaller a step at a time (85 %, then 70 %), never under 70 % of the full picture, kept only while each step helps. Nothing changes at Native or 70 % |
+| Compare upscaling (diagnostic) | Advanced | Off | SGSR on and off every 3 seconds, with a label, to see the difference |
 
-![The launcher's Graphics settings](guide/img/launcher-graphics.jpg)
+### For testing
 
-### Advanced
-
-These are for testing and comparison. Most players never change them.
+At the foot of Advanced, for testing and comparison. Most players never change them.
 
 | Setting | Default | What it does |
 |---|---|---|
 | Worker threads | 4 | The engine's helper threads for the simulation and drawing (BAR's WorkerThreadCount) |
 | GPU driver download (Mesa for Android) | The app's own address | The address of the graphics driver build the app's Linux environment installs |
-| Use Turnip + Zink instead of Freedreno (kgsl) | Off | OpenGL through Mesa's Vulkan driver instead of its own OpenGL one; for comparison |
+| Turnip + Zink graphics driver | Off | OpenGL through Mesa's Vulkan driver instead of its own OpenGL one; for comparison |
 | Force OpenGL 4.5 compatibility profile | Off | The driver reports OpenGL 4.5 whatever it offers; only to test a driver that reports less |
 | Lobby bridge | On | The app stands in for BAR's PC launcher: the Replays tab, web links, skill ratings and the lobby's downloads. Off: the Replays tab cannot list replays |
 | Proot without seccomp acceleration | Off | Every system call of the game stops in the Linux environment: much slower; only to test |
 | Verbose X server logging | Off | The display server's debug output in the log |
 
-![The launcher's Advanced settings, Save settings and the log](guide/img/launcher-advanced.jpg)
-
-> **Tip:** Leave the Advanced settings alone unless a bug report asks you to change one. "Lobby bridge" off breaks the Replays tab.
+> **Tip:** Leave these alone unless a bug report asks you to change one. "Lobby bridge" off breaks the Replays tab.
 
 ---
 
@@ -1396,7 +1418,7 @@ A game draws more power than a computer's USB port gives. Over hours of play the
 If something goes wrong:
 
 1. Open the launcher (long-press the app icon, then Launcher).
-2. Tap **Share logs**. The app makes a zip of the app's and the game's logs and settings.
+2. Tap **Settings**, **Advanced**, then **Share logs**. The app makes a zip of the app's and the game's logs and settings.
 3. Attach the zip to an issue on the project's GitHub page, with your phone model and what happened.
 
 An online game's join password, which the game writes into its log, is taken out of the zip first.

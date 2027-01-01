@@ -67,6 +67,10 @@ public final class Prefs {
     public static boolean mouseOnly = false;
     /** What the player said they play with, InputMode.TOUCH or PAD: a game starts with it when no mouse is connected (PAD: with one connected). */
     public static String firstInput = InputMode.TOUCH;
+    /** The player picked it in the launcher (not picked: a gamepad connected at the first start is taken for it). */
+    public static boolean inputChosen = false;
+    /** The launcher's Settings on Advanced, as BAR's Simple | Advanced (Kailil, 2027-01-01). */
+    public static boolean advancedSettings = false;
     /** Finger gestures for an RTS (RtsTouch) instead of Termux:X11's desktop touch modes. */
     public static boolean rtsTouch = true;
     /** The game upright: the portrait dock for touch (Kailil, 2026-11-09; bardroid_portrait.lua, RtsTouch's pad). */
@@ -221,6 +225,8 @@ public final class Prefs {
         audio = s.getBoolean("audio", audio);
         mouseOnly = s.getBoolean("mouseOnly", mouseOnly);
         firstInput = InputMode.PAD.equals(s.getString("firstInput", firstInput)) ? InputMode.PAD : InputMode.TOUCH;
+        inputChosen = s.getBoolean("inputChosen", inputChosen);
+        advancedSettings = s.getBoolean("advancedSettings", advancedSettings);
         rtsTouch = s.getBoolean("rtsTouch", rtsTouch);
         portrait = s.getBoolean("portrait", portrait);
         turnWithPhone = s.getBoolean("turnWithPhone", turnWithPhone);
@@ -266,6 +272,8 @@ public final class Prefs {
                 .putBoolean("audio", audio)
                 .putBoolean("mouseOnly", mouseOnly)
                 .putString("firstInput", firstInput)
+                .putBoolean("inputChosen", inputChosen)
+                .putBoolean("advancedSettings", advancedSettings)
                 .putBoolean("rtsTouch", rtsTouch)
                 .putBoolean("portrait", portrait)
                 .putBoolean("turnWithPhone", turnWithPhone)

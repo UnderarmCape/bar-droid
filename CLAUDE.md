@@ -193,7 +193,21 @@ Keyboard's "Intercept system shortcuts" and scancodes workaround, which its "Key
 Output's resolution and filtering lists shown in capitalised words (Native, Scaled; Bilinear (smooth)), the stored values unchanged. docs/CONTAINER-COST.md has
   what proot, the X server and the display pass cost; `tools/container-cost/` the probes (`measure.ps1`: a late 8v8
   with all of them).
-- The app icon opens the lobby (`StartActivity`, setting "Open the lobby when the app starts"; the launcher is a task of
+- `InputMode` (plain Java, `tools/input-mode-test.ps1`): touch, pad or mouse has the game; the mouse and keyboard take it
+  by real use and keep it (Kailil, 2027-01-01: "mouse and key is literally pc": "100percent vanilla"). `GameService`
+  passes it to launch-bar.sh (`BARDROID_INPUT`), `bardroid_input.txt` to the game, where `bardroid_mode.lua` takes every
+  app widget out and puts BAR's own back for the mouse, and the other way round (phone engine only: it needs BAR's widget
+  handler; launch-bar.sh mode_before / mode_after do the same before a start). Each side has its own widget orders and
+  scale. "Mouse and keyboard only": `Prefs.mouseOnly`, the launcher's Controls and BAR's Settings, Control tab.
+  The phone's graphics presets (`PHONE_GFX`) hold for both sides.
+- `LauncherActivity` (2027-01-01: "fully rebuild the launcher menu to look like BAR's main menu"): one screen, the menu
+  and a framed panel with four pages (home, controls, guide, settings with Simple | Advanced, `Prefs.advancedSettings`),
+  `fitLayout` for upright, sideways and unfolded; BAR's menu art through `tools/make-launcher-art.py` (rerun it after
+  changing a picture), the guide's words in `LauncherGuide`. Not installed: the install starts by itself (`whyWait` says
+  why not) and its service start is "play lobby", so BAR opens at the end; with the launcher out of sight then, a
+  notification and `GameService.takeReady`. `InstallProgress` makes one bar of the installer's statuses. Look at every
+  page without a phone: `tools/launcher-pictures.ps1`.
+- The app icon opens the lobby (`StartActivity`, setting "Open BAR right away"; the launcher is a task of
   its own, `taskAffinity=".Launcher"`, so the icon never just brings it back; a lobby that failed fast shows it once);
   long-press the icon → "Launcher" (`res/xml/shortcuts.xml`) for the launcher screen. Regenerate a patch with `git diff`
   inside `termux-x11/` (LF endings; git through `toolchain\env.bat`).
@@ -226,6 +240,9 @@ newcomer's version of this section. APKs land in `apk\` beside the toolchain fol
 "Run in Emulator.bat" [-no-audio|-wipe-data]  # AVD bardroid-x86_64: boot, install, open
 "Get Logs.bat" [phone]                        # launcher.log, infolog.txt, glcheck, logcat -> logs\
 powershell -ExecutionPolicy Bypass -File tools\laptop-tests.ps1   # every laptop check, ~5 min (BAR install read only)
+powershell -ExecutionPolicy Bypass -File tools\launcher-pictures.ps1   # the launcher drawn on the laptop (Robolectric: no phone, no emulator, no BAR): every page on seven screen shapes to build\launcher-pictures, words that do not fit, the first start, the controls, Simple | Advanced, ~2 min
+powershell -ExecutionPolicy Bypass -File tools\status-text-test.ps1    # the status words, a first install's bar (InstallProgress), DriverWatch, BridgeRules on the JVM, seconds
+powershell -ExecutionPolicy Bypass -File tools\input-mode-test.ps1     # which controls have the game (InputMode) on the JVM, seconds
 powershell -ExecutionPolicy Bypass -File tools\pace-test.ps1      # the pace library's window events, on the phone
 powershell -ExecutionPolicy Bypass -File tools\pad-test.ps1 [-Online|-Dgun|-Share|-Chat|-Shots <tag> [-Sideways|-Upright]]   # the app's gamepad controls with no gamepad: a virtual Xbox pad on the dev phone, ~2 min; -Online: BAR's released game with user widgets' orders forbidden, as a host can; -Dgun: the same game, v0.8.5's D-gun mode (LB + RB + R3) through the app's clicks and the share list's chord; -Share: the share list's units / metal / energy (the AI's team as a stand-in teammate, BAR's share recorded), screenshots in build\pad-share-*.png; -Chat: what speak to chat sends (BAR's chat sends recorded, no pad); -Shots: the pad's panels one at a time (group strip, filters, share list, a note, the D-gun mode, the order menu on the pad, QUEUE), each screenshot cut to its piece and framed in build\pad-ui\<tag>-<upright|sideways>-<piece>.png, a before and an after side by side in compare-*.png; -Sideways / -Upright: "Play upright" off / on for the run ("Turn with the phone" off), put back
 powershell -ExecutionPolicy Bypass -File tools\ui-screenshot.ps1 -Screen inner|cover   # BAR's HUD at a Fold layout
