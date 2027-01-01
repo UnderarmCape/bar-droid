@@ -25,8 +25,9 @@ tuning.subcategoryHeight, tuning.subcategoryFontSize = 32, 15
 local droid = { upright = false, close = nil, configLoaded = false }
 	widgetScale = (vsy / 1080)
 
-	screenHeight = math.floor(screenHeightOrg * widgetScale)
-	screenWidth = math.floor(screenWidthOrg * widgetScale)
+	local widthOrg, heightOrg = view.windowSize()
+	screenHeight = math.floor(heightOrg * widgetScale)
+	screenWidth = math.floor(widthOrg * widgetScale)
 	screenX = math.floor((vsx * centerPosX) - (screenWidth / 2))
 	screenY = math.floor((vsy * centerPosY) + (screenHeight / 2))
 	widgetScale = (vsy / 1080)
@@ -36,16 +37,20 @@ local droid = { upright = false, close = nil, configLoaded = false }
 	local droidTop = math.floor(vsy * (vsy > vsx and 0.045 or 0.085)) -- (BAR's top bar)
 	local droidM = math.max(4, math.floor(math.min(vsx, vsy) * 0.012))
 	droid.upright = vsy > vsx * 1.05
+	if droid.upright and view.page then -- (turned upright on BAR's keybinds page: no room for it, openPage below)
+		return view.closePage()
+	end
+	local widthOrg, heightOrg = view.windowSize()
 	if droid.upright then
 		widgetScale = math.min(vsx / 500, vsy / 950)
 		screenWidth, screenHeight = vsx - 2 * droidM, vsy - droidTop - 2 * droidM
 		screenX, screenY = droidM, vsy - droidTop - droidM
 	else
-		widgetScale = math.min((vsx - 2 * droidM) / screenWidthOrg, (vsy - droidTop - 2 * droidM) / screenHeightOrg)
-		screenHeight = math.floor(screenHeightOrg * widgetScale)
+		widgetScale = math.min((vsx - 2 * droidM) / widthOrg, (vsy - droidTop - 2 * droidM) / heightOrg)
+		screenHeight = math.floor(heightOrg * widgetScale)
 		-- (a third wider than BAR's shape where the screen has it: on 2008 x 938 the window was 1301 wide between two
 		-- empty sides, its long names cut short; the words keep their size)
-		screenWidth = math.min(vsx - 2 * droidM, math.floor(screenWidthOrg * widgetScale * 1.33))
+		screenWidth = math.min(vsx - 2 * droidM, math.floor(widthOrg * widgetScale * (view.page and 1 or 1.33)))
 		screenX = math.floor((vsx - screenWidth) / 2)
 		screenY = vsy - droidTop - droidM
 	end
@@ -56,7 +61,7 @@ local droid = { upright = false, close = nil, configLoaded = false }
 		rowTop,
 		math.floor((rowTop - rowBottom) * 0.5)
 	)
-end
+	-- a page's panel takes its rect from this window's: laid out after it
 	searchBox:setRect(
 		layout.listX1,
 		rowBottom,
@@ -69,51 +74,54 @@ end
 	-- window to tap). Sideways the switches and the search left of it. Upright a header of two rows (the title, the
 	-- search, close; then the switches from the right), BAR's tabs a grid three across under it (droid.tabs), the list
 	-- the window's width
-	local closeW = math.floor(metrics.headerH * 1.5)
-	if not droid.upright then
-		droid.close = { a[3] - closeW, rowBottom, a[3], rowTop }
-		local dx = closeW + metrics.gap
-		for _, r in ipairs({ layout.switch, layout.switchHit, layout.unfoldSwitch, layout.unfoldSwitchHit }) do
-			r[1], r[3] = r[1] - dx, r[3] - dx
+	local function droidHeader()
+		local closeW = math.floor(metrics.headerH * 1.5)
+		if not droid.upright then
+			droid.close = { a[3] - closeW, rowBottom, a[3], rowTop }
+			local dx = closeW + metrics.gap
+			for _, r in ipairs({ layout.switch, layout.switchHit, layout.unfoldSwitch, layout.unfoldSwitchHit }) do
+				r[1], r[3] = r[1] - dx, r[3] - dx
+			end
+			searchBox:setRect(
+				layout.listX1,
+				rowBottom,
+				layout.unfoldSwitchHit[1] - math.floor(28 * s),
+				rowTop,
+				math.floor((rowTop - rowBottom) * 0.5)
+			)
+			return
 		end
+		droid.close = { a[3] - closeW, rowBottom, a[3], rowTop }
+		local titleW = math.floor(font:GetTextWidth(BAR.I18N("ui.topbar.button.settings")) * metrics.titleFs)
+			+ metrics.sidePad * 2
 		searchBox:setRect(
-			layout.listX1,
+			a[1] + titleW,
 			rowBottom,
-			layout.unfoldSwitchHit[1] - math.floor(28 * s),
+			droid.close[1] - metrics.gap,
 			rowTop,
 			math.floor((rowTop - rowBottom) * 0.5)
 		)
-		return
+		local row2Top, row2Bottom = rowBottom - math.floor(4 * s), rowBottom - metrics.headerH
+		local tH = math.floor((row2Top - row2Bottom) * 0.62)
+		local tY1 = math.floor((row2Top + row2Bottom) * 0.5) - math.floor(tH * 0.5)
+		local function hit2(switch, caption) -- (as hitArea, on the second row)
+			local captionW = math.floor(font:GetTextWidth(caption) * metrics.captionFs)
+			return { switch[1] - metrics.rowPad * 2 - captionW, row2Bottom, switch[3] + metrics.rowPad, row2Top }
+		end
+		layout.switch = { x2 - togW, tY1, x2, tY1 + tH }
+		layout.switchHit = hit2(layout.switch, view.switchCaption())
+		local uX2 = math.floor(layout.switchHit[1] - 16 * s)
+		layout.unfoldSwitch = { uX2 - togW, tY1, uX2, tY1 + tH }
+		layout.unfoldSwitchHit = hit2(layout.unfoldSwitch, BAR.I18N("ui.settings.unfoldall"))
+		layout.sidebarTop = row2Bottom - metrics.inset
+		layout.listX1 = a[1]
+		layout.listTop = layout.sidebarTop - 3 * metrics.groupHeight - metrics.inset * 2
+		-- (the controls' column narrower, the names wider: "Build menu  bottom positi..", "Windows hide the interfa.." were
+		-- cut short, dev phone 2026-11-13; "Window 936 x 2013" still fits its dropdown)
+		metrics.controlW = math.floor(tuning.controlsWidth * 0.85 * s)
 	end
-	droid.close = { a[3] - closeW, rowBottom, a[3], rowTop }
-	local titleW = math.floor(font:GetTextWidth(BAR.I18N("ui.topbar.button.settings")) * metrics.titleFs)
-		+ metrics.sidePad * 2
-	searchBox:setRect(
-		a[1] + titleW,
-		rowBottom,
-		droid.close[1] - metrics.gap,
-		rowTop,
-		math.floor((rowTop - rowBottom) * 0.5)
-	)
-	local row2Top, row2Bottom = rowBottom - math.floor(4 * s), rowBottom - metrics.headerH
-	local tH = math.floor((row2Top - row2Bottom) * 0.62)
-	local tY1 = math.floor((row2Top + row2Bottom) * 0.5) - math.floor(tH * 0.5)
-	local function hit2(switch, caption) -- (as hitArea, on the second row)
-		local captionW = math.floor(font:GetTextWidth(caption) * metrics.captionFs)
-		return { switch[1] - metrics.rowPad * 2 - captionW, row2Bottom, switch[3] + metrics.rowPad, row2Top }
-	end
-	layout.switch = { x2 - togW, tY1, x2, tY1 + tH }
-	layout.switchHit = hit2(layout.switch, view.switchCaption())
-	local uX2 = math.floor(layout.switchHit[1] - 16 * s)
-	layout.unfoldSwitch = { uX2 - togW, tY1, uX2, tY1 + tH }
-	layout.unfoldSwitchHit = hit2(layout.unfoldSwitch, BAR.I18N("ui.settings.unfoldall"))
-	layout.sidebarTop = row2Bottom - metrics.inset
-	layout.listX1 = a[1]
-	layout.listTop = layout.sidebarTop - 3 * metrics.groupHeight - metrics.inset * 2
-	-- (the controls' column narrower, the names wider: "Build menu  bottom positi..", "Windows hide the interfa.." were
-	-- cut short, dev phone 2026-11-13; "Window 936 x 2013" still fits its dropdown)
-	metrics.controlW = math.floor(tuning.controlsWidth * 0.85 * s)
-end
+	droidHeader()
+	-- a page's panel takes its rect from this window's: laid out after it
 function draw.sidebar()
 	local a = layout.area
 	local x1, x2 = a[1], a[1] + metrics.sidebarW
@@ -296,11 +304,11 @@ function draw.sidebar()
 	droid.configLoaded = true -- BAR Droid: its own saved state (Initialize takes BAR's Options' without one)
 	droid.saved = data -- BAR Droid: and kept as it came, for GetConfigData when this copy stands down (Initialize)
 	model.setConfigData(data)function widget:Shutdown()
-	view.close()function widget:Shutdown()
+	view.closeNow()function widget:Shutdown()
 	if droid.standDown then -- BAR Droid: removed itself in Initialize, nothing made to close
 		return
 	end
-	view.close()function widget:GetConfigData()
+	view.closeNow()function widget:GetConfigData()
 	local data = model.getConfigData()function widget:GetConfigData()
 	if droid.standDown then -- BAR Droid: removed itself in Initialize: its saved state kept as it was
 		return droid.saved
@@ -411,6 +419,12 @@ end
 		return searchBox and searchBox.rect, searchBox and searchBox:getText(), searchBox and searchBox:isFocused(), droid.close,
 			view.lines, searchBox
 	end
+	local dock = name == "keybinds" and view.dock()
+	if not (dock and searchBox) then
+	local dock = name == "keybinds" and view.dock()
+	-- BAR Droid: upright no page: BAR's is a panel beside the tabs' column, and upright the tabs are a grid over the
+	-- list; declined, the keybind editor opens its own window (gui_keybind_info.lua), as before BAR's test-32409
+	if droid.upright or not (dock and searchBox) then
 function widget:GetInfo()-- BAR Droid: a release without the model this copy is made on (a replay of an older BAR release plays its own files):
 -- nothing registered, so the handler loads BAR's own Options instead (this copy's replaces never takes its place);
 -- false is BAR's silent way out, a bare return went on to "Failed to load ... (no GetInfo() call)"

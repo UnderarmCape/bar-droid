@@ -54,10 +54,18 @@ function widget:Update(dt)
 
 @@@ find
 function widget:MousePress(x, y, button)
+	if Spring.IsGUIHidden() then
+		return false
+	end
+
 	pressedFac = hoveredFac
 	pressedBOpt = hoveredBOpt
 @@@ with
 function widget:MousePress(x, y, button)
+	if Spring.IsGUIHidden() then
+		return false
+	end
+
 	-- BAR Droid (phone): the icon under the press itself, not under the pointer at the last Update (a finger moves the
 	-- pointer and presses in one frame)
 	hoveredFac = mouseOverIcon(x, y)

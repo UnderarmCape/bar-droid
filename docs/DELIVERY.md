@@ -295,6 +295,22 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
   remake-check against BAR's newest release. 2026-11-22 15:00: manual-win/linux and dev-lobby on 2026.09.03, BAR's
   test-engine setups on 2026.11.02; remake-check PASS against test-32018-ad135b9. 2026-11-24 04:00: the same (manual and
   dev-lobby 2026.09.03, test-engine 2026.11.02); remake-check PASS in both trains of the night (test-32018-ad135b9).
+  **2027-01-01, the first check since (the laptop alone: the dev phone on neither USB nor Wi-Fi, the Fold7 off Tailscale
+  for 9 days):** manual and dev-lobby still 2026.09.03 (the phone engine fits), test-engine 2026.11.06, RecoilEngine's
+  newest 2026.11.13 (pre-release): a phone engine for 2026.11.x is the next big piece once BAR moves. BAR's game went
+  test-32018 to test-32409 (2026-12-30), 284 interface files changed: remake-check **FAIL**, 7 of 23 phone patches with
+  no place (top bar, player list, build bar, replay column, notifications, sound effects, sea twin) and the Settings copy
+  not made again. Any phone that updated BAR runs BAR's own of the seven and the old Settings copy on the new model.
+  - [x] remake-check -Cdn: BAR's files from BAR's server, no phone (tools/bar-release-pull.py, ~10 s).
+  - [x] Six patches moved to BAR's new code; the sound effects' one retired (BAR now asks each unit every 8th frame
+    itself, ours was every 3rd, and the two together would have skipped two units in three). The five copies made from
+    test-32409, Settings on BAR's new window size (its keybinds page: sideways in the window, upright declined, so BAR
+    opens the editor's own window). remake-check -Cdn PASS (5 copies, 22 patches); no name the app uses gone from the 284
+    files; luacheck adds no undefined name to BAR's.
+  - [ ] **Not run on a phone yet.** When the dev phone is back: the smoke set on this commit, with settings-phone-test
+    (and the keybinds page both ways up), replay-phone-test (the column upright and sideways: BAR hides it under its
+    menus now), buildbar-phone-test, touchfix-phone-test (the sea twin), stats-phone-test, dock-phone-test; then the full
+    set, a release, and the Fold7 (still on 3b6936bb).
 
 RC done: its commit passes the smoke set (classified flakes rerun green) and the full set within 24 hours, no open
 blocker, every fixed-but-unchecked item confirmed in play or reopened, the soak with no new fault class, remake-check

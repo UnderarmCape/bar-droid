@@ -10,6 +10,8 @@ until the building's spot was tapped (the night's touch playtest, 2026-11-22, do
   a map tap ("spot": bardroid_touch.lua warps the pointer there) or the build menu copy keeping the pointer on the
   waiting building after a pan; each move is tested once, where the pointer then is. The pad's pointer stays in the
   middle while the camera moves under it: BAR's every-frame test there, as on a PC.
+BAR's test-32409 (2026-12-30) leaves the map's edge alone itself and tests again only when the pointer or the camera
+moved; a building just picked, the dock and a camera moving under a resting pointer are still ours.
 Applied by the engine (BarDroidPhoneLuaDir) to BAR's file as LuaUI loads it; if a block finds no place, BAR's own file
 runs.
 
@@ -21,7 +23,7 @@ function widget:DrawWorld()
 -- interface, past the map's edge, or with fingers a building just picked or a pointer that has not moved since the last
 -- test (the building it was picked as, or the twin that test chose, kept)
 local droidDef, droidX, droidY
-local function droidPointerStale(unitDefID, pos)
+local function droidPointerStale(unitDefID, x, z)
 	local mx, my = spGetMouseState()
 	local picked = unitDefID ~= droidDef
 	local moved = mx ~= droidX or my ~= droidY
@@ -31,7 +33,7 @@ local function droidPointerStale(unitDefID, pos)
 	if (P and P.onDock and P.onDock(mx, my)) or (onUi and onUi(mx, my)) then
 		return true
 	end
-	if pos[1] < 0 or pos[3] < 0 or pos[1] > Game.mapSizeX or pos[3] > Game.mapSizeZ then
+	if x < 0 or z < 0 or x > Game.mapSizeX or z > Game.mapSizeZ then
 		return true
 	end
 	if WG.BarDroidPadOnly then
@@ -47,30 +49,47 @@ function widget:DrawWorld()
 @@@ find
 	local unitDefID = isBuilding()
 	if not unitDefID then
+		lastUnitDefID = nil
 		return
 	end
-
-	local pos = getCursorWorldPosition()
-	if not pos then
-		return
-	end
-
-	local _, _, lmb, _, _ = spGetMouseState()
 @@@ with
 	local unitDefID = isBuilding()
 	if not unitDefID then
+		lastUnitDefID = nil
 		droidDef = nil -- BAR Droid (phone): the next building picked is a new pick, wherever the pointer went meanwhile
 		return
 	end
+@@@ end
 
-	local pos = getCursorWorldPosition()
-	if not pos then
+@@@ find
+	if not alt then
+		return
+	end
+
+	local mx, my, lmb = spGetMouseState()
+@@@ with
+	if not alt then
+		droidDef = nil -- BAR Droid (phone): as above, after a building with no twin
+		return
+	end
+
+	local mx, my, lmb = spGetMouseState()
+@@@ end
+
+@@@ find
+	local x, y, z = cursorWorldPos()
+	if not x then
+		return
+	end
+
+@@@ with
+	local x, y, z = cursorWorldPos()
+	if not x then
 		return
 	end
 	-- BAR Droid (phone): the pointer's place says nothing now (above)
-	if droidPointerStale(unitDefID, pos) then
+	if droidPointerStale(unitDefID, x, z) then
 		return
 	end
 
-	local _, _, lmb, _, _ = spGetMouseState()
 @@@ end

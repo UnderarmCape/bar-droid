@@ -70,9 +70,17 @@ function widget:DrawScreen()
 
 @@@ find
 function widget:MousePress(x, y, button)
+	if Spring.IsGUIHidden() then
+		return false
+	end
+
 	--super ugly code here
 @@@ with
 function widget:MousePress(x, y, button)
+	if Spring.IsGUIHidden() then
+		return false
+	end
+
 	if WG.advplayerlist_api and WG.advplayerlist_api._bardroidHidden then -- BAR Droid (phone): hidden
 		return false
 	end

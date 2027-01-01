@@ -27,15 +27,6 @@ local unitIsReadyTab = {
 	{ UnitDefNames.coruwfus.id, "UnitReady/FusionIsReady" },
 	{ UnitDefNames.corafus.id, "UnitReady/AdvancedFusionIsReady" },
 	{ UnitDefNames.corsilo.id, "UnitReady/NuclearSiloIsReady" },
-
-	{ UnitDefNames.legstarfall and UnitDefNames.legstarfall.id, "UnitReady/StarfallIsReady" },
-	{ UnitDefNames.legelrpcmech and UnitDefNames.legelrpcmech.id, "UnitReady/AstraeusIsReady" },
-	{ UnitDefNames.legeheatraymech and UnitDefNames.legeheatraymech.id, "UnitReady/SolinvictusIsReady" },
-	{ UnitDefNames.legfus and UnitDefNames.legfus.id, "UnitReady/FusionIsReady" },
-	{ UnitDefNames.leganavalfusion and UnitDefNames.leganavalfusion.id, "UnitReady/FusionIsReady" },
-	{ UnitDefNames.legafus and UnitDefNames.legafus.id, "UnitReady/AdvancedFusionIsReady" },
-	{ UnitDefNames.legsilo and UnitDefNames.legsilo.id, "UnitReady/NuclearSiloIsReady" },
-}
 @@@ with
 local unitIsReadyTab = {
 	{ UnitDefNames.armvulc and UnitDefNames.armvulc.id, "UnitReady/RagnarokIsReady" },
@@ -56,15 +47,6 @@ local unitIsReadyTab = {
 	{ UnitDefNames.coruwfus and UnitDefNames.coruwfus.id, "UnitReady/FusionIsReady" },
 	{ UnitDefNames.corafus and UnitDefNames.corafus.id, "UnitReady/AdvancedFusionIsReady" },
 	{ UnitDefNames.corsilo and UnitDefNames.corsilo.id, "UnitReady/NuclearSiloIsReady" },
-
-	{ UnitDefNames.legstarfall and UnitDefNames.legstarfall.id, "UnitReady/StarfallIsReady" },
-	{ UnitDefNames.legelrpcmech and UnitDefNames.legelrpcmech.id, "UnitReady/AstraeusIsReady" },
-	{ UnitDefNames.legeheatraymech and UnitDefNames.legeheatraymech.id, "UnitReady/SolinvictusIsReady" },
-	{ UnitDefNames.legfus and UnitDefNames.legfus.id, "UnitReady/FusionIsReady" },
-	{ UnitDefNames.leganavalfusion and UnitDefNames.leganavalfusion.id, "UnitReady/FusionIsReady" },
-	{ UnitDefNames.legafus and UnitDefNames.legafus.id, "UnitReady/AdvancedFusionIsReady" },
-	{ UnitDefNames.legsilo and UnitDefNames.legsilo.id, "UnitReady/NuclearSiloIsReady" },
-}
 @@@ end
 
 @@@ find

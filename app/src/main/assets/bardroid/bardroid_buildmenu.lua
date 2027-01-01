@@ -1,12 +1,12 @@
 -- BAR Droid build menu: BAR's own Build menu (luaui/Widgets/gui_buildmenu.lua, by Floris, GPL v2 or later), from
--- Beyond All Reason test-32018-ad135b9, unchanged except where marked "BAR Droid:" (Kailil, 2026-10-28: "the vaniallal build menu works fine for
+-- Beyond All Reason test-32409-40ec00b, unchanged except where marked "BAR Droid:" (Kailil, 2026-10-28: "the vaniallal build menu works fine for
 -- touch. just rebuild the exact same one with the ability for us to resize it freely"): its place and size come from
 -- the app's layout editor (bardroid_layout.lua), and the widget-handler calls go through BAR's stand-in for the handler
 -- that user widgets get. Made by tools/make-buildmenu.py; do not edit by hand, run it again.
 -- launch-bar.sh runs it instead of BAR's Build menu; when an update changes BAR's file the phone makes it again from the
 -- new file (the line below names the one it was made from; Installer, BuildMenuPatches). The app's widgets find it as
 -- WG.bardroidBuildmenu (and WG.buildmenu, BAR's place).
--- BARDROID_BUILDMENU_FROM d184b8eac1f90c8fcb64688adf166e2c
+-- BARDROID_BUILDMENU_FROM 1b39a9b4390f645dc24907f0793bde59
 local widget = widget ---@type Widget
 
 function widget:GetInfo()
@@ -483,8 +483,9 @@ local function checkGuishader(force)
 			dlistGuishader = gl.CreateList(function()
 				RectRound(backgroundRect[1], backgroundRect[2], backgroundRect[3], backgroundRect[4], elementCorner)
 			end)
-			if selectedBuilderCount > 0 then
-				WG.guishader.InsertDlist(dlistGuishader, "buildmenu")
+			if buildmenuShows then
+				-- forced: a new list can get the id of the one deleted above
+				WG.guishader.InsertDlist(dlistGuishader, "buildmenu", true)
 			end
 		end
 	elseif dlistGuishader then
@@ -497,9 +498,19 @@ function widget:PlayerChanged(playerID)
 	local previousTeamID = myTeamID
 	myTeamID = spGetMyTeamID()
 	if myTeamID ~= previousTeamID then
-		-- build options can differ per team
+		-- build options and blocks can differ per team
+		units.loadBlocked()
 		refreshBuildOptions()
 		cachedActiveCmdDescs = nil
+		doUpdate = true
+	end
+	if preGamestartPlayer and isSpec then
+		-- no commander to place
+		preGamestartPlayer = false
+		selBuildQueueDefID = nil
+		if WG["pregame-build"] then
+			WG["pregame-build"].setPreGamestartDefID(nil)
+		end
 		doUpdate = true
 	end
 end
@@ -1590,6 +1601,8 @@ function widget:ViewResize()
 	-- it, and bardroid_touch.lua then sizes the menu through this call instead of loading it again: its load was
 	-- 0.8-2.3 s of the turn's freeze (dev phone, 2026-11-18)
 	ui_scale = Spring.GetConfigFloat("ui_scale", 1)
+	ui_scale = Spring.GetConfigFloat("ui_scale", 1)
+	ui_opacity = Spring.GetConfigFloat("ui_opacity", 0.7)
 
 	local outlineMult = math.clamp(1 / (vsy / 1400), 1, 1.5)
 	font2 = WG.fonts.getFont(2)
@@ -1769,7 +1782,8 @@ function widget:Update(dt)
 					end
 				end
 
-				if selectedFactoryCount ~= prevSelectedFactoryCount then
+				-- queue counts and quotas belong to the selected factories, another one of the same type has its own
+				if selectedFactoryCount > 0 or prevSelectedFactoryCount > 0 then
 					doUpdate = true
 				end
 
@@ -2571,6 +2585,7 @@ function widget:DrawScreen()
 	if raceConditionUpdateCountdown > 0 then
 		raceConditionUpdateCountdown = raceConditionUpdateCountdown - 1
 		if raceConditionUpdateCountdown == 0 then
+			cachedActiveCmdDescs = nil -- may be from before the order went through
 			doUpdate = true
 		end
 	end
@@ -3107,7 +3122,9 @@ function widget:MousePress(x, y, button)
 								if preGamestartPlayer then
 									setPreGamestartDefID(-uDefID)
 								elseif spGetCmdDescIndex(uDefID) then
-									local isRepeatMex = unitMetal_extractor[-uDefID] and unitName[-uDefID] == activeCmd
+									local isRepeatMex = WG.areamex
+										and unitMetal_extractor[-uDefID]
+										and unitName[-uDefID] == activeCmd
 									local cmd = isRepeatMex and "areamex" or spGetCmdDescIndex(uDefID)
 									if isRepeatMex then
 										WG.areamex.setAreaMexType(uDefID)
@@ -3455,7 +3472,7 @@ function widget:Initialize()
 	end
 	WG.buildmenu.setMaxPosY = function(value)
 		maxPosY = value
-		clear()
+		widget:ViewResize()
 	end
 	WG.buildmenu.reloadBindings = function()
 		bindBuildUnits(self)

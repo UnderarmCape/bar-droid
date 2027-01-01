@@ -43,6 +43,10 @@ The first version meant for other people's phones: everything since the first bu
 - Online play stays exactly BAR's: the engine is BAR's official build, unmodified.
 - BAR's clock, the saved games' names and dates and the lobby's times follow the phone's time zone (they were UTC).
   Saved games load from the lobby's Load Game, the commander picked and the camera on it as at a game's start.
+- Fitted to BAR's game of 30 December 2026 (test-32409): BAR had rewritten parts that seven of the phone versions and
+  the phone's Settings build on, so a phone that had updated ran BAR's desktop top bar, player list, build bar, replay
+  speed column, notifications and sea building swap, and an old copy of Settings. All fit again. BAR's new keybinds page
+  opens in Settings sideways, in its own window upright.
 
 **Touch**
 - The unit info panel with the touch dock: BAR's numbers for what you have picked (name, health bar, DPS, range,

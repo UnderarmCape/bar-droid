@@ -13,6 +13,9 @@ finger's drag from the column still pans (2026-11-19: an IsAbove did the first, 
 a tall strip of the screen's left edge upright). And the speed the replay runs at lit, gold: BAR lights only the button
 under the mouse (its active_button is never set), so on a phone nothing showed which speed was on (dev phone,
 2026-11-19, a replay at 10x upright: the column all alike).
+BAR's test-32409 (2026-12-30) hides the column while the build or order menu covers it, places it by the interface's
+scale and lays its buttons out itself (layoutButtons): that kept, but with the app's dock up the old rule (nothing
+picked): the column stands above the dock then, clear of the menus, which the dock takes the place of.
 
 @@@ find
 	if buttonsList then
@@ -50,16 +53,18 @@ under the mouse (its active_button is never set), so on a phone nothing showed w
 @@@ find
 function widget:Update(dt)
 	prevIsActive = isActive
-	isActive = #Spring.GetSelectedUnits() == 0
-end
+	isActive = not isCovered()
 @@@ with
 function widget:Update(dt)
 	prevIsActive = isActive
-	isActive = #Spring.GetSelectedUnits() == 0
+	isActive = not isCovered()
 	-- BAR Droid (phone): the column above the app's dock where the dock lies under it
 	local droidP = WG.BarDroidPortrait
 	local dock = droidP and droidP.active and droidP.active() and droidP.dock and droidP.dock() or nil
-	local base = 0.145
+	if dock then -- (the dock in the menus' place: the column away only while something is picked)
+		isActive = Spring.GetSelectedUnitsCount() == 0
+	end
+	local base = 0.145 * math.max(1, ui_scale) -- (BAR's place, ViewResize)
 	if dock and dock[1] <= bWidth * vsx then
 		base = math.max(base, (dock[4] + 8) / vsy)
 	end
@@ -76,13 +81,8 @@ function widget:Update(dt)
 	end
 	if #buttons > 0 and (buttons[#buttons].y ~= base or h ~= bHeight) then
 		bHeight = h
-		local dy = 0
-		for i = 1, #speeds do
-			dy = dy + bHeight
-			buttons[i].y = base + dy
-		end
-		buttons[#buttons].y = base
 		wPos.y = base
+		layoutButtons()
 		sceduleUpdate = true
 	end
 	-- BAR Droid (phone): the column for the app's touch widget (bardroid_touch.lua's WG.BarDroidTapPanels): a tap on a
@@ -97,7 +97,6 @@ function widget:Update(dt)
 			return foot.x * vsx, foot.y * vsy, (top.x + bWidth) * vsx, (top.y + bHeight) * vsy
 		end
 	end
-end
 @@@ end
 
 @@@ find

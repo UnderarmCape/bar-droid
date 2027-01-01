@@ -83,12 +83,12 @@ file as LuaUI loads it; if a block finds no place, BAR's own file runs.
 @@@ end
 
 @@@ find
-			if showingWarning[res] then
-				showingWarning[res] = false
+	if showingWarning[res] then
+		showingWarning[res] = false
 @@@ with
-			if showingWarning[res] then
-				showingWarning[res] = false
-				cache.lastDrawnValue[res] = "" -- BAR Droid (phone): as above, the warning's end clears that rect too
+	if showingWarning[res] then
+		showingWarning[res] = false
+		cache.lastDrawnValue[res] = "" -- BAR Droid (phone): as above, the warning's end clears that rect too
 @@@ end
 
 @@@ find
