@@ -55,6 +55,12 @@ function widget:GetInfo()
 	}
 end
 
+-- A line for the app's log. With the mouse BAR's own chat is there and shows every line of the log over the game for a
+-- while, but those with "->" in them (dev phone, 2027-01-01: this widget's fps line under the resource bars).
+local function say(text)
+	Spring.Echo(WG.BarDroidVanilla and text .. " ->" or text)
+end
+
 local TOUCH = "LuaUI/Config/bardroid_touch.txt"
 local SCREEN = "LuaUI/Config/bardroid_screen.txt"
 local HOVER = "LuaUI/Config/bardroid_hover.txt"
@@ -152,7 +158,7 @@ local function preloadCursors()
 	end
 	local barCursor = VFS.LoadFile("LuaUI/Widgets/gui_cursor.lua")
 	if barCursor and barCursor:find("while pendingCursorDir do", 1, true) then
-		Spring.Echo("[bardroid-touch] BAR's cursors loaded by BAR's Cursor widget")
+		say("[bardroid-touch] BAR's cursors loaded by BAR's Cursor widget")
 		return
 	end
 	-- the set's size as BAR's widget picks it: the nearest of the set's folders to its size for the screen
@@ -174,7 +180,7 @@ local function preloadCursors()
 	for _, name in ipairs(BAR_DEFERRED_CURSORS) do
 		Spring.ReplaceMouseCursor(name, set .. "_" .. best .. "/" .. name, false)
 	end
-	Spring.Echo(string.format("[bardroid-touch] BAR's cursors (%s_%d) loaded with the game: %d ms", set, best,
+	say(string.format("[bardroid-touch] BAR's cursors (%s_%d) loaded with the game: %d ms", set, best,
 		Spring.DiffTimers(Spring.GetTimer(), t0) * 1000))
 end
 
@@ -211,7 +217,7 @@ function widget:Initialize()
 	zoomMinDistance = math.max(Spring.GetConfigFloat("CamSpringMinZoomDistance", 0.1) or 0.1, 0.1)
 	zoomMaxDistance = math.max(Game.mapSizeX, Game.mapSizeZ) * 1.333
 	local cs = spGetCameraState()
-	Spring.Echo(string.format("[bardroid-touch] camera %s (rx %s, ry %s), gamepad camera on", tostring(cs.name),
+	say(string.format("[bardroid-touch] camera %s (rx %s, ry %s), gamepad camera on", tostring(cs.name),
 		tostring(cs.rx), tostring(cs.ry)))
 end
 
@@ -586,7 +592,7 @@ function SNAP.mex(n, queue)
 	if cmd then
 		rb.ApplyPreviewCmds({ cmd }, rb.GetMexConstructors(), queue)
 	end
-	Spring.Echo(string.format("[bardroid-snap] mex on the spot at %d,%d: %s", s.t.spot.x, s.t.spot.z,
+	say(string.format("[bardroid-snap] mex on the spot at %d,%d: %s", s.t.spot.x, s.t.spot.z,
 		cmd and (UnitDefs[ext].name .. " queued") or "no order")) -- (tools: snap-phone-test)
 end
 function SNAP.draw()
@@ -863,7 +869,7 @@ local function readTouch(lines)
 							-- (2.5 s, as the pad's other notes that ask something of the player: at its 1.3 s it was
 							-- gone before the eyes came back from the dock to the map; dev phone 2026-11-19)
 							P.say("CAN'T BUILD THERE: PICK ANOTHER SPOT", nil, 2.5)
-							Spring.Echo("[bardroid-touch] PLACE on a blocked spot") -- (tools)
+							say("[bardroid-touch] PLACE on a blocked spot") -- (tools)
 						end
 					end
 				end
@@ -908,6 +914,9 @@ local function readTouch(lines)
 		flush()
 	end
 	-- for bardroid_spectate.lua: the input last used (the app says when it changes) and when the fingers last panned
+	if ("\n" .. lines):find("\nturn\n", 1, true) then
+		WG.BarDroidTurnAt = Spring.GetTimer() -- (the screen turns now, with the controls: bardroid_mode.lua)
+	end
 	for source in lines:gmatch("src (%S+)") do
 		WG.BarDroidInput = source
 		if source == "pad" then
@@ -1168,7 +1177,7 @@ local function dropTo(step, t, why)
 		drop.window[i] = nil
 	end
 	dropWrite(t)
-	Spring.Echo(string.format("[bardroid-perf] resolution %d%% (%s)", DROP_STEPS[step], why))
+	say(string.format("[bardroid-perf] resolution %d%% (%s)", DROP_STEPS[step], why))
 end
 
 local function dropSecond(frames, t)
@@ -1218,7 +1227,7 @@ local function dropSecond(frames, t)
 		local vsx, vsy = Spring.GetViewGeometry()
 		if vsx * vsy == drop.view then
 			drop.locked = true
-			Spring.Echo("[bardroid-perf] resolution: the screen kept its size (the app's setting is off)")
+			say("[bardroid-perf] resolution: the screen kept its size (the app's setting is off)")
 			pcall(os.remove, SCALE)
 			return
 		end
@@ -1238,7 +1247,7 @@ local function logPerf()
 	local now = spGetTimer()
 	if perfLast and spDiffTimers(now, perfLast) > 5 then
 		if not catchup then -- (catching up, the engine draws one picture every 30 s on purpose: its own log lines say so)
-			Spring.Echo(string.format("[bardroid-perf] no frame drawn for %.0f s (game screen hidden, or a reload)",
+			say(string.format("[bardroid-perf] no frame drawn for %.0f s (game screen hidden, or a reload)",
 				spDiffTimers(now, perfLast)))
 		end
 		perfFrames, perfStart, perfLast, perfWorst, secondStart, secondFrames = 0, nil, nil, 0, nil, 0
@@ -1268,7 +1277,7 @@ local function logPerf()
 	if seconds >= 60 then
 		-- (and every Lua state's memory together: the engine's own memory was 2.4 GB in a 1v1 on the dev phone, 2026-11-04)
 		local luaKB = Spring.GetLuaMemUsage and select(3, Spring.GetLuaMemUsage()) or 0
-		Spring.Echo(string.format("[bardroid-perf] %.1f fps over %.0f s, slowest frame %.0f ms, %d units, Lua %.0f MB; each second: %s",
+		say(string.format("[bardroid-perf] %.1f fps over %.0f s, slowest frame %.0f ms, %d units, Lua %.0f MB; each second: %s",
 			perfFrames / seconds, seconds, perfWorst * 1000, #(Spring.GetAllUnits() or {}), luaKB / 1024, table.concat(perSecond, " ")))
 		perfFrames, perfStart, perfWorst = 0, now, 0
 		for i = #perSecond, 1, -1 do
@@ -1378,12 +1387,12 @@ local function updateCatchup(now, frame, rate)
 			pauses = 0, pauseTime = 0 }
 		Spring.SetConfigFloat("MinSimDrawBalance", CATCHUP_BALANCE, true)
 		Spring.SetConfigInt("MinDrawFPS", CATCHUP_MIN_DRAW_FPS, true)
-		Spring.Echo(string.format("[bardroid-catchup] at %s, %s, x%.1f: no drawing until caught up", gameClock(frame),
+		say(string.format("[bardroid-catchup] at %s, %s, x%.1f: no drawing until caught up", gameClock(frame),
 			behind and gameClock(behind) .. " behind" or "behind (no GameProgress yet)", rate))
 	end
 	if (behind and behind < CATCHUP_LEAVE) or (not behind and slowChecks >= CATCHUP_SLOW_SECONDS) then
 		local seconds = spDiffTimers(now, catchup.time)
-		Spring.Echo(string.format("[bardroid-catchup] caught up at %s after %.0f s (x%.1f on average)", gameClock(frame),
+		say(string.format("[bardroid-catchup] caught up at %s after %.0f s (x%.1f on average)", gameClock(frame),
 			seconds, (frame - catchup.frame) / 30 / math.max(seconds, 1)))
 		endCatchup()
 		catchupGaveUp, catchupRetry = nil, CATCHUP_RETRY
@@ -1397,7 +1406,7 @@ local function updateCatchup(now, frame, rate)
 				if catchupGaveUp then -- (a second give-up and later: twice the wait)
 					catchupRetry = catchupRetry * 2
 				end
-				Spring.Echo(string.format("[bardroid-catchup] at %s, %s behind: not gaining (x%.1f), drawing again; next try in %d s",
+				say(string.format("[bardroid-catchup] at %s, %s behind: not gaining (x%.1f), drawing again; next try in %d s",
 					gameClock(frame), gameClock(behind), speedNow, catchupRetry))
 				endCatchup()
 				catchupGaveUp = now
@@ -1409,7 +1418,7 @@ local function updateCatchup(now, frame, rate)
 	writeWhole(CATCHUP, string.format("%d %d %.1f\n", frame, behind and math.floor(frame + behind) or 0, speedNow))
 	local logSeconds = spDiffTimers(now, catchup.logTime)
 	if logSeconds >= CATCHUP_LOG_EVERY then
-		Spring.Echo(string.format("[bardroid-catchup] at %s, %s, x%.1f over %.0f s, %d units; %d pauses over %d ms"
+		say(string.format("[bardroid-catchup] at %s, %s, x%.1f over %.0f s, %d units; %d pauses over %d ms"
 			.. " between frames, %.1f s in all", gameClock(frame), behind and gameClock(behind) .. " behind" or "no GameProgress yet",
 			(frame - catchup.logFrame) / 30 / logSeconds, logSeconds, #(Spring.GetAllUnits() or {}), catchup.pauses,
 			CATCHUP_PAUSE * 1000, catchup.pauseTime))
@@ -1455,7 +1464,7 @@ local function awayWhileRunning(now) -- (GameFrame, twice a second of real time)
 	if not paused and appHidden() and aloneInGame() then
 		Spring.SendCommands("pause 1")
 		away.paused = true
-		Spring.Echo("[bardroid-touch] the game screen is hidden: paused until it is back")
+		say("[bardroid-touch] the game screen is hidden: paused until it is back")
 	end
 end
 local function awayBack() -- (Update: the screen is shown)
@@ -1474,7 +1483,7 @@ local function awayBack() -- (Update: the screen is shown)
 		if paused then
 			Spring.SendCommands("pause 0")
 		end
-		Spring.Echo("[bardroid-touch] the game screen is back: running again")
+		say("[bardroid-touch] the game screen is back: running again")
 	end
 end
 
@@ -1500,7 +1509,7 @@ local function checkLoadedGame()
 			else
 				Spring.SetCameraTarget(x, y, z, 0.5)
 			end
-			Spring.Echo("[bardroid-touch] a saved game loaded: the commander picked, the camera on it")
+			say("[bardroid-touch] a saved game loaded: the commander picked, the camera on it")
 			return
 		end
 	end
@@ -1550,12 +1559,12 @@ local function trimDeferred()
 	if groundOff ~= groundDeferredOff then
 		Spring.SetDrawGroundDeferred(not groundOff)
 		groundDeferredOff = groundOff
-		Spring.Echo("[bardroid-touch] map G-buffer pass " .. (groundOff and "off (advanced map shading is off)" or "on again"))
+		say("[bardroid-touch] map G-buffer pass " .. (groundOff and "off (advanced map shading is off)" or "on again"))
 	end
 	if not featuresDeferredOff then
 		Spring.SetDrawModelsDeferred(true, false)
 		featuresDeferredOff = true
-		Spring.Echo("[bardroid-touch] trees and rocks drawn once (no model G-buffer pass for features)")
+		say("[bardroid-touch] trees and rocks drawn once (no model G-buffer pass for features)")
 	end
 end
 local function restoreDeferred()
@@ -1596,7 +1605,7 @@ function overlayCheck.step()
 		overlayCheck.want = nil
 		overlayCheck.set(said == "1")
 	elseif Spring.DiffTimers(Spring.GetTimer(), overlayCheck.asked) > 2 then
-		Spring.Echo("[bardroid-touch] a LobbyOverlayActive" .. overlayCheck.want
+		say("[bardroid-touch] a LobbyOverlayActive" .. overlayCheck.want
 			.. " not from this phone's lobby: left alone") -- (tools)
 		overlayCheck.want = nil
 	end
@@ -1759,8 +1768,8 @@ local function rescaleWidgets(screen, want)
 	return true
 end
 function uiRescale.phone()
-	local w, h = (lastScreen or ""):match("^(%d+)x(%d+)$")
-	return w and uiRescale.want(tonumber(w), tonumber(h)) or nil
+	local w, h = spGetViewGeometry() -- (the screen as it is: lastScreen follows a turn a second or more late)
+	return math.max(w, h) >= 640 and uiRescale.want(w, h) or nil
 end
 local function rescaleFinish()
 	local p = uiRescale.pending
@@ -1770,7 +1779,7 @@ local function rescaleFinish()
 	uiRescale.pending = nil
 	local vsx, vsy = Spring.GetViewGeometry()
 	pcall(widgetHandler.ViewResize, widgetHandler, vsx, vsy)
-	Spring.Echo(string.format("[bardroid-touch] %s screen: interface scale %.1f, %d widgets loaded again in %d ms (no reload)",
+	say(string.format("[bardroid-touch] %s screen: interface scale %.1f, %d widgets loaded again in %d ms (no reload)",
 		p.screen, p.want, p.n, Spring.DiffTimers(Spring.GetTimer(), p.t0) * 1000))
 end
 -- the phone's scale for a screen: cover screen 2520x1080; held upright BAR already sizes its interface by the tall side
@@ -1797,7 +1806,7 @@ local function applyUiScale(w, h)
 	end
 	-- one reload per screen size: if something sets the scale back, the next widget load leaves it (no reload loop)
 	if Spring.GetConfigString("bardroid_ui_scale_reload", "") == screen then
-		Spring.Echo(string.format("[bardroid-touch] %s screen: interface scale stays %.2f (it was set to %.1f once)", screen,
+		say(string.format("[bardroid-touch] %s screen: interface scale stays %.2f (it was set to %.1f once)", screen,
 			Spring.GetConfigFloat("ui_scale", 1) or 1, want))
 		return
 	end
@@ -1806,7 +1815,7 @@ local function applyUiScale(w, h)
 	if rescaleWidgets(screen, want) then
 		return
 	end
-	Spring.Echo(string.format("[bardroid-touch] %s screen: interface scale %.1f, reloading the interface", screen, want))
+	say(string.format("[bardroid-touch] %s screen: interface scale %.1f, reloading the interface", screen, want))
 	Spring.SendCommands("luarules reloadluaui")
 end
 
@@ -2088,7 +2097,7 @@ local function guarded(fn, ...)
 	local ok, err = pcall(fn, ...)
 	if not ok and errorsLogged < 5 then
 		errorsLogged = errorsLogged + 1
-		Spring.Echo("[bardroid-touch] error, the widget keeps running: " .. tostring(err))
+		say("[bardroid-touch] error, the widget keeps running: " .. tostring(err))
 	end
 end
 
@@ -2121,7 +2130,7 @@ function menuWatch.step()
 		-- (and the copy off in BAR's saved order: BAR's handler keeps a widget it removed for an error at its place there,
 		-- so the session's next game loaded the copy again beside BAR's own; menusession-phone-test)
 		local off = ok and wh.DisableWidget and pcall(wh.DisableWidget, wh, "BAR Droid build menu")
-		Spring.Echo("[bardroid-touch] the app's build menu copy " .. (menuWatch.seen and "was removed" or "did not run")
+		say("[bardroid-touch] the app's build menu copy " .. (menuWatch.seen and "was removed" or "did not run")
 			.. ": BAR's own build menu " .. (ok and "switched on" or "could not be switched on (no widget handler)")
 			.. (off and ", the copy off for the session's next games" or ""))
 	end

@@ -36,7 +36,7 @@ function widget:Update()
 		if Spring.GetConfigInt("NanoParticleMode", 1) ~= 0 then
 			Spring.SetConfigInt("NanoParticleMode", 0)
 		end
-		Spring.Echo("[bardroid-nano] builders' nano spray: the engine's, at most " .. CAP .. " particles")
+		Spring.Echo("[bardroid-nano] builders' nano spray: the engine's, at most " .. CAP .. " particles ->") -- ("->": not shown by BAR's own chat)
 		return
 	end
 	-- (the engine's budget at 0 while BAR's shapes run: left alone)

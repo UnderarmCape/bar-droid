@@ -286,9 +286,9 @@ local function finish()
 	pcall(wh.SaveConfigData, wh)
 	Spring.SetConfigString("BarDroidUiMode", p.to)
 	optionsFor = nil
-	Spring.Echo(string.format("[bardroid-mode] %s: %d widgets out, %d in, %d ms",
+	Spring.Echo(string.format("[bardroid-mode] %s: %d widgets out, %d in, %d ms ->",
 		p.to == "mouse" and "mouse and keyboard, BAR's own interface" or "touch and gamepad, the app's interface", p.off, p.on,
-		Spring.DiffTimers(Spring.GetTimer(), p.t0) * 1000)) -- (tools)
+		Spring.DiffTimers(Spring.GetTimer(), p.t0) * 1000)) -- (tools; "->": not shown by BAR's own chat)
 end
 
 -- "Mouse and keyboard only": under Control in the app's copy of BAR's settings (droidGroup, bardroid_options.lua), under
@@ -322,7 +322,7 @@ function widget:Initialize()
 	WG.BarDroidVanilla = side == "mouse" or nil
 	Spring.Echo("[bardroid-mode] controls " .. input .. (only and " only" or "") .. ", "
 		.. (side == "mouse" and "BAR's own interface" or "the app's interface")
-		.. (handler() and "" or "; no widget handler: this side for the whole game"))
+		.. (handler() and "" or "; no widget handler: this side for the whole game") .. " ->")
 end
 
 function widget:Shutdown()
@@ -334,6 +334,22 @@ function widget:Shutdown()
 	end
 end
 
+-- Back from the mouse the phone turns upright with the controls. The interface changes once it has: done before, it
+-- was laid out for the sideways screen, its top bar twice as large over the minimap, and then once more seconds later
+-- (dev phone, 2027-01-01). The app says when it turns ("turn", bardroid_touch.lua); 2 s at most.
+local function turning()
+	local at = WG.BarDroidTurnAt
+	if not at then
+		return false
+	end
+	local vsx, vsy = Spring.GetViewGeometry()
+	if vsx > vsy and Spring.DiffTimers(Spring.GetTimer(), at) < 2 then
+		return true
+	end
+	WG.BarDroidTurnAt = nil
+	return false
+end
+
 local sinceOptions = 1
 function widget:Update(dt)
 	if pending then
@@ -341,7 +357,7 @@ function widget:Update(dt)
 		return
 	end
 	local want = WG.BarDroidInput == "mouse" and "mouse" or "touch"
-	if want ~= side and not failed and handler() then
+	if want ~= side and not failed and handler() and not (want == "touch" and turning()) then
 		local ok, err = pcall(change, want)
 		if not ok then
 			failed = true

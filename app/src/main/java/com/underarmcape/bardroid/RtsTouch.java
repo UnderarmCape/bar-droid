@@ -2834,6 +2834,9 @@ final class RtsTouch {
         if (onMode != null) onMode.run();
     }
 
+    /** The screen turns upright with the controls: bardroid_mode.lua changes the interface once it has. */
+    void turning() { send("turn"); }
+
     /** Nothing of the touch controls stays behind under the mouse: a gesture, a GRID's button, QUEUE's Shift, INSERT. */
     private void letGoForMouse() {
         if (state != State.IDLE) cancelGesture();

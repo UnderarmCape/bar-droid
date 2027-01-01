@@ -80,6 +80,7 @@ function Click([int]$button) { Ev 1 @(1, $button, 1); Start-Sleep -Milliseconds 
 # where the camera is now, and how far it went while something was done (the widget's line, twice a second)
 function Camera { Start-Sleep -Milliseconds 1300; $l = @(GameLog '\[mousecam\]')[-1]; , @([regex]::Match("$l", '\[mousecam\] (-?\d+) (-?\d+) (-?\d+)').Groups[1..3] | ForEach-Object { [int]$_.Value }) }
 function Went([scriptblock]$what) { $a = Camera; & $what; $b = Camera; [int][Math]::Sqrt([Math]::Pow($b[0] - $a[0], 2) + [Math]::Pow($b[1] - $a[1], 2) + [Math]::Pow($b[2] - $a[2], 2)) }
+function Interface { [regex]::Match("$(@(GameLog '\[mouseui\]')[-1])", '\[mouseui\] (.*) ->').Groups[1].Value }
 function Tap([int]$n) {
   Assert-GameInFront $adb
   $size = [regex]::Match(((& $adb shell wm size) -join " "), '(\d+)x(\d+)\s*$')
@@ -104,6 +105,7 @@ try {
   if (@(GameLog 'no widget handler: this side for the whole game').Count -gt 0) {
     Say $false "the interface can change in a game" "BAR's official engine runs, not the phone engine"; return }
   Start-Sleep 4
+  $sizes = Interface
   Shot "1-touch"
 
   # 2. the mouse and the keyboard connect
@@ -164,6 +166,9 @@ try {
   $f = Focus
   Say ($f -match 'bardroid') "nothing of Android's over the game after it" $f
   Shot "3-after-keys"
+  # (BAR's own chat shows the log's lines over the game, but those with "->")
+  $seen = @(InApp "sed -n '/mouse and keyboard, BAR/,`$p' files/bar/infolog.txt 2>/dev/null" | Select-String '\[bardroid-' | Where-Object { $_.Line -notmatch '->' })
+  Say ($seen.Count -eq 0) "no line of the app's in BAR's messages" "$($seen | Select-Object -First 3)"
 
   # 2b. the top edge, where BAR scrolls and has its buttons: with a free pointer Android shows its status bar over the
   # game once it rests there half a second, and a click then opens the notification shade (2027-01-01, before MouseHold)
@@ -191,7 +196,10 @@ try {
   $ok = Wait-For { @(Changes).Count -ge 2 } 20
   Say ($ok -and @(Changes)[-1] -match "touch and gamepad, the app's interface") "three quick taps: the app's interface" "$(@(Changes)[-1])"
   Say (Wait-For { @(AppLog "the mouse: Android's pointer again").Count -gt $let } 5) "three quick taps let the mouse go"
-  Start-Sleep 3
+  $t0 = Get-Date
+  $ok = Wait-For { (Interface) -eq $sizes } 6
+  Say $ok "the interface as large as before the mouse" "now $(Interface), before $sizes"
+  if ($ok) { "[mousetest] (the same $([int]((Get-Date) - $t0).TotalSeconds) s after the change: $sizes)" }
   Shot "4-touch-again"
   Move-Mouse 12 6
   $ok = Wait-For { @(Changes).Count -ge 3 } 20

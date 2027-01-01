@@ -361,6 +361,7 @@ public class GameActivity extends MainActivity {
         boolean mouse = InputMode.NOW.mouse();
         pad.setQuiet(mouse);
         hold.check();
+        checkWide();
         if (mouse && touch.gameWidgetRunning())
             android.widget.Toast.makeText(this, R.string.mouse_mode_on, android.widget.Toast.LENGTH_SHORT).show();
     }
@@ -372,7 +373,10 @@ public class GameActivity extends MainActivity {
         boolean w = Prefs.mouseOnly || (touch.gameWidgetRunning() ? InputMode.NOW.mouse() : wide);
         if (w == wide) return;
         wide = w;
-        if (asked != ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) setRequestedOrientation(asked);
+        if (asked == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) return;
+        setRequestedOrientation(asked);
+        int now = getRequestedOrientation();
+        if (now == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT || now == ActivityInfo.SCREEN_ORIENTATION_USER) touch.turning();
     }
     @Override protected void onStop() {
         writeAppState(true);
