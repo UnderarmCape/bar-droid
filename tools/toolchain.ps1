@@ -58,6 +58,7 @@ function Get-PhoneDevices {
 }
 function Get-PhoneDevice([string]$adb) {
   if ($env:BARDROID_DEVICE) { return $env:BARDROID_DEVICE }
+  if (-not $adb) { $adb = Join-Path $TC "android-sdk\platform-tools\adb.exe" }   # (asked without it: no list, an old Wi-Fi address; 2027-01-02)
   $listed = @(& $adb devices | Select-Object -Skip 1 | Where-Object { $_ -match "^(\S+)\s+device$" } |
     ForEach-Object { $Matches[1] })
   $mine = Get-PhoneDevices

@@ -147,7 +147,7 @@
     <string name="cb_mouse_only">Mouse and keyboard only\nTouch and gamepad controls stay off for good. Also in the game: Settings, Control</string>
     <string name="cb_hold_mouse">Games hold the mouse\nAndroid\'s status bar and notifications cannot open over a game. Turn it off if the mouse feels different</string>
     <string name="home_installing">Installing Beyond All Reason</string>
-    <string name="home_install_note">About 4 GB, around 12 minutes on home Wi-Fi. Use other apps meanwhile: BAR starts by itself.</string>
+    <string name="home_install_note">About 4 GB, around 12 minutes on home Wi-Fi. Use other apps: BAR starts when you return.</string>
     <string name="home_download">Download Beyond All Reason</string>
     <string name="home_stopped">The download stopped</string>
     <string name="home_wait_gpu">This phone\'s graphics chip is not a Qualcomm Adreno: BAR\'s graphics will not work on it.</string>

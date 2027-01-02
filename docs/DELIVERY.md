@@ -45,13 +45,21 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
 - [ ] On the dev phone (2027-01-01, fe5dc545, from the desktop): the smoke set, then the eight tests below on BAR
   test-32409. Seen: BAR's own interface with the mouse, whole, in a game it takes over and in one it starts; a minute of
   keys, moves and clicks with no change of controls (Android's shade lay over the second minute, below); "only" on and
-  off; no Lua error. Still to do: the fixes below on the phone,
-  the fresh-install run through the new launcher (the download starts by itself, the bar, BAR opens at the end, also with
-  another app in front), "only" by a tap in the launcher and in BAR's Settings.
+  off; no Lua error. The full set on ebfeac95 (2027-01-01 and 02): every test PASS, info-phone-test -Sideways on its
+  second run (the first ran beside a game on the desktop: the second tap 40 s after the first, the dock shows an option
+  for 10 s; the phone times both taps now). "Only" by a tap in the launcher (the box, the cards) and in BAR's Settings
+  (found by its search): PASS, 2027-01-02.
+  - [ ] A new player's first run through the launcher (fresh-install-phone-test -Player, ebfeac95, 2027-01-02): the download
+    starts by itself from the icon; 3.7 and 3.2 min to BAR's lobby on home Wi-Fi; with another app in front nothing jumps
+    over it, a notification says BAR is ready, and the launcher opened again starts it. Android's question about
+    notifications, left unanswered, lay over the lobby: the test answers it now. Found in its pictures and fixed: on a
+    Galaxy S (360 x 690 dp, now one of launcher-pictures' shapes) "How do you want to play?" was cut off in the middle of its
+    pictures during the install (Play, which does nothing then, gives the panel its place), and the note said BAR starts by
+    itself while other apps are used. To be seen on the phone.
   - [x] Found: the mouse taking over in a game reloaded bardroid_mode.lua in the middle of its own change (the scale's
     reload took it for a widget that reads ui_scale). The new one began again with the app's widgets already out and wrote
     "none" down as the touch side: back to touch there would have been no dock. It keeps itself out of the reload now. To be
-    seen on the phone: mouse-phone-test's "three quick taps".
+    seen on the phone: mouse-phone-test's "three quick taps" (PASS, 982a19c0 and ebfeac95).
   - [x] mouse-phone-test: its first run ended at `Move` (PowerShell's alias for Move-Item) and said ALL PASS; a run that
     stops early fails now, one log line is read as a list, and taps are refused while Android's shade lies over the game
     (Assert-GameInFront, every phone test).
@@ -66,7 +74,7 @@ in `C:\Tools\BARANDROID\discord-post.md` (outside the repository; Kailil posts i
     pointer from slow to fast, a flick, 125 and 250 reports a second, the wheel; also at pointer speed 4 and -5 (the
     shortest fast movement by its average). Not measured: the Fold7, Android 14 to 16 (from Android's source). In a game
     (mouse-phone-test, 679aaf44, 2027-01-01): held, Escape, the top edge, Android's shade, three taps: PASS. How it
-    feels: Kailil on the Fold7.
+    feels: Kailil on the Fold7, which has ebfeac95 since 2027-01-01 17:33.
   - [x] Found in that test's pictures and log, fixed, each with its check in mouse-phone-test (2027-01-01, seen right on the
     dev phone at 982a19c0, the middle button's drag and click too; back to touch in 2 s, not 4 and more):
     - From the second game with the mouse on no edge scrolling, a slow double click, no camera lock: the engine drops a
@@ -360,8 +368,11 @@ ranks 4-7, in phone slots of 20 minutes or less), each phone hold through `devph
     stats, settings and replay PASS, buildbar PASS on its second run (the GPU driver's fault closed the first). touchfix's
     "a tap lifted on QUEUE's place" failed twice (2026-11-24, 2027-01-01) by the test's own timing: the finger was up before
     the game's next frame; a gap of 0.15 s.
-  - [ ] Left: the settings' keybinds page both ways up, the replay column upright and sideways by eye, the full set, then a
-    release (the project's own icon) and the Fold7 (still on the 2026-11-24 build).
+  - [x] The full set (ebfeac95, 2027-01-02), the Fold7 on that build, the replay column upright by eye, right- and
+    left-handed.
+  - [x] The settings' keybinds page: no entry for it with touch, upright or sideways (BAR's keybind editor does not run
+    there); with the mouse BAR's own Settings have it.
+  - [ ] Left: the replay column sideways by eye, then a release (the project's own icon).
 
 RC done: its commit passes the smoke set (classified flakes rerun green) and the full set within 24 hours, no open
 blocker, every fixed-but-unchecked item confirmed in play or reopened, the soak with no new fault class, remake-check

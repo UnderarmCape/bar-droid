@@ -54,7 +54,8 @@ public class LauncherPicturesTest {
             { "upright", "w411dp-h891dp-port-420dpi" }, { "sideways", "w891dp-h411dp-land-420dpi" },
             { "unfolded", "w750dp-h832dp-port-420dpi" }, { "unfolded-land", "w832dp-h750dp-land-420dpi" },
             { "small", "w360dp-h640dp-port-xhdpi" }, { "small-sideways", "w640dp-h360dp-land-xhdpi" },
-            { "square", "w411dp-h456dp-port-420dpi" } };
+            { "square", "w411dp-h456dp-port-420dpi" },
+            { "galaxy", "w360dp-h690dp-port-xxhdpi" } };   // (a Galaxy S between its two bars)
     private static final File OUT = new File(System.getProperty("bardroid.pictures", "build/launcher-pictures"));
     private ActivityController<LauncherActivity> controller;
     private LauncherActivity a;
@@ -237,9 +238,13 @@ public class LauncherPicturesTest {
         tap(R.id.btnLobby);
         assertEquals("play lobby", started());
         service("install content: downloading BAR's game (45%)", true);
-        for (int i : new int[]{1, 2, 4, 6}) {
+        for (int i : new int[]{0, 1, 2, 4, 6, 7}) {
             open(SCREENS[i][1]);
             picture("first-installing-" + SCREENS[i][0]);
+            View card = a.findViewById(R.id.homeInputs).findViewById(R.id.inputMouse);
+            android.graphics.Rect r = new android.graphics.Rect();
+            boolean whole = card.getGlobalVisibleRect(r) && r.height() == card.getHeight();
+            if (i == 0 || i == 2 || i == 7) assertTrue("how to play is whole during the install, " + SCREENS[i][0] + ": " + r.height() + " of " + card.getHeight(), whole);
             fits(a.findViewById(R.id.launcher), "installing " + SCREENS[i][0]);
         }
     }

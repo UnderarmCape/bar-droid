@@ -6,9 +6,12 @@
 # the launcher's settings (shared_prefs) and the app's runtime permissions (the microphone's never touched: it stays as
 # the phone has it). One line a step in build\phone-round\<stamp>-fresh.txt.
 #   powershell -ExecutionPolicy Bypass -File tools\fresh-install-phone-test.ps1 [-Minutes 75] [-Device <serial>]
+# -Player: as a player meets it, twice, each from cleared data: the app's icon tapped, nothing else. The download starts
+# by itself and BAR's lobby opens at its end (Front); with another app in front at the end a notification says it is ready,
+# nothing jumps over the other app, and the launcher opened again starts BAR (Away). Pictures in build\fresh-*.png.
 # The dev phone only (never the Fold7: its player's data would go); held by devphone-lock.ps1 for the whole run (the
 # download cannot be cut into chunks). The backup stays in ..\toolchain\tmp\fresh-backup\<stamp> until removed by hand.
-param([int]$Minutes = 75, [string]$Device = "", [string]$Who = "fresh")
+param([int]$Minutes = 75, [string]$Device = "", [string]$Who = "fresh", [switch]$Player)
 $ErrorActionPreference = "Stop"
 . (Join-Path $PSScriptRoot "toolchain.ps1")
 $env:ANDROID_USER_HOME = Join-Path $TC "home\.android"
@@ -42,6 +45,67 @@ function MicLine() {   # the microphone's permission line, its flags with it (US
 }
 function Kb([string]$path) { $v = "$(InApp "du -sk $path 2>/dev/null | tail -1")".Trim(); if ($v -match '^(\d+)') { [long]$Matches[1] } else { 0 } }
 
+function InLog([string]$pattern) { "$(InApp "grep -a -E '$pattern' files/logs/launcher.old.log files/logs/launcher.log 2>/dev/null | tail -1")".Trim() }
+function Front { "$(& $adb -s $Device shell "dumpsys activity activities 2>/dev/null | grep -e topResumedActivity | head -n 1")".Trim() }
+function Wait-Until([scriptblock]$test, [int]$seconds) {
+  $end = (Get-Date).AddSeconds($seconds)
+  while ((Get-Date) -lt $end) { if (& $test) { return $true }; Start-Sleep 2 }
+  return [bool](& $test)
+}
+function Picture([string]$name) {
+  $file = Join-Path (Split-Path -Parent $PSScriptRoot) "build\fresh-$name.png"
+  cmd /c "$adb -s $Device exec-out screencap -p > $file"
+}
+function Check([bool]$ok, [string]$what, [string]$more = "") { Say "$(if ($ok) { 'PASS' } else { 'FAIL' }) $what$(if (-not $ok -and $more) { ": $more" })" }
+function LobbyUp { (Front) -match [regex]::Escape("$pkg/.GameActivity") -and [bool](InLog '\[bardroid-lobby\]') }   # (the lobby widget's own lines: it runs)
+function Player-Run([bool]$away) {
+  $tag = if ($away) { "away" } else { "front" }
+  & $adb -s $Device shell pm clear $pkg | Out-Null
+  # (the notification's own permission, for the run that looks for it; the other meets Android's question as a player does)
+  if ($away) { & $adb -s $Device shell pm grant $pkg android.permission.POST_NOTIFICATIONS 2>$null }
+  Set-PhoneAwake $adb $Device
+  & $adb -s $Device shell input keyevent KEYCODE_HOME
+  $t0 = Get-Date
+  & $adb -s $Device shell am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n "$pkg/.StartActivity" | Out-Null
+  Check (Wait-Until { InLog 'BAR is not installed: it downloads by itself' } 30) "${tag}: the download starts by itself from the icon" (Front)
+  Picture "$tag-1-start"
+  # (Android asks about notifications over the launcher: put aside with Back, or it still lies over BAR at the end)
+  if (-not $away) {
+    $asked = Wait-Until { (Front) -match 'GrantPermissionsActivity' } 5
+    if ($asked) { & $adb -s $Device shell input keyevent KEYCODE_BACK }
+    Check (Wait-Until { (Front) -match [regex]::Escape("$pkg/.LauncherActivity") } 10) "${tag}: Android's question answered, the launcher in front" (Front)
+  }
+  Start-Sleep 60
+  Picture "$tag-2-bar"
+  if ($away) { & $adb -s $Device shell input keyevent KEYCODE_HOME }
+  $last = ""; $done = $false; $bad = ""; $mid = $false
+  while (((Get-Date) - $t0).TotalMinutes -lt 30) {
+    Start-Sleep 5
+    $s = InLog '\[svc\]'
+    if ($s -ne $last) { Write-Host ("  {0:mm\:ss} {1}" -f ((Get-Date) - $t0), $s); $last = $s }
+    if (-not $mid -and -not $away -and ((Get-Date) - $t0).TotalMinutes -gt 2.5) { Picture "$tag-3-middle"; $mid = $true }
+    $bad = InLog '\[svc\] (install failed|launch failed|install stopped|X server did not)'
+    if ($bad) { break }
+    if (InLog '\[svc\] installed') { $done = $true; break }
+  }
+  $min = [math]::Round(((Get-Date) - $t0).TotalMinutes, 1)
+  Check $done "${tag}: installed after $min min" "$bad (last: $last)"
+  if (-not $done) { Picture "$tag-4-failed"; return }
+  if ($away) {
+    Check (Wait-Until { InLog 'installed with the launcher out of sight' } 20) "${tag}: BAR waits for the player at the end"
+    Start-Sleep 10
+    $top = Front
+    Check ($top -and $top -notmatch [regex]::Escape($pkg)) "${tag}: nothing jumps over the other app" $top
+    $note = "$(& $adb -s $Device shell "dumpsys notification --noredact 2>/dev/null | grep -E 'NotificationRecord.*pkg=$pkg .*id=2 '")".Trim()
+    Check ([bool]$note) "${tag}: a notification says BAR is ready"
+    & $adb -s $Device shell am start -n "$pkg/.LauncherActivity" -f 0x10000000 | Out-Null   # (what its tap opens)
+  }
+  Check (Wait-Until { LobbyUp } 150) "${tag}: BAR's lobby opens by itself" (Front)
+  Start-Sleep 20
+  Picture "$tag-5-lobby"
+  & $adb -s $Device shell am force-stop $pkg
+}
+
 $taken = & $lockTool take $Who -Minutes $Minutes
 if ("$taken" -notmatch '^taken') { throw "the dev phone is busy: $taken" }
 Say "fresh install on the dev phone, $stamp (the backup: $back)"
@@ -65,6 +129,8 @@ try {
   $micBefore = MicLine
   Set-Content -Encoding utf8 (Join-Path $back "permissions.txt") $perms
   Say "backup: $($have -join ', ') - $entries entries, $mb MB; permissions granted: $($perms -join ', '); the app's data before: $before GB"
+
+  if ($Player) { foreach ($away in $false, $true) { Player-Run $away } } else {
 
   # 2. a new player's phone: the app's data gone, then the launcher's start (install, update, first game)
   & $adb -s $Device shell pm clear $pkg | Out-Null
@@ -107,6 +173,7 @@ try {
   if ($hasPhone -and ($setAside -or $phoneLine -match '!!!')) { Say "FAIL the phone engine set aside: $phoneLine" }
   elseif ($hasPhone) { Say "PASS the first game on the phone engine: $phoneLine" }
   Say "space after: the app's data $files GB (container $rootfs GB, BAR $bar GB), shared storage $extGb GB, the APK $apkMb MB"
+  }
 } finally {
   # 3. the player's things back, whatever happened above
   try {

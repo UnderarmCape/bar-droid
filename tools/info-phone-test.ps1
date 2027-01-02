@@ -50,9 +50,18 @@ function Rects([string]$file) {
 }
 $script:k = 1.0
 function Tap([double]$x, [double]$y) { Assert-GameInFront $adb; & $adb shell input tap ([int]($x * $script:k)) ([int]($y * $script:k)) }
+# Two taps on one spot, a stage asked after each and a picture between them, all timed by the phone: the dock shows a
+# tapped option for 10 s (bardroid_portrait.lua SP.PREVIEW_KEEP), and a laptop or desktop busy with something else once
+# sent the second tap 40 s later (2027-01-01).
+function TapTwice([double]$x, [double]$y, [string]$first, [string]$second) {
+  Assert-GameInFront $adb
+  $tap = "input tap $([int]($x * $script:k)) $([int]($y * $script:k)); sleep 1.2"
+  $ask = { param($s) "run-as $pkg sh -c 'echo $s > $cfg/bardroid_infotest_cmd.txt'; sleep 1" }
+  & $adb shell "$tap; $(& $ask $first); screencap -p /sdcard/bardroid-infoshot.png; $tap; $(& $ask $second)"
+}
 function Mid($r) { return @((($r[0] + $r[2]) / 2), (($r[1] + $r[3]) / 2)) }
-function Shot([string]$name) {
-  & $adb shell screencap -p /sdcard/bardroid-infoshot.png
+function Shot([string]$name, [switch]$Taken) {
+  if (-not $Taken) { & $adb shell screencap -p /sdcard/bardroid-infoshot.png }
   $eap = $ErrorActionPreference; $ErrorActionPreference = "Continue"   # (adb pull's progress line on stderr)
   try { $null = & $adb pull /sdcard/bardroid-infoshot.png (Join-Path $shots "info-$shape-$name.png") 2>&1 }
   finally { $ErrorActionPreference = $eap }
@@ -110,11 +119,8 @@ try {
     $bt = (Rects "bardroid_infotest.txt")["btile"]
     if (-not $bt) { "[infotest] FAIL no build option on the dock for the $who case"; continue }
     $m2 = Mid $bt
-    Tap $m2[0] $m2[1]; Start-Sleep -Milliseconds 1200
-    Stage "$($who)1?"; Start-Sleep 1
-    Shot "$who-shown"
-    Tap $m2[0] $m2[1]; Start-Sleep -Milliseconds 1200
-    Stage "$($who)2?"; Start-Sleep 1
+    TapTwice $m2[0] $m2[1] "$($who)1?" "$($who)2?"
+    Shot "$who-shown" -Taken
   }
   Stage "give"; Start-Sleep 6
   Stage "mixed"; Start-Sleep 2

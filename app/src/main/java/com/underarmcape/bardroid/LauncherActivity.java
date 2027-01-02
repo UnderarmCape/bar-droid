@@ -234,6 +234,8 @@ public class LauncherActivity extends AppCompatActivity {
             findViewById(id).setVisibility(Prefs.advancedSettings ? View.VISIBLE : View.GONE);
     }
 
+    private boolean installShown;   // (the panel shows the install's bar: fitLayout makes room for it)
+
     /**
      * Wide (600 dp or more: sideways, unfolded): the menu at the left, the panel beside it. Upright: the logo, the panel,
      * the menu under it; a page opened takes the whole screen. Upright on a short screen Controls, Guide and Settings
@@ -257,7 +259,10 @@ public class LauncherActivity extends AppCompatActivity {
         p.topMargin = p.bottomMargin = wide || !home ? 0 : dp(10);
         panel.setLayoutParams(p);
 
-        boolean abreast = !wide && h < 680, logoFits = wide ? h >= 290 : home && h >= 560;
+        // (nothing to play during the install: upright Play's place is the panel's, and on a 360 x 690 dp phone the other
+        // three stand side by side meanwhile, or "How do you want to play?" was cut off in its pictures; dev phone 2027-01-02)
+        playButton.setVisibility(installShown && !wide ? View.GONE : View.VISIBLE);
+        boolean abreast = !wide && h < (installShown ? 760 : 680), logoFits = wide ? h >= 290 : home && h >= 560;
         int buttons = abreast ? 2 : 4;
         float logo = wide ? Math.min(columnDp * 0.4f, h * 0.2f) : Math.min(150, h * 0.17f);
         // (wide: the buttons share the height under the logo; upright they leave the panel half the screen)
@@ -458,6 +463,10 @@ public class LauncherActivity extends AppCompatActivity {
         // ready, dev phone 2026-11-16; a tap says so, start)
         for (int id : START_BUTTONS) findViewById(id).setAlpha(busy ? 0.5f : 1f);
         playButton.setAlpha(busy && !running() ? 0.5f : 1f);
+        if (installing != installShown) {
+            installShown = installing;
+            fitLayout();
+        }
         // (after a crash here "idle" can hide a game's processes, which Stop still ends; while a Stop is already closing
         // the game the service takes no second one, GameService.closeGently)
         boolean stale = !busy && !installing && inGameLeft();
